@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>mock (temporary)</title>
+<style>
+ html,body{margin:0;background:#0d0b0a}
+ .row{display:flex;gap:0}
+ iframe{border:0;display:block;background:#14100F}
+</style></head><body>
+<div class="row">
+  <iframe id="a" width="390" height="900" src="index.html?m=1"></iframe>
+  <iframe id="b" width="390" height="900" src="annual-leave.html?m=1"></iframe>
+  <iframe id="c" width="390" height="900" src="five-elements.html?m=1"></iframe>
+</div>
+<script>
+(function(){
+  function ready(f){ return new Promise(function(r){ f.addEventListener('load', function(){ setTimeout(r, 1200); }); }); }
+  function setLeave(doc, k){
+    var v=doc.getElementById('leaveV'); if(!v) return;
+    var cur=parseInt(v.textContent,10)||0;
+    var btn=doc.getElementById(k<cur?'minus':'plus');
+    for(var i=0;i<Math.abs(k-cur);i++) btn.click();
+  }
+  function fill(doc){
+    ['by','bm','bd'].forEach(function(id,i){
+      var sel=doc.getElementById(id); if(!sel) return;
+      sel.value=['1985','3','14'][i];
+      sel.dispatchEvent(new (doc.defaultView.Event)('change',{bubbles:true}));
+    });
+  }
+  Promise.all([ready(document.getElementById('a')), ready(document.getElementById('b')), ready(document.getElementById('c'))]).then(function(){
+    try{ setLeave(document.getElementById('b').contentDocument, 2); }catch(e){}
+    try{ fill(document.getElementById('c').contentDocument); }catch(e){}
+    document.title='mock ready';
+  });
+})();
+</script></body></html>
