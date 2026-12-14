@@ -261,7 +261,13 @@
     var names = [];
     for (var i = w.a; i <= w.b; i++) {
       if (days[i].hol && days[i].dow !== 0 && days[i].dow !== 6) {
-        names.push(days[i].hol.replace('대체공휴일 ', '').replace(/\s*\(.*\)$/, ''));
+        var nm = days[i].hol;
+        if (nm.indexOf('대체공휴일') === 0) {
+          var mm = nm.match(/\(([^)]+)\)/);
+          nm = mm ? mm[1] : '대체공휴일';
+        }
+        nm = nm.replace(' 연휴', '');
+        if (nm) names.push(nm);
       }
     }
     var uniq = [];
