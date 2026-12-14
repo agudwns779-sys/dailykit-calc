@@ -60,7 +60,7 @@
     </section>
 
     <section class="hero" aria-live="polite">
-      <div class="k">추천 조합 · 한 번에 연차 5일까지</div>
+      <div class="k">추천 조합 · 2027</div>
       <div class="big"><b id="topLen">9</b><em>일 연속</em></div>
       <p class="sub2" id="topPeriod">9월 11일(토) ~ 9월 19일(일)</p>
       <div class="chips" id="topChips"></div>
@@ -273,7 +273,8 @@
     var uniq = [];
     names.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
     var base;
-    if (uniq.length) base = uniq.slice(0, 2).join('·') + ' 연휴에 연차를 붙인 구간입니다.';
+    var nm2 = uniq.slice(0, 2).join('·');
+    if (uniq.length) base = w.cost > 0 ? nm2 + ' 연휴에 연차를 붙인 구간입니다.' : nm2 + ' 연휴로 이어지는 구간입니다.';
     else if (w.cost > 0) base = '주말 사이 평일 ' + w.cost + '일을 연차로 채운 구간입니다.';
     else base = '주말과 공휴일만으로 이어지는 구간입니다.';
 
