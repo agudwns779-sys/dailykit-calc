@@ -60,7 +60,7 @@
     </section>
 
     <section class="hero" aria-live="polite">
-      <div class="k">가장 긴 연휴</div>
+      <div class="k">추천 조합 · 한 번에 연차 5일까지</div>
       <div class="big"><b id="topLen">9</b><em>일 연속</em></div>
       <p class="sub2" id="topPeriod">9월 11일(토) ~ 9월 19일(일)</p>
       <div class="chips" id="topChips"></div>
@@ -74,8 +74,7 @@
 
   <section class="card">
     <h2><span class="n">2</span>추천 연휴 조합</h2>
-    <p class="hint">연차가 남는 순서대로, 길게 붙는 곳부터 골랐습니다. 날짜는 그대로 휴가 신청서에 적으면 됩니다.</p>
-    <div id="ranks"></div>
+    <p class="hint">연차가 남는 순서대로, 길게 붙는 곳부터 골랐습니다. 날짜는 그대로 휴가 신청서에 적으면 됩니다.</p>    <div id="ranks"></div>
   </section>
 
   <section class="card">
@@ -231,8 +230,9 @@
       W.push({ a: a, b: b, len: b - a + 1, cost: cost(a, b) });
     }
   }
-  function pick(k) {
-    var list = W.filter(function (w) { return w.cost <= k; });
+  function pick(k, cap) {
+    var lim = Math.min(k, (cap === undefined ? 5 : cap));
+    var list = W.filter(function (w) { return w.cost <= lim; });
     list.sort(function (x, y) { return (y.len - x.len) || (x.cost - y.cost) || (x.a - y.a); });
     var keep = [];
     for (var i = 0; i < list.length; i++) {
@@ -269,7 +269,7 @@
     if (has('광복절')) return '8월 중순 조합입니다. 여름 성수기 막바지라 항공권은 출발 2개월 전쯤이 가장 싼 구간입니다.';
     if (has('기독탄신일')) return '연말 성탄 연휴(12/25~12/27)에 연차를 붙였습니다. 연말 정산과 여행을 같이 잡기 좋은 시기입니다.';
     if (has('삼일절')) return '3월 초 조합입니다. 3월 1일이 평일이라 연차 없이도 사흘이 붙습니다.';
-    if (has('노동절')) return '5월 초, 노동절과 어린이날 사이를 잇는 조합입니다.';
+    if (has('노동절')) return '5월 초, 노동절(5/1)과 대체공휴일(5/3)이 주말에 붙는 구간입니다.';
     return '주말과 공휴일만으로 이어지는 구간입니다. 연차를 더 쓰면 앞뒤로 늘릴 수 있습니다.';
   }
 
@@ -298,6 +298,7 @@
       ranks.innerHTML = '<div class="rank"><div class="body"><div class="m">연차를 1일 이상 넣으면 추천 조합이 나옵니다.</div></div></div>';
       return;
     }
+    var all = pick(k, 30)[0];
     topLen.textContent = best.len;
     topPeriod.textContent = span(best);
     var we = count(best, 'weekend'), ho = count(best, 'hol'), lv = best.cost;
@@ -305,9 +306,12 @@
       (ho ? '<span class="chip mint">공휴일 ' + ho + '일</span>' : '') +
       '<span class="chip">주말 ' + we + '일</span>' +
       (lv ? '<span class="chip coral">연차 ' + lv + '일</span>' : '<span class="chip">연차 0일</span>');
-    topUse.textContent = lv === 0
-      ? '연차를 쓰지 않고 이어지는 구간입니다. 보유 ' + k + '일 중 0일을 씁니다.'
-      : '보유 ' + k + '일 중 ' + lv + '일만 쓰면 됩니다.' + (k > lv ? ' 남는 ' + (k - lv) + '일은 다른 연휴에 붙이세요.' : '');
+    var use = '보유 ' + k + '일 중 ' + lv + '일을 씁니다.';
+    if (k > lv) use += ' 남는 ' + (k - lv) + '일은 아래 다른 연휴에 붙이세요.';
+    if (all && all.len > best.len) {
+      use += ' 몰아 쓰면 ' + span(all) + ' ' + all.len + '일(연차 ' + all.cost + '일)도 가능합니다.';
+    }
+    topUse.textContent = use;
 
     var html = '';
     list.slice(0, 3).forEach(function (w, i) {
@@ -317,7 +321,7 @@
         '<div class="m">' + span(w) + '</div>' +
         '<div class="act">' + tip(w) + '</div></div></div>';
     });
-    html += '<p class="note">연차는 0일부터 ' + k + '일까지 쓰는 조합만 골랐습니다. 앞뒤 주말까지 세었기 때문에 실제 휴가 신청은 가운데 평일만 하시면 됩니다.</p>';
+    html += '<p class="note">한 번에 연차 5일을 넘기는 조합은 실제로 쓰기 어려워 뺐습니다. 연차를 몰아 쓰는 계획은 아래 0~12일 표와 맨 위 한 줄에서 볼 수 있습니다.</p>';
     ranks.innerHTML = html;
   }
 
@@ -325,7 +329,7 @@
   (function () {
     var tb = document.querySelector('#kTable tbody'), out = '';
     for (var n = 0; n <= 12; n++) {
-      var w = pick(n)[0];
+      var w = pick(n, 30)[0];
       if (!w) continue;
       out += '<tr><td class="d">' + n + '일</td><td class="n">' + w.len + '일</td><td>' + span(w) +
         (w.cost < n ? ' <span class="sub">(' + w.cost + '일 사용)</span>' : '') + '</td></tr>';
