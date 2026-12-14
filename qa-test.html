@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>QA harness (temporary)</title>
+<style>
+  body{margin:0;background:#101010;color:#eee;font:12px/1.4 -apple-system,Segoe UI,sans-serif}
+  .row{display:flex;gap:12px;padding:8px;align-items:flex-start}
+  .col{background:#1b1b1b;border:1px solid #333;border-radius:8px;padding:6px}
+  .lbl{font-weight:700;margin-bottom:4px;color:#F3769B}
+  iframe{border:0;background:#14100F;display:block}
+  #out{padding:8px 12px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:11.5px}
+  .ok{color:#8FE0B5}.bad{color:#ff8b8b}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col"><div class="lbl">390 × 844 (mobile)</div><iframe id="m" width="390" height="844"></iframe></div>
+  <div class="col"><div class="lbl">1280 × 900 (desktop)</div><iframe id="d" width="1280" height="900"></iframe></div>
+</div>
+<div id="out">loading…</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search).get('p') || 'annual-leave.html';
+  var frames = [['m',390],['d',1280]];
+  var results = [];
+  var done = 0;
+
+  frames.forEach(function(pair){
+    var f = document.getElementById(pair[0]), W = pair[1];
+    var errs = [];
+    f.addEventListener('load', function(){
+      try{
+        var w = f.contentWindow, doc = w.document;
+        w.addEventListener('error', function(e){ errs.push(String(e.message)); });
+        var de = doc.documentElement, body = doc.body;
+        var over = Math.max(de.scrollWidth, body.scrollWidth) - W;
+        var bad = [];
+        Array.prototype.forEach.call(doc.querySelectorAll('body *'), function(el){
+          var r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > W + 1) {
+            var tag = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '');
+            bad.push(tag + ' right=' + Math.round(r.right));
+          }
+        });
+        var imgs = Array.prototype.filter.call(doc.images, function(i){ return !i.complete || i.naturalWidth === 0; }).length;
+        results.push({
+          view: pair[0], width: W,
+          title: doc.title,
+          height: de.scrollHeight,
+          hScroll: over,
+          overflow: bad.slice(0, 8),
+          brokenImg: imgs,
+          links: doc.querySelectorAll('a[href]').length,
+          h1: (doc.querySelector('h1')||{}).textContent,
+          sample: pair[0] === 'm' ? (doc.querySelector('.hero .big b') || doc.querySelector('#topLen') || {}).textContent : ''
+        });
+      }catch(e){ results.push({view: pair[0], error: String(e)}); }
+      if (++done === frames.length) render();
+    });
+    f.src = p + (p.indexOf('?') < 0 ? '?' : '&') + 'qa=' + Date.now();
+  });
+
+  function render(){
+    var out = '';
+    results.forEach(function(r){
+      if (r.error) { out += '[' + r.view + '] ERROR ' + r.error + '\n'; return; }
+      out += '[' + r.view + ' ' + r.width + 'px] ' + r.title + '\n';
+      out += '  scrollHeight=' + r.height + '  hScrollOverflow=' + (r.hScroll > 0 ? r.hScroll + 'px  ' : '0 ') +
+             (r.hScroll > 0 ? 'OVERFLOW' : 'OK') + '\n';
+      out += '  overflowingElements=' + (r.overflow.length ? r.overflow.join(', ') : 'none') + '\n';
+      out += '  brokenImages=' + r.brokenImg + '  links=' + r.links + '  h1=' + r.h1 + '\n';
+      if (r.sample) out += '  heroNumber=' + r.sample + '\n';
+    });
+    var el = document.getElementById('out');
+    el.textContent = out;
+    el.className = results.some(function(r){ return r.error || r.hScroll > 0 || r.brokenImg > 0; }) ? 'bad' : 'ok';
+    document.title = 'QA ' + (results[0] && results[0].title || '');
+  }
+})();
+</script>
+</body>
+</html>
