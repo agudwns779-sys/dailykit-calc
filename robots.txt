@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agudwns779-sys.github.io/dailykit-calc/sitemap.xml

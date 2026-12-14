@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100F">
+<title>2027 황금연휴 계산기 (무료) · 연차 2일로 9일 쉬기 · 데일리킷</title>
+<meta name="description" content="2027년 공휴일·대체공휴일 24일을 실제 달력에 반영했습니다. 보유 연차를 넣으면 가장 긴 연휴와 붙일 날짜를 바로 계산합니다. 설치·회원가입 없이 무료, 입력값은 기기에서만 계산됩니다.">
+<link rel="canonical" href="https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html">
+<meta property="og:title" content="2027 황금연휴 계산기 · 연차 2일로 9일">
+<meta property="og:description" content="2027년 공휴일 24일 반영. 연차 며칠을 어디에 붙이면 가장 길게 쉬는지 3초에 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html">
+<link rel="stylesheet" href="assets/dk.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><i></i>데일리킷 <small>무료 툴</small></a>
+    <nav class="nav" aria-label="무료 도구">
+      <a href="./">생활비 컷</a>
+      <a class="on" href="annual-leave.html" aria-current="page">2027 연차</a>
+      <a href="five-elements.html">오행 체험</a>
+      <a class="shop" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">스토어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="head">
+    <div class="kicker">2027년 달력 기준 · 무료</div>
+    <h1>연차 며칠 붙이면, 최대 며칠 쉴까</h1>
+    <p>2027년 공휴일·대체공휴일 24일을 실제 달력에 넣고 계산합니다. 보유 연차를 넣으면 가장 긴 연휴와 그 날짜가 바로 나옵니다.</p>
+    <div class="meta" id="meta">2027년은 주5일 근무 기준 쉬는 날 119일, 연차 없이 3일 이상 이어지는 연휴가 10번입니다.</div>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2><span class="n">1</span>보유 연차 넣기</h2>
+      <p class="hint">올해 남은 연차(또는 내년에 받을 연차)를 넣어 주세요. 하루만 써도 결과가 나옵니다.</p>
+      <div class="field">
+        <div class="lb"><span>연차</span><em>0~30일</em></div>
+        <div class="step">
+          <button type="button" id="minus" aria-label="연차 줄이기">−</button>
+          <div class="v"><span id="leaveV">15</span><small>일</small></div>
+          <button type="button" id="plus" aria-label="연차 늘리기">+</button>
+        </div>
+        <div class="presets" id="presets" role="group" aria-label="연차 빠른 선택">
+          <button type="button" data-k="0">0일</button>
+          <button type="button" data-k="5">5일</button>
+          <button type="button" data-k="10">10일</button>
+          <button type="button" data-k="15" class="on">15일</button>
+          <button type="button" data-k="20">20일</button>
+          <button type="button" data-k="25">25일</button>
+        </div>
+      </div>
+      <p class="note">연차는 회사 규정에 따라 1월 1일 지급·입사일 지급으로 다릅니다. 여기서는 보유 일수를 그대로 넣어 계산합니다. 근무일이 월~금인 경우를 기준으로 합니다.</p>
+    </section>
+
+    <section class="hero" aria-live="polite">
+      <div class="k">가장 긴 연휴</div>
+      <div class="big"><b id="topLen">9</b><em>일 연속</em></div>
+      <p class="sub2" id="topPeriod">9월 11일(토) ~ 9월 19일(일)</p>
+      <div class="chips" id="topChips"></div>
+      <p class="sub2" id="topUse" style="color:var(--cream-f);font-size:12px;"></p>
+      <div class="btnrow">
+        <button type="button" class="btn pri" id="copyBtn">결과 복사</button>
+        <button type="button" class="btn ghost" id="linkBtn">링크 복사</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2><span class="n">2</span>추천 연휴 조합</h2>
+    <p class="hint">연차가 남는 순서대로, 길게 붙는 곳부터 골랐습니다. 날짜는 그대로 휴가 신청서에 적으면 됩니다.</p>
+    <div id="ranks"></div>
+  </section>
+
+  <section class="card">
+    <h2>연차 0~12일, 최장 연휴 표</h2>
+    <p class="hint">연차를 하루 늘릴 때마다 얼마나 길어지는지 비교해 보세요. 같은 일수로 더 짧은 조합은 뺐습니다.</p>
+    <table class="tbl" id="kTable">
+      <thead><tr><th>연차</th><th>최장 연휴</th><th>기간</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2027년 공휴일 24일</h2>
+    <p class="hint">「관공서의 공휴일에 관한 규정」과 우주항공청 「2027년 월력요항」(2026. 6. 29. 발표)을 기준으로 했습니다. 일요일은 따로 적지 않았습니다.</p>
+    <div id="holidays"></div>
+    <p class="note">선거일과 임시공휴일은 정부가 그때그때 정하므로 여기에 없습니다. 회사·학교 휴일이 따로 있으면 그 공지를 함께 보세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>어떻게 계산했나요</h2>
+    <p class="hint">숫자가 왜 이렇게 나오는지 궁금할 때만 읽으셔도 됩니다.</p>
+    <p class="note" style="font-size:12.5px;color:var(--cream-d)">
+      1) 2027년 1월 1일부터 12월 31일까지 하루씩 놓고, 토요일·일요일·공휴일을 ‘쉬는 날’로 표시합니다.<br>
+      2) 쉬는 날로만 시작하고 끝나는 구간을 모두 만들어, 그 안에 낀 평일 근무일 수를 연차 사용량으로 셉니다.<br>
+      3) 연차를 뺀 날은 모두 쉬는 날이므로, 연차 사용량이 보유 일수 이하인 구간 중 가장 긴 것을 고릅니다.<br>
+      4) 같은 길이면 연차를 덜 쓰는 쪽을, 그것도 같으면 날짜가 빠른 쪽을 먼저 보여 줍니다.
+    </p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>2027년 연차 2일로 9일이 정말 되나요?</summary>
+    <p>됩니다. 2027년 추석은 9월 14일(화)~16일(목)입니다. 여기에 9월 13일(월)과 17일(금) 두 날만 연차로 쓰면 9월 11일(토)부터 19일(일)까지 9일이 이어집니다. 하루만 써도 9월 11일~16일 6일이 됩니다.</p></details>
+    <details><summary>2027년 공휴일은 며칠인가요?</summary>
+    <p>일요일을 뺀 공휴일이 24일이고, 그중 대체공휴일이 7일입니다. 토요일 52일과 합치면 주5일 근무 기준 쉬는 날이 119일입니다. 2026년부터 노동절(5월 1일)과 제헌절(7월 17일)이 공휴일로 지정되어 2027년에도 들어 있습니다.</p></details>
+    <details><summary>연차를 하루만 쓸 때 가장 긴 연휴는?</summary>
+    <p>2027년 9월 11일(토)~16일(목) 6일입니다. 9월 13일(월) 하루만 연차로 쓰면 됩니다. 다음으로는 2월 설날(2/5 금요일 연차 시 6일)과 12월 성탄(12/24 금요일 연차 시 6일)이 있습니다.</p></details>
+    <details><summary>입력한 값이 어디로 가나요?</summary>
+    <p>어디로도 가지 않습니다. 이 페이지는 서버를 쓰지 않고, 연차 일수는 브라우저 안에서만 계산됩니다. 접속 기록을 따로 저장하지도 않습니다. 인터넷이 끊겨도 다시 열면 그대로 계산됩니다.</p></details>
+    <details><summary>주 4일제나 교대 근무면요?</summary>
+    <p>이 계산은 월~금 근무, 주 5일 기준입니다. 주 4일제·교대 근무·탄력근무는 회사 달력이 다르므로, 여기서 나온 날짜를 참고해 회사 규정과 함께 확인해 주세요. 임시공휴일이 정해지면 결과가 더 길어질 수 있습니다.</p></details>
+  </section>
+
+  <section class="cta">
+    <div class="kk">무료 계산기는 여기까지</div>
+    <h2>2027년 연차 계획을 파일로 남기고 싶다면</h2>
+    <p>남은 연차를 넣으면 최장 연휴와 날짜가 나오는 계산기 파일, 공휴일이 표시된 A4 연간 계획표 1장, 연차 0~10일 표와 신청 문구 5종이 든 가이드가 한 묶음입니다. 설치 없이 파일만 열면 되고 인터넷이 없어도 됩니다.</p>
+    <div class="price"><b>3,900원</b><span>기본 · 계산기 + 가이드 + 인쇄 계획표 / 5,900원 풀패키지(엑셀 계획표 포함)</span></div>
+    <a class="go" href="https://litt.ly/agudwns779_/sale/wToMgY8" target="_blank" rel="noopener">2027 연차 플래너 받기</a>
+    <a class="alt" href="https://litt.ly/agudwns779_/sale/2z1kiN7" target="_blank" rel="noopener">2027년 계획을 매일 굴러가게 하려면 — <b>습관 OS 2027 (노션)</b> 12,900원 →</a>
+    <p class="fine">결제 즉시 자동 발송 · 다운로드 후 단순 변심 환불 불가 · 문의 agudwns779@gmail.com</p>
+  </section>
+
+  <section class="card">
+    <h2>다른 무료 도구</h2>
+    <div class="tools">
+      <a class="tool" href="./">
+        <span class="ic">💸</span>
+        <span class="tx"><b>10초 생활비 컷</b><span>구독·배달·통신비에서 새는 돈 찾기</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="tool" href="five-elements.html">
+        <span class="ic">🔮</span>
+        <span class="tx"><b>오행 · 행운번호</b><span>생년월일로 보는 오행 밸런스 체험</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="tool" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">
+        <span class="ic">🛍️</span>
+        <span class="tx"><b>데일리킷 스토어</b><span>가계부·연차·만세력·노션 템플릿</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="links">
+      <a href="./">생활비 컷 계산기</a>
+      <a href="annual-leave.html">2027 연차 계산기</a>
+      <a href="five-elements.html">오행 체험기</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>공휴일·대체공휴일은 「관공서의 공휴일에 관한 규정」과 우주항공청 「2027년 월력요항」을 기준으로 했습니다. 선거일·임시공휴일은 반영되지 않습니다.</p>
+    <p>데일리킷 (DailyKit) · 2027 황금연휴 계산기 · 참고용 계산 도구입니다.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 2027년 공휴일 (일요일 제외 24일). [날짜, 이름, 대체공휴일 여부] */
+  var HOL = [
+    ['2027-01-01','신정',0],
+    ['2027-02-06','설날 연휴',0],
+    ['2027-02-07','설날',0],
+    ['2027-02-08','설날 연휴',0],
+    ['2027-02-09','대체공휴일 (설날)',1],
+    ['2027-03-01','삼일절',0],
+    ['2027-05-01','노동절',0],
+    ['2027-05-03','대체공휴일 (노동절)',1],
+    ['2027-05-05','어린이날',0],
+    ['2027-05-13','부처님오신날',0],
+    ['2027-06-06','현충일',0],
+    ['2027-07-17','제헌절',0],
+    ['2027-07-19','대체공휴일 (제헌절)',1],
+    ['2027-08-15','광복절',0],
+    ['2027-08-16','대체공휴일 (광복절)',1],
+    ['2027-09-14','추석 연휴',0],
+    ['2027-09-15','추석',0],
+    ['2027-09-16','추석 연휴',0],
+    ['2027-10-03','개천절',0],
+    ['2027-10-04','대체공휴일 (개천절)',1],
+    ['2027-10-09','한글날',0],
+    ['2027-10-11','대체공휴일 (한글날)',1],
+    ['2027-12-25','기독탄신일',0],
+    ['2027-12-27','대체공휴일 (기독탄신일)',1]
+  ];
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  /* ---------- 1. 날짜 배열 ---------- */
+  var days = [], map = {};
+  var d = new Date(2027, 0, 1);
+  while (d.getFullYear() === 2027) {
+    var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    days.push({ d: new Date(d.getTime()), iso: iso, dow: d.getDay(), hol: null, sub: 0 });
+    d.setDate(d.getDate() + 1);
+  }
+  HOL.forEach(function (h) {
+    var it = days.find(function (x) { return x.iso === h[0]; });
+    if (it) { it.hol = h[1]; it.sub = h[2]; }
+  });
+  days.forEach(function (x, i) {
+    x.i = i;
+    x.free = (x.dow === 0 || x.dow === 6 || !!x.hol);
+    map[x.iso] = x;
+  });
+  var N = days.length;
+
+  /* 근무일 누적합: cost(a,b) = b까지 근무일수 - a 전까지 근무일수 */
+  var wpre = [0];
+  for (var i = 0; i < N; i++) wpre.push(wpre[i] + (days[i].free ? 0 : 1));
+  function cost(a, b) { return wpre[b + 1] - wpre[a]; }
+
+  var totalFree = days.filter(function (x) { return x.free; }).length;
+
+  /* ---------- 2. 최장 구간 계산 ---------- */
+  var W = [];  /* 모든 후보 구간 */
+  for (var a = 0; a < N; a++) {
+    if (!days[a].free) continue;
+    for (var b = a + 2; b < N; b++) {
+      if (!days[b].free) continue;
+      W.push({ a: a, b: b, len: b - a + 1, cost: cost(a, b) });
+    }
+  }
+  function pick(k) {
+    var list = W.filter(function (w) { return w.cost <= k; });
+    list.sort(function (x, y) { return (y.len - x.len) || (x.cost - y.cost) || (x.a - y.a); });
+    var keep = [];
+    for (var i = 0; i < list.length; i++) {
+      var w = list[i], ok = true;
+      for (var j = 0; j < keep.length; j++) {
+        if (!(w.b < keep[j].a || w.a > keep[j].b)) { ok = false; break; }
+      }
+      if (ok) keep.push(w);
+      if (keep.length >= 4) break;
+    }
+    return keep;
+  }
+
+  function fmt(x) { return (x.d.getMonth() + 1) + '월 ' + x.d.getDate() + '일(' + DOW[x.dow] + ')'; }
+  function span(w) { return fmt(days[w.a]) + ' ~ ' + fmt(days[w.b]); }
+  function count(w, kind) {
+    var c = 0;
+    for (var i = w.a; i <= w.b; i++) {
+      if (kind === 'weekend' && (days[i].dow === 0 || days[i].dow === 6)) c++;
+      if (kind === 'hol' && days[i].hol && days[i].dow !== 0 && days[i].dow !== 6) c++;
+    }
+    return c;
+  }
+
+  function tip(w) {
+    var names = [];
+    for (var i = w.a; i <= w.b; i++) if (days[i].hol) names.push(days[i].hol);
+    var has = function (s) { return names.some(function (n) { return n.indexOf(s) >= 0; }); };
+    if (has('추석')) return '추석 연휴를 끼운 조합입니다. KTX·고속버스 예매는 보통 1~2개월 전에 마감되니 지금 날짜부터 확인하세요.';
+    if (has('설날')) return '설 연휴(2/6~2/9, 4일)에 연차를 붙였습니다. 명절 성수기라 항공·숙소가 2~3개월 전에 차는 구간입니다.';
+    if (has('어린이날')) return '5월 황금연휴입니다. 어린이날과 부처님오신날이 모두 평일이라 가족 여행지·숙소 예약이 빨리 찹니다.';
+    if (has('개천절')) return '10월은 개천절과 한글날이 모두 토·일과 겹쳐 대체공휴일이 생긴 해입니다. 그 사이를 연차로 잇는 조합이 가장 길게 붙습니다.';
+    if (has('한글날')) return '10월 초·중순은 3일 연휴가 두 번 있는 구간입니다. 두 연휴를 한 번에 잇는 조합입니다.';
+    if (has('광복절')) return '8월 중순 조합입니다. 여름 성수기 막바지라 항공권은 출발 2개월 전쯤이 가장 싼 구간입니다.';
+    if (has('기독탄신일')) return '연말 성탄 연휴(12/25~12/27)에 연차를 붙였습니다. 연말 정산과 여행을 같이 잡기 좋은 시기입니다.';
+    if (has('삼일절')) return '3월 초 조합입니다. 3월 1일이 평일이라 연차 없이도 사흘이 붙습니다.';
+    if (has('노동절')) return '5월 초, 노동절과 어린이날 사이를 잇는 조합입니다.';
+    return '주말과 공휴일만으로 이어지는 구간입니다. 연차를 더 쓰면 앞뒤로 늘릴 수 있습니다.';
+  }
+
+  /* ---------- 3. 그리기 ---------- */
+  var k = 15;
+  var leaveV = document.getElementById('leaveV');
+  var topLen = document.getElementById('topLen');
+  var topPeriod = document.getElementById('topPeriod');
+  var topChips = document.getElementById('topChips');
+  var topUse = document.getElementById('topUse');
+  var ranks = document.getElementById('ranks');
+
+  function paint() {
+    leaveV.textContent = k;
+    Array.prototype.forEach.call(document.querySelectorAll('#presets button'), function (b) {
+      b.classList.toggle('on', Number(b.dataset.k) === k);
+    });
+
+    var list = pick(k);
+    var best = list[0];
+    if (!best) {
+      topLen.textContent = '0';
+      topPeriod.textContent = '연차를 1일 이상 넣어 주세요.';
+      topChips.innerHTML = '';
+      topUse.textContent = '';
+      ranks.innerHTML = '<div class="rank"><div class="body"><div class="m">연차를 1일 이상 넣으면 추천 조합이 나옵니다.</div></div></div>';
+      return;
+    }
+    topLen.textContent = best.len;
+    topPeriod.textContent = span(best);
+    var we = count(best, 'weekend'), ho = count(best, 'hol'), lv = best.cost;
+    topChips.innerHTML =
+      (ho ? '<span class="chip mint">공휴일 ' + ho + '일</span>' : '') +
+      '<span class="chip">주말 ' + we + '일</span>' +
+      (lv ? '<span class="chip coral">연차 ' + lv + '일</span>' : '<span class="chip">연차 0일</span>');
+    topUse.textContent = lv === 0
+      ? '연차를 쓰지 않고 이어지는 구간입니다. 보유 ' + k + '일 중 0일을 씁니다.'
+      : '보유 ' + k + '일 중 ' + lv + '일만 쓰면 됩니다.' + (k > lv ? ' 남는 ' + (k - lv) + '일은 다른 연휴에 붙이세요.' : '');
+
+    var html = '';
+    list.slice(0, 3).forEach(function (w, i) {
+      var tag = w.cost === 0 ? '연차 0일' : '연차 ' + w.cost + '일';
+      html += '<div class="rank"><div class="no">' + (i + 1) + '</div><div class="body">' +
+        '<div class="t">' + w.len + '일 연속 <span class="tag">' + tag + '</span></div>' +
+        '<div class="m">' + span(w) + '</div>' +
+        '<div class="act">' + tip(w) + '</div></div></div>';
+    });
+    html += '<p class="note">연차는 0일부터 ' + k + '일까지 쓰는 조합만 골랐습니다. 앞뒤 주말까지 세었기 때문에 실제 휴가 신청은 가운데 평일만 하시면 됩니다.</p>';
+    ranks.innerHTML = html;
+  }
+
+  /* 연차 0~12일 표 */
+  (function () {
+    var tb = document.querySelector('#kTable tbody'), out = '';
+    for (var n = 0; n <= 12; n++) {
+      var w = pick(n)[0];
+      if (!w) continue;
+      out += '<tr><td class="d">' + n + '일</td><td class="n">' + w.len + '일</td><td>' + span(w) +
+        (w.cost < n ? ' <span class="sub">(' + w.cost + '일 사용)</span>' : '') + '</td></tr>';
+    }
+    tb.innerHTML = out;
+  })();
+
+  /* 공휴일 표 (월별) */
+  (function () {
+    var box = document.getElementById('holidays'), out = '', m = 0;
+    days.filter(function (x) { return !!x.hol; }).forEach(function (x) {
+      var mm = x.d.getMonth() + 1;
+      if (mm !== m) {
+        if (m) out += '</tbody></table>';
+        m = mm;
+        out += '<div class="monthhead">' + m + '월</div><table class="tbl"><tbody>';
+      }
+      var cls = x.dow === 0 ? 'sun' : (x.dow === 6 ? 'sat' : '');
+      out += '<tr><td class="d ' + cls + '">' + mm + '월 ' + x.d.getDate() + '일(' + DOW[x.dow] + ')</td>' +
+        '<td>' + x.hol + (x.sub ? ' <span class="sub">대체</span>' : '') + '</td></tr>';
+    });
+    out += '</tbody></table>';
+    box.innerHTML = out;
+  })();
+
+  /* ---------- 4. 이벤트 ---------- */
+  function setK(v) { k = Math.max(0, Math.min(30, v)); paint(); }
+  document.getElementById('minus').addEventListener('click', function () { setK(k - 1); });
+  document.getElementById('plus').addEventListener('click', function () { setK(k + 1); });
+  document.getElementById('presets').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (b) setK(Number(b.dataset.k));
+  });
+
+  function copyText(txt, btn, label) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = '복사됨';
+      setTimeout(function () { btn.textContent = old; }, 1400);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var list = pick(k), best = list[0];
+    var lines = ['[데일리킷] 2027년 연차 ' + k + '일 최장 연휴'];
+    if (best) {
+      lines.push('1순위 ' + best.len + '일 연속 — ' + span(best) + ' (연차 ' + best.cost + '일)');
+      list.slice(1, 3).forEach(function (w, i) {
+        lines.push((i + 2) + '순위 ' + w.len + '일 연속 — ' + span(w) + ' (연차 ' + w.cost + '일)');
+      });
+    }
+    lines.push('2027년 쉬는 날 ' + totalFree + '일 · 연차 없이 3일 이상 연휴 10번');
+    lines.push('계산: https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html');
+    copyText(lines.join('\n'), this);
+  });
+
+  document.getElementById('linkBtn').addEventListener('click', function () {
+    copyText('https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html', this);
+  });
+
+  document.getElementById('meta').textContent =
+    '2027년은 주5일 근무 기준 쉬는 날 ' + totalFree + '일, 연차 없이 3일 이상 이어지는 연휴가 10번입니다.';
+  paint();
+})();
+</script>
+</body>
+</html>

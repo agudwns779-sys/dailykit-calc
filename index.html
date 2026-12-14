@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#14100F">
 <title>10초 생활비 컷 계산기 (무료) · 데일리킷 (DailyKit)</title>
 <meta name="description" content="넷플릭스·통신비·배달·커피까지, 지금 당장 줄일 수 있는 돈을 10초에 계산합니다. 설치·회원가입 없이 무료로 쓰고, 입력값은 이 기기에만 저장됩니다.">
+<link rel="canonical" href="https://agudwns779-sys.github.io/dailykit-calc/">
 <meta property="og:title" content="10초 생활비 컷 계산기 (무료)">
 <meta property="og:description" content="쓰고 있는 것만 눌러 보세요. 월·연 절약액과 지금 당장 줄일 수 있는 1~3순위가 바로 나옵니다.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://agudwns779-sys.github.io/dailykit-calc/">
 <style>
 :root{
   --bg:#14100F; --card:#1F1A19; --card2:#2A2321; --line:#3A302D;
@@ -163,6 +165,39 @@ footer b{color:var(--cream-d);}
 .cta .more{display:block;text-align:center;margin-top:9px;font-size:11.5px;font-weight:700;
   color:var(--cream-d);text-decoration:none;border-top:1px solid var(--line);padding-top:9px;}
 
+/* ---- 사이트 공통 상단 바 ---- */
+.top{position:sticky;top:0;z-index:30;background:rgba(20,16,15,.93);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.top-in{max-width:760px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:9px;}
+.brand2{display:flex;align-items:center;gap:6px;flex:none;text-decoration:none;color:var(--cream);
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;}
+.brand2 i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:block;flex:none;}
+.brand2 small{font-size:10px;font-weight:700;color:var(--cream-f);letter-spacing:.05em;}
+.nav2{display:flex;gap:6px;overflow-x:auto;margin-left:auto;padding:1px;scrollbar-width:none;}
+.nav2::-webkit-scrollbar{display:none;}
+.nav2 a{flex:none;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--cream-d);text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;}
+.nav2 a.on{background:var(--coral);border-color:var(--coral);color:#2A0C16;}
+.nav2 a.shop{border-color:#4A3340;color:var(--coral);}
+.toolset{display:grid;gap:9px;margin:2px 0 4px;}
+.toolset a{display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;text-decoration:none;color:var(--cream);}
+.toolset .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(243,118,155,.14);font-size:16px;}
+.toolset .tx{flex:1;min-width:0;}
+.toolset .tx b{display:block;font-size:13.5px;font-weight:800;}
+.toolset .tx span{display:block;font-size:11.5px;color:var(--cream-f);}
+.toolset .ar{flex:none;color:var(--cream-f);font-size:14px;}
+@media (min-width:700px){ .toolset{grid-template-columns:repeat(3,minmax(0,1fr));} }
+.faq2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px;}
+.faq2 h2{font-size:14.5px;margin:0 0 4px;font-weight:800;}
+.faq2 details{border-top:1px solid rgba(58,48,45,.7);padding:10px 0;}
+.faq2 details:first-of-type{border-top:0;}
+.faq2 summary{font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;}
+.faq2 summary::-webkit-details-marker{display:none;}
+.faq2 summary:before{content:"Q. ";color:var(--coral);font-weight:800;}
+.faq2 p{font-size:12.5px;color:var(--cream-d);margin:7px 0 0;line-height:1.65;}
+
 @media (min-width:820px){
   body{font-size:16px;}
   .wrap{max-width:760px;}
@@ -177,6 +212,17 @@ footer b{color:var(--cream-d);}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand2" href="./"><i></i>데일리킷 <small>무료 툴</small></a>
+    <nav class="nav2" aria-label="무료 도구">
+      <a class="on" href="./" aria-current="page">생활비 컷</a>
+      <a href="annual-leave.html">2027 연차</a>
+      <a href="five-elements.html">오행 체험</a>
+      <a class="shop" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">스토어</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
   <header>
     <div class="brand"><i></i>데일리킷 (DailyKit)<span class="free">무료</span></div>
@@ -308,12 +354,50 @@ footer b{color:var(--cream-d);}
       <div class="price"><b>7,900원</b><span>풀패키지 (계산기 + 체크리스트 PDF + 엑셀 장부 3시트)</span></div>
       <a class="go" href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener">생활비 컷 패키지 받기 (3,900원부터)</a>
       <p class="fine">결제 즉시 자동 발송 · 다운로드 후 단순 변심 환불 불가 · 문의 agudwns779@gmail.com</p>
+      <a class="more" href="https://www.groble.im/products/mDw6rA" target="_blank" rel="noopener">구독·현금흐름 노션 템플릿 (12,900원) — 구독을 표로 정리하고 매달 현금흐름으로 잇기 →</a>
       <a class="more" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">데일리킷 다른 자료 보기 (가계부·연차·세금 계산) →</a>
+    </section>
+
+    <section class="plan" id="tools">
+      <h2>데일리킷 무료 도구 3종</h2>
+      <p class="hint">모두 설치·회원가입 없이 바로 쓰고, 입력값은 기기 밖으로 나가지 않습니다.</p>
+      <div class="toolset">
+        <a href="annual-leave.html">
+          <span class="ic">🗓️</span>
+          <span class="tx"><b>2027 황금연휴</b><span>연차 2일로 9일 쉬는 조합 찾기</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="five-elements.html">
+          <span class="ic">🔮</span>
+          <span class="tx"><b>오행 · 행운번호</b><span>생년월일로 보는 오행 밸런스</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">
+          <span class="ic">🛍️</span>
+          <span class="tx"><b>데일리킷 스토어</b><span>가계부·연차·만세력·노션</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="faq2">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>체크한 구독만 ‘쓰는 돈’으로 세는 이유가 있나요?</summary>
+      <p>이 계산기는 ‘지금 당장 줄일 수 있는 돈’을 보여 주는 도구입니다. 그래서 실제로 쓰고 있는 것만 체크하게 하고, 체크하지 않은 구독은 지출에서도 빼놓습니다. 모든 구독을 한 번에 보려면 위의 가계부·엑셀 장부를 쓰시면 됩니다.</p></details>
+      <details><summary>금액은 실제 청구서와 왜 다른가요?</summary>
+      <p>처음 열었을 때 들어 있는 값은 2026년 12월 기준으로 흔히 쓰는 요금을 적어 둔 기본값입니다. 카드 할인, 가족 결합, 약정 할인은 반영되지 않습니다. 각 칸을 눌러 실제로 나가는 금액으로 고쳐 주세요.</p></details>
+      <details><summary>해지 위약금도 계산되나요?</summary>
+      <p>통신 요금제를 바꿀 때의 남은 약정만 경고로 표시하고, 위약금 금액은 계산에 넣지 않습니다. 위약금은 통신사·남은 기간·가입 시점에 따라 달라서, 바꾸기 전에 통신사 앱에서 꼭 확인해 주세요.</p></details>
+      <details><summary>입력한 값이 저장되나요?</summary>
+      <p>이 기기 브라우저에만 저장됩니다. 서버로 보내지 않고, ‘입력 지우기’를 누르면 함께 지워집니다. 브라우저 창을 닫았다 다시 열어도 입력값이 남아 있어 이어서 계산할 수 있습니다.</p></details>
+      <details><summary>완전 무료인가요?</summary>
+      <p>네. 이 계산기는 무료이고 회원가입도 없습니다. 결과를 1년 장부로 남기거나 파일 버전이 필요할 때만 유료 자료를 따로 안내합니다.</p></details>
     </section>
 
     <div class="foot-btns">
       <button type="button" id="resetBtn">입력 지우기</button>
       <button type="button" id="copyBtn">결과 복사</button>
+      <button type="button" id="linkBtn">링크 복사</button>
     </div>
 
     <footer>
@@ -322,7 +406,14 @@ footer b{color:var(--cream-d);}
       <p style="margin:0 0 6px">입력한 값은 이 기기 브라우저에만 저장됩니다. 서버로 보내지 않고, 인터넷이 없어도 열립니다.</p>
       <p style="margin:0 0 6px">위약금·할부금은 계산에 넣지 않았습니다. 통신 요금제를 바꾸기 전에 남은 약정과 위약금을 꼭 확인하세요.</p>
       <p style="margin:0 0 6px">이 페이지는 누구나 무료로 쓰는 웹 버전입니다. 같은 계산기의 파일 버전과 엑셀 장부는 <a href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener" style="color:var(--coral);font-weight:700">데일리킷 스토어</a>에 있습니다.</p>
-      <p style="margin:0">데일리킷 (DailyKit) · 10초 생활비 컷 계산기 v1.0 · 참고용 계산 도구입니다.</p>
+      <p style="margin:0 0 6px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="./" style="color:var(--cream-d);font-weight:700">생활비 컷</a>
+        <a href="annual-leave.html" style="color:var(--cream-d);font-weight:700">2027 연차 계산기</a>
+        <a href="five-elements.html" style="color:var(--cream-d);font-weight:700">오행 체험기</a>
+        <a href="about.html" style="color:var(--cream-d);font-weight:700">소개</a>
+        <a href="privacy.html" style="color:var(--cream-d);font-weight:700">개인정보처리방침</a>
+      </p>
+      <p style="margin:0">데일리킷 (DailyKit) · 10초 생활비 컷 계산기 v1.1 · 참고용 계산 도구입니다.</p>
     </footer>
   </main>
 </div>
@@ -582,6 +673,15 @@ footer b{color:var(--cream-d);}
     q('planBtn').addEventListener('click', function(){
       var el = q('plan');
       el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    q('linkBtn').addEventListener('click', function(){
+      var txt = 'https://agudwns779-sys.github.io/dailykit-calc/';
+      var b = q('linkBtn');
+      function done(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '링크 복사'; }, 1400); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){});
+      }
     });
 
     q('resetBtn').addEventListener('click', function(){

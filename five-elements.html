@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100F">
+<title>10초 무료 오행·행운번호 체험기 · 데일리킷</title>
+<meta name="description" content="생년월일만 넣으면 서버 전송 없이 브라우저 안에서 오행 밸런스와 오늘의 참고 번호를 계산합니다. 설치·회원가입 없이 무료, 입력값은 저장하지 않습니다.">
+<link rel="canonical" href="https://agudwns779-sys.github.io/dailykit-calc/five-elements.html">
+<meta property="og:title" content="10초 무료 오행·행운번호 체험기">
+<meta property="og:description" content="생년월일로 보는 오행 5기운 밸런스와 오늘의 참고 번호 한 세트. 브라우저 안에서만 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agudwns779-sys.github.io/dailykit-calc/five-elements.html">
+<link rel="stylesheet" href="assets/dk.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><i></i>데일리킷 <small>무료 툴</small></a>
+    <nav class="nav" aria-label="무료 도구">
+      <a href="./">생활비 컷</a>
+      <a href="annual-leave.html">2027 연차</a>
+      <a class="on" href="five-elements.html" aria-current="page">오행 체험</a>
+      <a class="shop" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">스토어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="head">
+    <div class="kicker">생년월일 입력 · 무료 체험</div>
+    <h1>내 오행, 다섯 기운의 균형</h1>
+    <p>생년월일을 넣으면 년주·일주 네 글자를 뽑아 목·화·토·금·수 분포와 오늘의 참고 번호 한 세트를 브라우저 안에서만 계산합니다. 서버로 보내지 않고, 입력값을 저장하지도 않습니다.</p>
+    <div class="meta">양력 생년월일 기준 · 만 나이와 무관 · 24절기 입춘 경계는 아래 설명을 봐 주세요.</div>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2><span class="n">1</span>생년월일 넣기</h2>
+      <p class="hint">양력으로 적어 주세요. 시간은 필요 없습니다.</p>
+      <div class="field">
+        <div class="lb"><span>태어난 날</span><em>양력</em></div>
+        <div style="display:flex;gap:8px;">
+          <div class="inp" style="flex:1.25">
+            <select id="by" aria-label="태어난 해"><option value="">해</option></select>
+          </div>
+          <div class="inp" style="flex:1">
+            <select id="bm" aria-label="태어난 달"><option value="">월</option></select>
+          </div>
+          <div class="inp" style="flex:1">
+            <select id="bd" aria-label="태어난 일"><option value="">일</option></select>
+          </div>
+        </div>
+      </div>
+      <label class="field" style="display:flex;gap:9px;align-items:flex-start;cursor:pointer;">
+        <input type="checkbox" id="ipchun" style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:#F3769B;">
+        <span style="font-size:12.5px;color:var(--cream-d);line-height:1.5">1월 1일~2월 3일 출생은 전년도(지난해) 간지로 계산 — 사주에서 입춘 전은 전년도로 봅니다</span>
+      </label>
+      <p class="note">입력한 생년월일은 화면 계산에만 쓰고 저장·전송하지 않습니다. 새로고침하면 사라집니다.</p>
+    </section>
+
+    <section class="hero" id="result" aria-live="polite">
+      <div class="k" id="rKicker">생년월일을 넣으면 여기에 결과가 나옵니다</div>
+      <div class="big"><b id="rGap" style="font-size:24px;">—</b></div>
+      <p class="sub2" id="rPillars">예) 1990년 1월 1일 → 년주 경오 · 일주 …</p>
+      <div class="chips" id="rChips"></div>
+      <p class="sub2" id="rUse" style="color:var(--cream-f);font-size:12px;">시간(시주)을 넣지 않아도 정확히 계산되는 년주·일주 네 글자를 씁니다.</p>
+    </section>
+  </div>
+
+  <section class="card" id="ohCard" hidden>
+    <h2><span class="n">2</span>오행 밸런스</h2>
+    <p class="hint">네 글자에 든 기운을 세었습니다. 많다고 좋고 적다고 나쁜 것이 아니라, 어디에 몰려 있는지를 봅니다.</p>
+    <div class="bars" id="bars"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="rank" style="margin:0"><div class="body">
+        <div class="t">강한 기운 <span class="tag" id="strongTag">—</span></div>
+        <div class="act" id="strongTxt">—</div>
+      </div></div>
+      <div class="rank" style="margin:0"><div class="body">
+        <div class="t">보완할 기운 <span class="tag" id="weakTag">—</span></div>
+        <div class="act" id="weakTxt">—</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="card" id="numCard" hidden>
+    <h2><span class="n">3</span>오늘의 참고 번호</h2>
+    <p class="hint">생년월일과 오늘 날짜로 만든 한 세트입니다. 날짜가 바뀌면 번호도 바뀝니다. 재미로 보는 참고용이며 당첨을 보장하지 않습니다.</p>
+    <div id="balls" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div>
+    <p class="note" id="numNote"></p>
+    <div class="btnrow">
+      <button type="button" class="btn pri" id="copyBtn">결과 복사</button>
+      <button type="button" class="btn ghost" id="linkBtn">링크 복사</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>계산 방법과 한계</h2>
+    <p class="hint">믿고 안 믿고를 떠나, 무엇을 어떻게 계산했는지 먼저 적어 둡니다.</p>
+    <p class="note" style="font-size:12.5px;color:var(--cream-d)">
+      · 년주는 60갑자(갑자~계해)를 해마다 하나씩 옮겨 붙입니다. 2027년은 정미년입니다.<br>
+      · 일주는 60일마다 한 바퀴 도는 간지를 날짜에 그대로 대응시킵니다. 기준점은 2027년 2월 7일 정사일이고, 만세력과 대조해 확인했습니다.<br>
+      · 시주(태어난 시각)와 월주(절기)는 넣지 않았습니다. 정확한 시각과 절기 경계는 사람마다 달라서, 입력값만으로 틀림없이 계산되는 년주·일주 네 글자만 씁니다.<br>
+      · 1월 1일~2월 3일 출생은 입춘 전이라 전년도 간지로 보는 것이 전통 방식입니다. 위 체크박스로 바꿀 수 있습니다.
+    </p>
+    <div class="chips" style="margin-top:10px"><span class="chip" id="todayGanji">오늘 일진 계산 중…</span></div>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>오행이 뭐예요?</summary>
+    <p>목·화·토·금·수 다섯 기운입니다. 사주에서는 태어난 해·달·날·시의 간지 여덟 글자에 이 다섯 기운이 몇 개씩 들어 있는지 봅니다. 여기서는 그중 정확히 계산되는 네 글자(년주·일주)만 셉니다.</p></details>
+    <details><summary>행운번호는 어떻게 나오나요?</summary>
+    <p>생년월일과 오늘 날짜를 숫자로 바꿔 섞은 뒤, 1~45 안에서 겹치지 않는 6개를 뽑습니다. 같은 날 다시 열면 같은 번호가 나오고, 날짜가 바뀌면 새 번호가 나옵니다. 특정 번호가 나올 확률을 높이는 계산은 아닙니다.</p></details>
+    <details><summary>생년월일이 서버로 가나요?</summary>
+    <p>가지 않습니다. 이 페이지는 서버도, 데이터베이스도 쓰지 않습니다. 계산은 지금 보고 있는 브라우저 안에서 끝나고, 입력값은 저장하지 않습니다. 새로고침하면 처음 화면으로 돌아갑니다.</p></details>
+    <details><summary>태어난 시간을 넣으면 더 정확해지나요?</summary>
+    <p>전통 명리에서는 시주까지 여덟 글자를 봅니다. 다만 시각은 진태양시 보정과 절기 경계 때문에 하루 중에서도 갈립니다. 이 체험기는 그 부분을 흉내 내지 않고, 확실한 네 글자만 보여 줍니다. 여덟 글자 전체와 궁합이 필요하면 아래 만세력 분석기를 쓰시면 됩니다.</p></details>
+  </section>
+
+  <section class="cta">
+    <div class="kk">무료 체험은 여기까지</div>
+    <h2>여덟 글자 전체와 궁합까지 보려면</h2>
+    <p>태어난 시각까지 넣어 사주 여덟 글자와 오행 분포, 두 사람의 궁합, 2027년 신년운세를 한 파일에서 봅니다. 표와 해설이 함께 들어 있어 읽는 데 오래 걸리지 않습니다.</p>
+    <div class="price"><b>9,900원</b><span>2027 만세력 신년운세 궁합 분석기</span></div>
+    <a class="go" href="https://litt.ly/agudwns779_/sale/JnZO9P1" target="_blank" rel="noopener">만세력 궁합 분석기 받기</a>
+    <a class="alt" href="https://litt.ly/agudwns779_/sale/oDzYWH3" target="_blank" rel="noopener">사주와 번호를 같이 — <b>사주 분석기 + 로또 조합기 2종 세트</b> 12,900원 →</a>
+    <p class="fine">결제 즉시 자동 발송 · 다운로드 후 단순 변심 환불 불가 · 문의 agudwns779@gmail.com</p>
+  </section>
+
+  <section class="card">
+    <h2>다른 무료 도구</h2>
+    <div class="tools">
+      <a class="tool" href="./">
+        <span class="ic">💸</span>
+        <span class="tx"><b>10초 생활비 컷</b><span>구독·배달·통신비에서 새는 돈 찾기</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="tool" href="annual-leave.html">
+        <span class="ic">🗓️</span>
+        <span class="tx"><b>2027 황금연휴</b><span>연차 2일로 9일 쉬는 조합 찾기</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="tool" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">
+        <span class="ic">🛍️</span>
+        <span class="tx"><b>데일리킷 스토어</b><span>가계부·연차·만세력·노션 템플릿</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="links">
+      <a href="./">생활비 컷 계산기</a>
+      <a href="annual-leave.html">2027 연차 계산기</a>
+      <a href="five-elements.html">오행 체험기</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>이 체험기는 전통 명리학의 간지 계산을 참고해 만든 재미용 도구입니다. 의학·투자·법률 판단의 근거로 쓰지 마세요.</p>
+    <p>데일리킷 (DailyKit) · 무료 오행·행운번호 체험기 · 참고용입니다.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var STEM = ['갑','을','병','정','무','기','경','신','임','계'];
+  var STEM_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  var BRANCH = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  var BRANCH_H = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  var STEM_EL = ['목','목','화','화','토','토','금','금','수','수'];
+  var BRANCH_EL = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+  var ELS = ['목','화','토','금','수'];
+  var EL_HEX = {목:'#8FE0B5', 화:'#F3769B', 토:'#F3C77E', 금:'#E6E1D8', 수:'#8FC8E0'};
+  var EL_ATTR = {
+    목:'시작과 성장. 새로 벌이는 일, 배우는 일에서 힘이 납니다.',
+    화:'표현과 열정. 말과 분위기로 사람을 움직이는 쪽입니다.',
+    토:'안정과 중재. 벌인 일을 끝까지 굴러가게 만드는 힘입니다.',
+    금:'결단과 정리. 끊고 고르는 일에서 실수가 적습니다.',
+    수:'지혜와 유연. 흐름을 읽고 비켜 가는 감각이 좋습니다.'
+  };
+  var EL_BOOST = {
+    목:'청록색 · 동쪽 · 3과 8',
+    화:'붉은색 · 남쪽 · 2와 7',
+    토:'노란색 · 중앙 · 5와 10',
+    금:'흰색 · 서쪽 · 4와 9',
+    수:'검은색 · 북쪽 · 1과 6'
+  };
+
+  /* ---------- 셀렉트 채우기 ---------- */
+  var by = document.getElementById('by'), bm = document.getElementById('bm'), bd = document.getElementById('bd');
+  var curY = new Date().getFullYear();
+  var h = '';
+  for (var y = curY; y >= 1930; y--) h += '<option value="' + y + '">' + y + '년</option>';
+  by.innerHTML = '<option value="">해</option>' + h;
+  h = '';
+  for (var m = 1; m <= 12; m++) h += '<option value="' + m + '">' + m + '월</option>';
+  bm.innerHTML = '<option value="">월</option>' + h;
+
+  function fillDays() {
+    var keep = bd.value;
+    var mx = 31;
+    if (bm.value) mx = new Date(Number(by.value || 2000), Number(bm.value), 0).getDate();
+    var s = '<option value="">일</option>';
+    for (var i = 1; i <= mx; i++) s += '<option value="' + i + '">' + i + '일</option>';
+    bd.innerHTML = s;
+    if (keep && Number(keep) <= mx) bd.value = keep;
+  }
+  fillDays();
+
+  /* ---------- 간지 계산 ---------- */
+  function gz(i) { /* i: 0~59 */
+    return { stem: i % 10, branch: i % 12 };
+  }
+  var ANCHOR = Date.UTC(2027, 1, 7);      /* 2027-02-07 = 정사일 */
+  var ANCHOR_I = 53;                       /* 0-based: 정사 = 54번째 */
+  function dayGz(y, m, d) {
+    var diff = Math.round((Date.UTC(y, m - 1, d) - ANCHOR) / 86400000);
+    var i = ((ANCHOR_I + diff) % 60 + 60) % 60;
+    return gz(i);
+  }
+  function yearGz(y) {
+    return gz(((y - 4) % 60 + 60) % 60);
+  }
+  function label(g) {
+    return STEM[g.stem] + BRANCH[g.branch] + '(' + STEM_H[g.stem] + BRANCH_H[g.branch] + ')';
+  }
+
+  /* ---------- 뽑기용 난수 ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(s) {
+    var hh = 2166136261;
+    for (var i = 0; i < s.length; i++) { hh ^= s.charCodeAt(i); hh = Math.imul(hh, 16777619); }
+    return hh >>> 0;
+  }
+
+  /* ---------- 화면 ---------- */
+  var rKicker = document.getElementById('rKicker');
+  var rGap = document.getElementById('rGap');
+  var rPillars = document.getElementById('rPillars');
+  var rChips = document.getElementById('rChips');
+  var ohCard = document.getElementById('ohCard'), numCard = document.getElementById('numCard');
+  var bars = document.getElementById('bars'), balls = document.getElementById('balls');
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  function compute() {
+    var y = Number(by.value), mo = Number(bm.value), dd = Number(bd.value);
+    if (!y || !mo || !dd) return;
+
+    var yy = y;
+    var preIpchun = (mo === 1) || (mo === 2 && dd <= 3);
+    if (document.getElementById('ipchun').checked && preIpchun) yy = y - 1;
+
+    var yg = yearGz(yy), dg = dayGz(y, mo, dd);
+    var letters = [
+      { n: '년간', s: STEM[yg.stem], e: STEM_EL[yg.stem] },
+      { n: '년지', s: BRANCH[yg.branch], e: BRANCH_EL[yg.branch] },
+      { n: '일간', s: STEM[dg.stem], e: STEM_EL[dg.stem] },
+      { n: '일지', s: BRANCH[dg.branch], e: BRANCH_EL[dg.branch] }
+    ];
+    var count = { 목:0, 화:0, 토:0, 금:0, 수:0 };
+    letters.forEach(function (L) { count[L.e]++; });
+
+    var sorted = ELS.slice().sort(function (p, q) { return count[q] - count[p] || ELS.indexOf(p) - ELS.indexOf(q); });
+    var strong = sorted[0], weak = sorted[sorted.length - 1];
+
+    /* 히어로 */
+    var biggest = count[strong];
+    rKicker.textContent = y + '년 ' + mo + '월 ' + dd + '일 · ' + letters.length + '글자 기준';
+    rGap.textContent = strong + ' ' + biggest + ' · ' + (count[weak] ? weak + ' ' + count[weak] : weak + ' 없음');
+    rPillars.textContent = '년주 ' + label(yg) + ' · 일주 ' + label(dg);
+    rChips.innerHTML = '';
+    letters.forEach(function (L) {
+      var c = el('span', 'chip', L.n + ' ' + L.s + ' · ' + L.e);
+      rChips.appendChild(c);
+    });
+    if (document.getElementById('ipchun').checked && preIpchun) {
+      rChips.appendChild(el('span', 'chip amber', '입춘 전 → ' + yy + '년 간지'));
+    }
+
+    /* 오행 막대 */
+    bars.innerHTML = '';
+    var max = Math.max.apply(null, ELS.map(function (e) { return count[e]; })) || 1;
+    ELS.forEach(function (e) {
+      var row = el('div', 'bar-row');
+      row.appendChild(el('span', null, e));
+      var tr = el('div', 'bar-track');
+      var i = el('i');
+      i.style.width = Math.max(4, Math.round(count[e] / max * 100)) + '%';
+      i.style.background = 'linear-gradient(90deg,' + EL_HEX[e] + '55,' + EL_HEX[e] + ')';
+      tr.appendChild(i);
+      row.appendChild(tr);
+      row.appendChild(el('span', 'cnt', count[e] + '개'));
+      bars.appendChild(row);
+    });
+
+    var st = document.getElementById('strongTag'), sx = document.getElementById('strongTxt');
+    var wt = document.getElementById('weakTag'), wx = document.getElementById('weakTxt');
+    st.textContent = strong + ' ' + biggest + '개';
+    sx.textContent = EL_ATTR[strong];
+    wt.textContent = count[weak] ? weak + ' ' + count[weak] + '개' : weak + ' 없음';
+    wx.textContent = (count[weak] || weak === strong)
+      ? (weak === strong ? '다섯 기운이 고르게 섞였습니다. 크게 기대는 곳도, 크게 비는 곳도 없습니다.'
+        : '기운이 적은 쪽입니다. ' + EL_BOOST[weak] + '를 가까이 두면 균형이 잡힌다고 봅니다.')
+      : '네 글자에 이 기운이 없습니다. ' + EL_BOOST[weak] + ' — 색·방향·숫자로 채우는 쪽으로 봅니다.';
+
+    /* 오늘의 번호 */
+    var today = new Date();
+    var tseed = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+    var rnd = mulberry32(hashStr(y + '-' + mo + '-' + dd + '|' + tseed));
+    var pool = [], nums = [];
+    for (var n = 1; n <= 45; n++) pool.push(n);
+    for (var k = 0; k < 6; k++) {
+      var idx = Math.floor(rnd() * pool.length);
+      nums.push(pool.splice(idx, 1)[0]);
+    }
+    nums.sort(function (a, b) { return a - b; });
+    var bonus = pool[Math.floor(rnd() * pool.length)];
+
+    balls.innerHTML = '';
+    nums.forEach(function (n) {
+      var b = el('span', null, String(n));
+      b.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;' +
+        'background:' + (n <= 10 ? '#F3C77E' : n <= 20 ? '#8FC8E0' : n <= 30 ? '#F3769B' : n <= 40 ? '#CDBCB0' : '#8FE0B5') +
+        ';color:#241A17;font-weight:800;font-size:15px;';
+      balls.appendChild(b);
+    });
+    var bp = el('span', 'chip', '보조 ' + bonus);
+    bp.style.marginLeft = '4px';
+    balls.appendChild(bp);
+
+    document.getElementById('numNote').textContent =
+      '수리(오행) 기준 참고 숫자: ' + strong + ' ' + EL_BOOST[strong] + ' · 보완 ' + weak + ' ' + EL_BOOST[weak] +
+      '. 재미로 보는 번호이며 어떤 조합도 당첨 확률은 같습니다.';
+
+    ohCard.hidden = false;
+    numCard.hidden = false;
+    window.__dk = {
+      y: y, mo: mo, dd: dd, yj: label(yg), dj: label(dg),
+      count: count, strong: strong, weak: weak, nums: nums, bonus: bonus
+    };
+  }
+
+  [by, bm, bd].forEach(function (s) {
+    s.addEventListener('change', function () {
+      if (s === bm || s === by) fillDays();
+      compute();
+    });
+  });
+  document.getElementById('ipchun').addEventListener('change', compute);
+
+  /* 오늘 일진 */
+  (function () {
+    var t = new Date();
+    var g = dayGz(t.getFullYear(), t.getMonth() + 1, t.getDate());
+    var e1 = STEM_EL[g.stem], e2 = BRANCH_EL[g.branch];
+    document.getElementById('todayGanji').textContent =
+      '오늘(' + (t.getMonth() + 1) + '월 ' + t.getDate() + '일)은 ' + label(g) + '일 · ' + e1 + '/' + e2 + ' 기운';
+  })();
+
+  /* 복사 */
+  function copyText(txt, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = '복사됨';
+      setTimeout(function () { btn.textContent = old; }, 1400);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var d = window.__dk;
+    if (!d) { copyText('생년월일을 먼저 넣어 주세요.', this); return; }
+    var order = ELS.map(function (e) { return e + ' ' + d.count[e]; }).join(' · ');
+    var txt = '[데일리킷] 오행·행운번호 체험\n' + d.y + '년 ' + d.mo + '월 ' + d.dd + '일 · 년주 ' + d.yj + ' · 일주 ' + d.dj +
+      '\n오행: ' + order + '\n강한 기운 ' + d.strong + ' / 보완 ' + d.weak +
+      '\n오늘의 참고 번호: ' + d.nums.join(' ') + ' (+' + d.bonus + ')' +
+      '\nhttps://agudwns779-sys.github.io/dailykit-calc/five-elements.html';
+    copyText(txt, this);
+  });
+  document.getElementById('linkBtn').addEventListener('click', function () {
+    copyText('https://agudwns779-sys.github.io/dailykit-calc/five-elements.html', this);
+  });
+})();
+</script>
+</body>
+</html>
