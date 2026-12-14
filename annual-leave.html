@@ -259,18 +259,30 @@
 
   function tip(w) {
     var names = [];
-    for (var i = w.a; i <= w.b; i++) if (days[i].hol) names.push(days[i].hol);
+    for (var i = w.a; i <= w.b; i++) {
+      if (days[i].hol && days[i].dow !== 0 && days[i].dow !== 6) {
+        names.push(days[i].hol.replace('대체공휴일 ', '').replace(/\s*\(.*\)$/, ''));
+      }
+    }
+    var uniq = [];
+    names.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
+    var base;
+    if (uniq.length) base = uniq.slice(0, 2).join('·') + ' 연휴에 연차를 붙인 구간입니다.';
+    else if (w.cost > 0) base = '주말 사이 평일 ' + w.cost + '일을 연차로 채운 구간입니다.';
+    else base = '주말과 공휴일만으로 이어지는 구간입니다.';
+
     var has = function (s) { return names.some(function (n) { return n.indexOf(s) >= 0; }); };
-    if (has('추석')) return '추석 연휴를 끼운 조합입니다. KTX·고속버스 예매는 보통 1~2개월 전에 마감되니 지금 날짜부터 확인하세요.';
-    if (has('설날')) return '설 연휴(2/6~2/9, 4일)에 연차를 붙였습니다. 명절 성수기라 항공·숙소가 2~3개월 전에 차는 구간입니다.';
-    if (has('어린이날')) return '5월 황금연휴입니다. 어린이날과 부처님오신날이 모두 평일이라 가족 여행지·숙소 예약이 빨리 찹니다.';
-    if (has('개천절')) return '10월은 개천절과 한글날이 모두 토·일과 겹쳐 대체공휴일이 생긴 해입니다. 그 사이를 연차로 잇는 조합이 가장 길게 붙습니다.';
-    if (has('한글날')) return '10월 초·중순은 3일 연휴가 두 번 있는 구간입니다. 두 연휴를 한 번에 잇는 조합입니다.';
-    if (has('광복절')) return '8월 중순 조합입니다. 여름 성수기 막바지라 항공권은 출발 2개월 전쯤이 가장 싼 구간입니다.';
-    if (has('기독탄신일')) return '연말 성탄 연휴(12/25~12/27)에 연차를 붙였습니다. 연말 정산과 여행을 같이 잡기 좋은 시기입니다.';
-    if (has('삼일절')) return '3월 초 조합입니다. 3월 1일이 평일이라 연차 없이도 사흘이 붙습니다.';
-    if (has('노동절')) return '5월 초, 노동절(5/1)과 대체공휴일(5/3)이 주말에 붙는 구간입니다.';
-    return '주말과 공휴일만으로 이어지는 구간입니다. 연차를 더 쓰면 앞뒤로 늘릴 수 있습니다.';
+    var add = '';
+    if (has('추석')) add = 'KTX·고속버스 예매는 보통 1~2개월 전에 마감되니 날짜부터 확인하세요.';
+    else if (has('설날')) add = '명절 성수기라 항공·숙소가 2~3개월 전에 차는 구간입니다.';
+    else if (has('어린이날') || has('부처님오신날')) add = '5월은 가족 여행지·숙소 예약이 빨리 차는 시기입니다.';
+    else if (has('개천절') || has('한글날')) add = '가을 성수기라 숙소 요금이 오르는 구간입니다.';
+    else if (has('광복절')) add = '여름 성수기 막바지라 항공권은 출발 2개월 전쯤이 가장 싼 구간입니다.';
+    else if (has('기독탄신일')) add = '연말이라 연차 사용을 재촉받는 시기이기도 합니다.';
+    else if (has('노동절')) add = '5월 초라 여행 예약이 몰리기 시작하는 구간입니다.';
+    else if (has('신정')) add = '연초라 연차를 먼저 써 두기 좋은 구간입니다.';
+    else if (has('삼일절')) add = '3월은 신학기라 이동이 몰리는 시기입니다.';
+    return add ? base + ' ' + add : base;
   }
 
   /* ---------- 3. 그리기 ---------- */
