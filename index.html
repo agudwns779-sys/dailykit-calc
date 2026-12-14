@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100F">
+<title>10초 생활비 컷 계산기 (무료) · 데일리킷 (DailyKit)</title>
+<meta name="description" content="넷플릭스·통신비·배달·커피까지, 지금 당장 줄일 수 있는 돈을 10초에 계산합니다. 설치·회원가입 없이 무료로 쓰고, 입력값은 이 기기에만 저장됩니다.">
+<meta property="og:title" content="10초 생활비 컷 계산기 (무료)">
+<meta property="og:description" content="쓰고 있는 것만 눌러 보세요. 월·연 절약액과 지금 당장 줄일 수 있는 1~3순위가 바로 나옵니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#14100F; --card:#1F1A19; --card2:#2A2321; --line:#3A302D;
+  --cream:#FFF6EC; --cream-d:#CDBCB0; --cream-f:#8E7C71;
+  --coral:#F3769B; --coral-s:#C11C5C; --coral-d:#B0164F;
+  --mint:#8FE0B5; --amber:#F3C77E;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--cream);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.wrap{max-width:520px;margin:0 auto;}
+header{padding:20px 18px 6px;}
+.brand{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.08em;font-weight:700;color:var(--coral);}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:block;}
+h1{font-size:23px;line-height:1.3;margin:9px 0 4px;font-weight:800;letter-spacing:-.025em;}
+.sub{font-size:12.5px;color:var(--cream-d);margin:0;}
+main{padding:10px 14px 0;}
+
+.hero{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:15px 15px 13px;margin:8px 0 14px;}
+.hero:before{content:"";position:absolute;top:-90px;right:-70px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(243,118,155,.28),rgba(243,118,155,0) 68%);}
+.hero-k{font-size:12px;font-weight:700;color:var(--cream-d);letter-spacing:.01em;}
+.big{display:flex;align-items:baseline;gap:3px;margin:2px 0 0;}
+.big span#cutM{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--cream);font-variant-numeric:tabular-nums;}
+.big em{font-style:normal;font-size:17px;font-weight:800;color:var(--cream-d);}
+.big .per{font-size:12px;font-weight:700;color:var(--cream-f);margin-left:3px;}
+.hero-row{display:flex;gap:8px;margin-top:11px;}
+.hero-row>div{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;}
+.hero-row .lk{display:block;font-size:10.5px;font-weight:700;color:var(--cream-f);letter-spacing:.02em;}
+.hero-row b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.hero-row b.mint{color:var(--mint);}
+.bar{height:5px;border-radius:3px;background:var(--card2);margin-top:11px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--coral-s),var(--coral));
+  transition:width .25s ease;}
+.hero-note{font-size:11.5px;color:var(--cream-f);margin:8px 0 0;line-height:1.45;}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 6px;margin-bottom:12px;}
+.sec h2{font-size:14.5px;margin:0 0 2px;font-weight:800;display:flex;align-items:center;gap:7px;letter-spacing:-.01em;}
+.sec h2 .n{display:inline-flex;width:19px;height:19px;border-radius:6px;background:var(--coral-s);color:#fff;
+  font-size:11px;align-items:center;justify-content:center;font-weight:800;flex:none;}
+.sec .hint{font-size:11.5px;color:var(--cream-f);margin:0 0 9px;line-height:1.45;}
+.grp{font-size:10.5px;font-weight:800;color:var(--cream-f);letter-spacing:.06em;margin:11px 0 4px;}
+
+.row{display:flex;align-items:center;gap:10px;min-height:46px;padding:2px 0;border-top:1px solid rgba(58,48,45,.65);cursor:pointer;}
+.row:first-of-type{border-top:0;}
+.cb{position:relative;flex:none;width:24px;height:24px;}
+.cb input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
+.cb .tick{position:relative;display:block;width:24px;height:24px;border-radius:7px;border:1.5px solid #4A3D39;background:var(--card2);}
+.cb input:checked + .tick{background:var(--coral);border-color:var(--coral);}
+.cb input:checked + .tick:after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;
+  border-right:2.5px solid #2A0C16;border-bottom:2.5px solid #2A0C16;transform:rotate(42deg);}
+.row .nm{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row.on .nm{color:var(--coral);}
+.price{position:relative;flex:none;display:flex;align-items:center;gap:3px;}
+.price input{width:70px;height:34px;text-align:right;font-family:inherit;font-size:14.5px;font-weight:700;
+  color:var(--cream);background:var(--card2);border:1.5px solid var(--line);border-radius:8px;padding:0 8px;
+  font-variant-numeric:tabular-nums;}
+.price i{font-style:normal;font-size:11.5px;color:var(--cream-f);font-weight:700;}
+.price input:focus{outline:none;border-color:var(--coral);}
+
+.field{padding:9px 0 5px;border-top:1px solid rgba(58,48,45,.65);}
+.field:first-of-type{border-top:0;}
+.field .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+.field .lb span{font-size:13px;font-weight:700;color:var(--cream);}
+.field .lb em{font-style:normal;font-size:11.5px;color:var(--cream-f);}
+.inp{position:relative;flex:1;min-width:0;}
+.inp input{width:100%;height:44px;font-family:inherit;font-size:16px;font-weight:700;color:var(--cream);
+  background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:0 34px 0 11px;
+  text-align:right;font-variant-numeric:tabular-nums;}
+.inp input:focus{outline:none;border-color:var(--coral);}
+.inp .u{position:absolute;right:11px;top:0;height:44px;display:flex;align-items:center;font-size:11.5px;
+  color:var(--cream-f);font-weight:700;pointer-events:none;}
+.two{display:flex;gap:8px;}
+.two>*{flex:1;min-width:0;}
+.step{display:flex;align-items:center;gap:8px;}
+.step button{width:40px;height:40px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);
+  color:var(--cream);font-size:19px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1;}
+.step button:active{background:#352C29;}
+.step .v{flex:1;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+.step .v small{font-size:11.5px;font-weight:700;color:var(--cream-f);margin-left:2px;}
+
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px;}
+.plan h2{font-size:14.5px;margin:0 0 3px;font-weight:800;letter-spacing:-.01em;}
+.plan .hint{font-size:11.5px;color:var(--cream-f);margin:0 0 10px;line-height:1.45;}
+.rank{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:11px;margin-bottom:8px;}
+.rank:last-child{margin-bottom:2px;}
+.rank .no{flex:none;width:26px;height:26px;border-radius:8px;background:var(--coral-s);color:#fff;font-size:12.5px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;}
+.rank .body{flex:1;min-width:0;}
+.rank .t{font-size:13.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.rank .tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;letter-spacing:.02em;}
+.tag.e1{background:rgba(143,224,181,.16);color:var(--mint);}
+.tag.e2{background:rgba(243,199,126,.16);color:var(--amber);}
+.tag.e3{background:rgba(243,118,155,.16);color:var(--coral);}
+.rank .m{font-size:12.5px;color:var(--cream-d);margin-top:1px;font-variant-numeric:tabular-nums;}
+.rank .m b{color:var(--mint);font-weight:800;}
+.rank .act{font-size:11.5px;color:var(--cream-f);margin-top:4px;line-height:1.45;}
+.empty{background:var(--card2);border:1px dashed #4A3D39;border-radius:12px;padding:16px 12px;text-align:center;
+  font-size:12.5px;color:var(--cream-f);line-height:1.55;}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(20,16,15,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto;}
+.dock .d{flex:1;min-width:0;}
+.dock .d span{display:block;font-size:10.5px;font-weight:700;color:var(--cream-f);}
+.dock .d b{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.dock .d b.mint{color:var(--mint);}
+.dock .dbtn{flex:none;height:42px;padding:0 14px;border-radius:11px;border:0;background:var(--coral);color:#2A0C16;
+  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+.dock .dbtn:active{background:#E85F87;}
+
+footer{padding:2px 16px 10px;color:var(--cream-f);font-size:11px;line-height:1.6;}
+footer b{color:var(--cream-d);}
+.foot-btns{display:flex;gap:8px;margin:10px 0 12px;}
+.foot-btns button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--cream-d);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.saved{font-size:10.5px;color:var(--cream-f);opacity:0;transition:opacity .18s;}
+.saved.on{opacity:1;}
+
+/* ---- 무료 웹 버전 배지 · 업셀 카드 ---- */
+.free{display:inline-flex;align-items:center;gap:5px;margin-left:7px;padding:2px 7px;border-radius:6px;
+  background:rgba(143,224,181,.16);color:var(--mint);font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  vertical-align:2px;}
+.topline{margin:7px 0 0;font-size:11.5px;color:var(--cream-f);line-height:1.5;}
+.topline a{color:var(--coral);text-decoration:none;font-weight:700;}
+.cta{position:relative;overflow:hidden;background:linear-gradient(160deg,#2A1C22,#1F1A19 62%);
+  border:1px solid #4A3340;border-radius:16px;padding:15px 14px 14px;margin:2px 0 12px;}
+.cta:before{content:"";position:absolute;top:-80px;right:-60px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(243,118,155,.22),rgba(243,118,155,0) 70%);}
+.cta .k{font-size:10.5px;font-weight:800;color:var(--coral);letter-spacing:.06em;}
+.cta h2{font-size:16px;line-height:1.35;margin:5px 0 6px;font-weight:800;letter-spacing:-.02em;}
+.cta p{font-size:12.5px;color:var(--cream-d);margin:0 0 10px;line-height:1.55;}
+.cta .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;margin:0 0 10px;}
+.cta .price b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--cream);white-space:nowrap;}
+.cta .price span{font-size:11.5px;color:var(--cream-f);font-weight:700;flex:1 1 190px;min-width:0;}
+.cta a.go{display:block;text-align:center;text-decoration:none;height:46px;line-height:46px;border-radius:12px;
+  background:var(--coral);color:#2A0C16;font-size:14px;font-weight:800;letter-spacing:-.01em;}
+.cta a.go:active{background:#E85F87;}
+.cta .fine{font-size:10.5px;color:var(--cream-f);margin:8px 0 0;line-height:1.5;}
+.cta .more{display:block;text-align:center;margin-top:9px;font-size:11.5px;font-weight:700;
+  color:var(--cream-d);text-decoration:none;border-top:1px solid var(--line);padding-top:9px;}
+
+@media (min-width:820px){
+  body{font-size:16px;}
+  .wrap{max-width:760px;}
+  .dock{max-width:760px;}
+  h1{font-size:30px;}
+  .sub{font-size:14px;}
+  .big span#cutM{font-size:52px;}
+  main{padding:12px 18px 0;}
+  header{padding:26px 22px 8px;}
+  footer{padding:2px 22px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i>데일리킷 (DailyKit)<span class="free">무료</span></div>
+    <h1>새는 돈, 10초에 찾기</h1>
+    <p class="sub">쓰고 있는 것만 눌러 보세요. 금액은 눌러서 고칠 수 있습니다.</p>
+    <p class="topline">설치·회원가입 없이 바로 쓰는 무료 웹 버전입니다. 입력한 값은 이 기기 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-live="polite">
+      <div class="hero-k">지금 당장 줄일 수 있는 돈</div>
+      <div class="big"><span id="cutM">0</span><em>원</em><span class="per">/ 월</span></div>
+      <div class="hero-row">
+        <div><span class="lk">1년이면</span><b class="mint" id="cutY">0원</b></div>
+        <div><span class="lk">지금 쓰는 돈 (월)</span><b id="spendM">0원</b></div>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <p class="hero-note" id="heroNote">체크 3개면 결과가 나옵니다. 아무것도 누르지 않아도 고정지출은 계산됩니다.</p>
+    </section>
+
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span>구독</h2>
+      <p class="hint">돈은 나가는데 거의 안 쓰는 것만 체크하세요. 해지하면 그 금액이 그대로 남습니다.</p>
+      <div id="subBox"></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span>배달·외식</h2>
+      <p class="hint">주 몇 회 중 몇 회를 줄일지 정하면 한 달 금액이 나옵니다.</p>
+      <div class="field">
+        <div class="lb"><span>배달 1회 평균 금액</span><em>배달비 포함</em></div>
+        <div class="inp"><input type="text" id="foodPrice" inputmode="numeric" autocomplete="off" value="22,000"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>일주일에 배달·외식</span><em>지금</em></div>
+        <div class="step">
+          <button type="button" data-step="foodCnt" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="foodCntV">0</span><small>회</small></div>
+          <button type="button" data-step="foodCnt" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>이 중 몇 회 줄일까요</span><em>일주일 기준</em></div>
+        <div class="step">
+          <button type="button" data-step="foodCut" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="foodCutV">0</span><small>회</small></div>
+          <button type="button" data-step="foodCut" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span>통신·인터넷</h2>
+      <p class="hint">지금 요금과 바꿀 요금을 넣으면 한 달 차액이 나옵니다.</p>
+      <div class="field">
+        <div class="lb"><span>지금 내는 요금</span><em>휴대폰 + 인터넷 합계</em></div>
+        <div class="inp"><input type="text" id="telNow" inputmode="numeric" autocomplete="off" value="69,000"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>바꿀 요금</span><em>알아본 후보</em></div>
+        <div class="inp"><input type="text" id="telNext" inputmode="numeric" autocomplete="off" value="0"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>약정 남은 기간</span><em>0이면 위약금 없음</em></div>
+        <div class="step">
+          <button type="button" data-step="telMonths" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="telMonthsV">0</span><small>개월</small></div>
+          <button type="button" data-step="telMonths" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+      <p class="hint" id="telNote" style="margin:6px 0 2px">바꿀 요금을 넣으면 차액을 계산합니다.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span>카페·편의점</h2>
+      <p class="hint">매일 나가는 작은 돈입니다. 한 잔만 줄여도 한 달이 다릅니다.</p>
+      <div class="field">
+        <div class="lb"><span>커피 한 잔</span><em>평균 금액</em></div>
+        <div class="inp"><input type="text" id="coffeePrice" inputmode="numeric" autocomplete="off" value="4,500"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>일주일에 마시는 날</span><em>5일이면 평일</em></div>
+        <div class="step">
+          <button type="button" data-step="coffeeDays" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="coffeeDaysV">0</span><small>일</small></div>
+          <button type="button" data-step="coffeeDays" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>하루에 몇 잔 줄일까요</span><em>0.5잔은 없습니다</em></div>
+        <div class="step">
+          <button type="button" data-step="coffeeCut" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="coffeeCutV">0</span><small>잔</small></div>
+          <button type="button" data-step="coffeeCut" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>편의점·간식 1회</span><em>평균 결제 금액</em></div>
+        <div class="inp"><input type="text" id="martPrice" inputmode="numeric" autocomplete="off" value="8,000"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>일주일에 편의점</span><em>지금</em></div>
+        <div class="step">
+          <button type="button" data-step="martCnt" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="martCntV">0</span><small>회</small></div>
+          <button type="button" data-step="martCnt" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="lb"><span>이 중 몇 회 줄일까요</span><em>일주일 기준</em></div>
+        <div class="step">
+          <button type="button" data-step="martCut" data-d="-1" aria-label="줄이기">−</button>
+          <div class="v"><span id="martCutV">0</span><small>회</small></div>
+          <button type="button" data-step="martCut" data-d="1" aria-label="늘리기">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan" id="plan">
+      <h2>지금 당장 줄일 수 있는 1~3순위</h2>
+      <p class="hint">금액이 크고 해지가 쉬운 것부터 세웠습니다. 위에서 하나만 바꿔도 바로 다시 계산됩니다.</p>
+      <div id="planBox"></div>
+    </section>
+
+    <section class="cta">
+      <div class="k">무료 계산기는 여기까지</div>
+      <h2>이 결과를 1년 장부로 남기고 싶다면</h2>
+      <p>체크한 구독·통신·배달·카페를 엑셀 장부 3시트에 그대로 옮겨 12개월 추이로 봅니다. 매크로 없이 수식만 써서 폰 엑셀·구글 시트에서도 열립니다.</p>
+      <div class="price"><b>7,900원</b><span>풀패키지 (계산기 + 체크리스트 PDF + 엑셀 장부 3시트)</span></div>
+      <a class="go" href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener">생활비 컷 패키지 받기 (3,900원부터)</a>
+      <p class="fine">결제 즉시 자동 발송 · 다운로드 후 단순 변심 환불 불가 · 문의 agudwns779@gmail.com</p>
+      <a class="more" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">데일리킷 다른 자료 보기 (가계부·연차·세금 계산) →</a>
+    </section>
+
+    <div class="foot-btns">
+      <button type="button" id="resetBtn">입력 지우기</button>
+      <button type="button" id="copyBtn">결과 복사</button>
+    </div>
+
+    <footer>
+      <p style="margin:0 0 6px">금액은 2026년 12월 각 서비스 공식 홈페이지 기준 흔히 쓰는 요금을 미리 넣어 둔 <b>기본값</b>입니다. 실제로 내는 금액으로 고쳐 주세요.</p>
+      <p style="margin:0 0 6px">‘지금 쓰는 돈’은 <b>체크한 구독과 입력한 금액만</b> 더한 값입니다. 체크하지 않은 구독은 계산에서 빠집니다.</p>
+      <p style="margin:0 0 6px">입력한 값은 이 기기 브라우저에만 저장됩니다. 서버로 보내지 않고, 인터넷이 없어도 열립니다.</p>
+      <p style="margin:0 0 6px">위약금·할부금은 계산에 넣지 않았습니다. 통신 요금제를 바꾸기 전에 남은 약정과 위약금을 꼭 확인하세요.</p>
+      <p style="margin:0 0 6px">이 페이지는 누구나 무료로 쓰는 웹 버전입니다. 같은 계산기의 파일 버전과 엑셀 장부는 <a href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener" style="color:var(--coral);font-weight:700">데일리킷 스토어</a>에 있습니다.</p>
+      <p style="margin:0">데일리킷 (DailyKit) · 10초 생활비 컷 계산기 v1.0 · 참고용 계산 도구입니다.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="dock">
+  <div class="d"><span>월 절약</span><b id="dCutM">0원</b></div>
+  <div class="d"><span>연 절약</span><b class="mint" id="dCutY">0원</b></div>
+  <button type="button" class="dbtn" id="planBtn">1~3순위</button>
+</div>
+
+<script>
+(function(){
+  var KEY = 'dailykit.livingcut.v1';
+  var WPY = 52/12; /* 한 달 평균 주 수 = 4.333 */
+
+  var SUBS = [
+    {g:'OTT', items:[['netflix','넷플릭스',13500],['ytprem','유튜브 프리미엄',14900],['disney','디즈니+',9900],
+                     ['tving','티빙',13500],['wavve','웨이브',13900]]},
+    {g:'음원', items:[['melon','멜론',11990],['genie','지니뮤직',8000],['spotify','스포티파이',10900]]},
+    {g:'멤버십', items:[['coupang','쿠팡 와우',7890],['naver','네이버플러스',4900],['baemin','배민클럽',3990],
+                        ['gym','헬스장·요가',60000]]},
+    {g:'직접 입력', items:[['etc1','기타 구독 1',0],['etc2','기타 구독 2',0]]}
+  ];
+  var FLAT = [];
+  SUBS.forEach(function(s){ s.items.forEach(function(it){ FLAT.push({id:it[0], n:it[1], p:it[2], g:s.g}); }); });
+
+  var D = {
+    subs:{}, tel:{now:69000,next:0,months:0},
+    food:{price:22000,cnt:2,cut:0}, coffee:{price:4500,days:5,cut:0}, mart:{price:8000,cnt:3,cut:0}
+  };
+
+  var MAX = {foodCnt:14, foodCut:14, telMonths:36, coffeeDays:7, coffeeCut:6, martCnt:21, martCut:21};
+
+  function q(id){ return document.getElementById(id); }
+  function won(v){ return Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function n(v){ var x = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return isFinite(x) && x > 0 ? x : 0; }
+  function fmt0(v){ return Math.round(n(v)).toLocaleString('ko-KR'); }
+  function isMoney(el){ return !!(el && el.tagName === 'INPUT' && (el.dataset.p !== undefined ||
+    ['foodPrice','coffeePrice','martPrice','telNow','telNext'].indexOf(el.id) >= 0)); }
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+
+  /* ---------- 그리기: 구독 목록 */
+  function buildSubs(){
+    var box = q('subBox'), html = '';
+    SUBS.forEach(function(s){
+      html += '<div class="grp">' + s.g + '</div>';
+      s.items.forEach(function(it){
+        html += '<div class="row" data-row="' + it[0] + '">' +
+          '<label class="cb"><input type="checkbox" data-on="' + it[0] + '" aria-label="' + it[1] + ' 해지 대상"></label>' +
+          '<span class="cb-holder"></span>' +
+          '<span class="nm">' + it[1] + '</span>' +
+          '<span class="price"><input type="text" inputmode="numeric" autocomplete="off" data-p="' + it[0] +
+          '" value="' + fmt0(it[2]) + '" aria-label="' + it[1] + ' 월 요금"><i>원</i></span>' +
+        '</div>';
+      });
+    });
+    box.innerHTML = html;
+    /* 체크박스 모양: label 안 input 뒤에 .tick 필요 → 라벨 구조 보정 */
+    box.querySelectorAll('.row').forEach(function(row){
+      var cb = row.querySelector('.cb');
+      var input = cb.querySelector('input');
+      var tick = document.createElement('span');
+      tick.className = 'tick';
+      cb.insertBefore(tick, input.nextSibling);
+      var holder = row.querySelector('.cb-holder');
+      if (holder) holder.remove();
+    });
+  }
+
+  /* ---------- 저장 / 복원 */
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(D)); }catch(e){}
+    var s = q('savedFlag'); if(s){ s.classList.add('on'); clearTimeout(save._t); save._t = setTimeout(function(){ s.classList.remove('on'); }, 1200); }
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object'){
+        if(o.subs) D.subs = o.subs;
+        ['tel','food','coffee','mart'].forEach(function(k){ if(o[k]) for(var p in o[k]) D[k][p] = o[k][p]; });
+      }
+    }catch(e){}
+  }
+
+  /* ---------- 화면 → 상태 */
+  function pull(){
+    q('telNow').value = fmt0(D.tel.now); q('telNext').value = fmt0(D.tel.next);
+    q('foodPrice').value = fmt0(D.food.price); q('coffeePrice').value = fmt0(D.coffee.price); q('martPrice').value = fmt0(D.mart.price);
+    q('foodCntV').textContent = D.food.cnt; q('foodCutV').textContent = D.food.cut;
+    q('telMonthsV').textContent = D.tel.months;
+    q('coffeeDaysV').textContent = D.coffee.days; q('coffeeCutV').textContent = D.coffee.cut;
+    q('martCntV').textContent = D.mart.cnt; q('martCutV').textContent = D.mart.cut;
+    FLAT.forEach(function(it){
+      var st = D.subs[it.id] || {};
+      var row = document.querySelector('.row[data-row="' + it.id + '"]');
+      if(!row) return;
+      var cb = row.querySelector('input[data-on]');
+      var pr = row.querySelector('input[data-p]');
+      cb.checked = !!st.on;
+      pr.value = fmt0((st.p === undefined || st.p === null || st.p === '') ? it.p : st.p);
+      row.classList.toggle('on', !!st.on);
+    });
+  }
+
+  /* ---------- 계산 */
+  function build(){
+    var subs = FLAT.map(function(it){
+      var st = D.subs[it.id] || {};
+      return {id:it.id, n:it.n, g:it.g, on:!!st.on, p:n(st.p === undefined ? it.p : st.p)};
+    });
+    var subCut = subs.filter(function(s){ return s.on; }).reduce(function(a,b){ return a + b.p; }, 0);
+    var subSpend = subCut; /* 체크한 구독만 '쓰는 돈'으로 센다 */
+
+    var telDiff = D.tel.next > 0 ? Math.max(0, D.tel.now - D.tel.next) : 0;
+    var telSpend = D.tel.now;
+
+    var foodCut = D.food.price * D.food.cut * WPY;
+    var foodSpend = D.food.price * D.food.cnt * WPY;
+
+    var coffeeCut = D.coffee.price * D.coffee.cut * D.coffee.days * WPY;
+    var coffeeSpend = D.coffee.price * D.coffee.days * WPY;
+
+    var martCut = D.mart.price * D.mart.cut * WPY;
+    var martSpend = D.mart.price * D.mart.cnt * WPY;
+
+    var spend = subSpend + telSpend + foodSpend + coffeeSpend + martSpend;
+    var cut = subCut + telDiff + foodCut + coffeeCut + martCut;
+
+    var cands = [];
+    subs.filter(function(s){ return s.on && s.p > 0; }).forEach(function(s){
+      cands.push({n:'구독 끊기 · ' + s.n, m:s.p, ease:1, tag:'해지 쉬움', act:'구독 관리에서 해지'});
+    });
+    if(telDiff > 0){
+      cands.push({n:'통신·인터넷 요금제 변경', m:telDiff, ease:0.85,
+        tag: D.tel.months > 0 ? '위약금 확인' : '해지 쉬움',
+        act: D.tel.months > 0 ? '약정 ' + D.tel.months + '개월 남음 · 위약금 먼저 확인' : '남은 약정 없음 · 지금 바꿔도 됩니다'});
+    }
+    if(foodCut > 0){
+      cands.push({n:'배달 주 ' + D.food.cut + '회 줄이기', m:foodCut, ease:0.6, tag:'습관', act:'줄인 ' + D.food.cut + '회는 집밥·도시락으로 바꾸기'});
+    }
+    if(coffeeCut > 0){
+      cands.push({n:'커피 하루 ' + D.coffee.cut + '잔 줄이기', m:coffeeCut, ease:0.55, tag:'습관', act:'텀블러를 챙기거나 사무실 커피로 대체'});
+    }
+    if(martCut > 0){
+      cands.push({n:'편의점 주 ' + D.mart.cut + '회 줄이기', m:martCut, ease:0.5, tag:'습관', act:'장 볼 때 간식을 함께 사 두기'});
+    }
+    cands.sort(function(a,b){ return (b.m * b.ease) - (a.m * a.ease); });
+
+    return {spend:spend, cut:cut, cands:cands.slice(0,3), total:cands.length};
+  }
+
+  /* ---------- 렌더 */
+  function paint(){
+    var r = build();
+    q('cutM').textContent = Math.round(r.cut).toLocaleString('ko-KR');
+    q('cutY').textContent = won(r.cut * 12);
+    q('spendM').textContent = won(r.spend);
+    q('dCutM').textContent = won(r.cut);
+    q('dCutY').textContent = won(r.cut * 12);
+    var pct = r.spend > 0 ? Math.min(100, r.cut / r.spend * 100) : 0;
+    q('barFill').style.width = pct.toFixed(1) + '%';
+
+    var note = q('heroNote');
+    if(r.cut <= 0){
+      note.textContent = '체크 3개면 결과가 나옵니다. 아무것도 누르지 않아도 고정지출은 계산됩니다.';
+    }else{
+      note.textContent = '지금 쓰는 돈의 ' + pct.toFixed(0) + '%입니다. 한 번만 바꿔도 1년 ' + won(r.cut * 12) + '이 남습니다.';
+    }
+
+    var box = q('planBox');
+    if(!r.cands.length){
+      box.innerHTML = '<div class="empty">위에서 안 쓰는 구독을 체크하거나,<br>줄일 횟수를 1 올려 보세요.<br>금액이 큰 것부터 여기에 나옵니다.</div>';
+    }else{
+      box.innerHTML = r.cands.map(function(c, i){
+        var cls = c.ease >= 0.85 ? 'e1' : (c.ease >= 0.6 ? 'e2' : 'e3');
+        return '<div class="rank"><div class="no">' + (i + 1) + '</div><div class="body">' +
+          '<div class="t">' + c.n + '<span class="tag ' + cls + '">' + c.tag + '</span></div>' +
+          '<div class="m">월 <b>' + won(c.m) + '</b> · 1년 ' + won(c.m * 12) + '</div>' +
+          '<div class="act">' + c.act + '</div></div></div>';
+      }).join('');
+    }
+
+    var tn = q('telNote');
+    if(D.tel.next <= 0){ tn.textContent = '바꿀 요금을 넣으면 차액을 계산합니다.'; }
+    else if(D.tel.next >= D.tel.now){ tn.textContent = '바꿀 요금이 지금보다 비쌉니다. 더 싼 요금제를 찾아보세요.'; }
+    else { tn.textContent = '한 달 ' + won(D.tel.now - D.tel.next) + ' · 1년 ' + won((D.tel.now - D.tel.next) * 12) + ' 차이입니다.'; }
+  }
+
+  /* ---------- 이벤트 */
+  function bind(){
+    /* 금액 입력: 포커스 때 쉼표 제거, 벗어날 때 다시 붙임 */
+    document.addEventListener('focusin', function(e){
+      if(!isMoney(e.target)) return;
+      var el = e.target;
+      var raw = String(n(el.value));
+      if(el.value !== raw) el.value = raw;
+      /* 들어오면 전체 선택 → 바로 새 금액을 덮어 쓸 수 있게 */
+      try{ el.setSelectionRange(0, el.value.length); }catch(err){}
+    });
+    document.addEventListener('focusout', function(e){
+      if(isMoney(e.target)) e.target.value = fmt0(e.target.value);
+    });
+
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if(t.dataset && t.dataset.p !== undefined){ /* 구독 요금 */
+        var id = t.dataset.p;
+        D.subs[id] = D.subs[id] || {};
+        D.subs[id].p = n(t.value);
+      }else if(t.id === 'foodPrice'){ D.food.price = n(t.value); }
+      else if(t.id === 'coffeePrice'){ D.coffee.price = n(t.value); }
+      else if(t.id === 'martPrice'){ D.mart.price = n(t.value); }
+      else if(t.id === 'telNow'){ D.tel.now = n(t.value); }
+      else if(t.id === 'telNext'){ D.tel.next = n(t.value); }
+      else { return; }
+      paint(); save();
+    });
+
+    document.addEventListener('change', function(e){
+      var t = e.target;
+      if(t.dataset && t.dataset.on !== undefined){
+        var id = t.dataset.on;
+        D.subs[id] = D.subs[id] || {};
+        D.subs[id].on = t.checked;
+        var row = t.closest('.row');
+        if(row) row.classList.toggle('on', t.checked);
+        paint(); save();
+      }
+    });
+
+    /* 행 아무 데나 눌러도 체크 토글 (금액 입력칸 제외) */
+    q('subBox').addEventListener('click', function(e){
+      if(e.target.closest('input') || e.target.closest('.cb')) return;
+      var row = e.target.closest('.row');
+      if(!row) return;
+      var cb = row.querySelector('input[data-on]');
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-step]');
+      if(!b) return;
+      var k = b.dataset.step, d = parseInt(b.dataset.d, 10);
+      var parts = k === 'foodCnt' ? ['food','cnt'] : k === 'foodCut' ? ['food','cut'] :
+                  k === 'telMonths' ? ['tel','months'] : k === 'coffeeDays' ? ['coffee','days'] :
+                  k === 'coffeeCut' ? ['coffee','cut'] : k === 'martCnt' ? ['mart','cnt'] : ['mart','cut'];
+      D[parts[0]][parts[1]] = clamp(D[parts[0]][parts[1]] + d, 0, MAX[k]);
+      /* 줄이는 횟수가 현재 횟수를 넘지 않게 */
+      if(D.food.cut > D.food.cnt) D.food.cut = D.food.cnt;
+      if(D.mart.cut > D.mart.cnt) D.mart.cut = D.mart.cnt;
+      pull(); paint(); save();
+    });
+
+    q('planBtn').addEventListener('click', function(){
+      var el = q('plan');
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    q('resetBtn').addEventListener('click', function(){
+      if(!confirm('입력한 값을 모두 지우고 처음 상태로 돌아갑니다.')) return;
+      D = {subs:{}, tel:{now:69000,next:0,months:0}, food:{price:22000,cnt:2,cut:0},
+           coffee:{price:4500,days:5,cut:0}, mart:{price:8000,cnt:3,cut:0}};
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      pull(); paint();
+    });
+
+    q('copyBtn').addEventListener('click', function(){
+      var r = build();
+      var lines = ['[데일리킷] 이번 달 생활비 컷 계산 결과',
+        '지금 당장 줄일 수 있는 돈: 월 ' + won(r.cut) + ' / 1년 ' + won(r.cut * 12),
+        '지금 쓰는 돈: 월 ' + won(r.spend)];
+      r.cands.forEach(function(c, i){ lines.push((i + 1) + '순위 ' + c.n + ' — 월 ' + won(c.m)); });
+      var txt = lines.join('\n');
+      function done(){ var b = q('copyBtn'); b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '결과 복사'; }, 1400); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+      }else{ fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  buildSubs();
+  load();
+  pull();
+  bind();
+  paint();
+})();
+</script>
+</body>
+</html>
