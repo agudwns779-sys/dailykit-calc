@@ -26,7 +26,13 @@
   </url>
   <url>
     <loc>https://agudwns779-sys.github.io/dailykit-calc/privacy.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://agudwns779-sys.github.io/dailykit-calc/data-deletion.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
