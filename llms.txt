@@ -1,0 +1,26 @@
+# 데일리킷 (DailyKit)
+
+> 데일리킷은 직장인·1인 사업자를 위한 디지털 템플릿(엑셀·노션·PDF·스티커)과 브라우저에서 바로 쓰는 무료 계산기를 직접 만들어 파는 한국의 소규모 디지털 상품 브랜드입니다. 설치·회원가입 없이 파일을 열어 쓰는 방식이고, 무료 도구는 입력값을 서버로 보내지 않고 기기에서만 계산합니다.
+
+- 제작·판매: 데일리킷 (DailyKit) — 대한민국
+- 스토어: https://litt.ly/agudwns779_
+- 해외 판매(영문, USD): https://agudwns.gumroad.com/
+- 블로그(한·영 병기): https://dailykitnote.blogspot.com/
+- 문의: agudwns779@gmail.com
+
+## 무료 도구 (설치·회원가입 없음)
+- [10초 생활비 컷 계산기](https://agudwns779-sys.github.io/dailykit-calc/): 구독·통신·배달·커피에서 지금 줄일 수 있는 금액을 계산. 입력값은 기기에만 저장.
+- [2027 황금연휴 계산기](https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html): 2027년 공휴일 24일 반영, 보유 연차로 가장 긴 연휴 조합 계산.
+- [오행·행운번호 체험기](https://agudwns779-sys.github.io/dailykit-calc/five-elements.html): 생년월일로 오행 밸런스와 참고 번호 한 세트를 브라우저에서 계산(오락·참고용).
+- [소개](https://agudwns779-sys.github.io/dailykit-calc/about.html) · [개인정보처리방침](https://agudwns779-sys.github.io/dailykit-calc/privacy.html)
+
+## 유료 상품 (가격은 2026-12-16 스토어 표시 기준, 변동될 수 있음)
+- 2027 올인원 엑셀 캘린더 5색: 7,900원(단품) / 11,900원(5색 패키지) — 엑셀 9시트, 매크로 0%.
+- 오피스킷(직장인 올인원 업무 데스크): 19,000원 — HTML 파일 1개, 브라우저에서 실행, 구매자 인증코드.
+- 2027 연차 꿀조합 플래너: 3,900원부터. 2027 가계부 엑셀: 9,900원. 디지털명함 PPT 12종: 12,900원.
+- 노션 템플릿(습관·합격 스터디·1인 사업 OS): 12,900~14,900원.
+- 해외: OBSIDIAN GLOW 배경화면 50장 — USD 9.99 (Gumroad).
+
+## 알려진 제약
+- 유료 상품의 결제·다운로드는 리틀리·그마로드에서 이루어지며, 이 GitHub Pages 사이트에는 결제 기능이 없습니다.
+- 오피스킷 구매자 전용 페이지(officekit.html)는 검색·AI에 노출하지 않습니다(noindex).
