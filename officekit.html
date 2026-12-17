@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17100B">
-<title>데일리킷 오피스킷 v2 · 직장인 올인원 워크시트</title>
+<title>오피스킷 v2.2 · 데일리킷 아머리</title>
 <style>/* ============================================================
    OFFICEKIT v2 · DAILYKIT ARMORY
    5 color themes · walnut cabinet language
@@ -1567,7 +1567,559 @@ html[data-theme="white"] .shield{
   .rg-dbtn{font-size:11px;padding:6px 10px}
   .rg-gun{width:min(50%,196px);bottom:18px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   OFFICEKIT v2.2 — 추가 스타일
+   ① 상단 뒤로/앞으로/홈  ② 인테리어 실무 4종  ③ 1인칭 조준 사격(권총·칼)
+   ④ 무료판 배너  ⑤ 견적서 인쇄
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 워크시트 내비게이션 ─────────────────────────────── */
+.navgrp{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+  color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.01em;
+  transition:background .14s var(--ease),transform .1s var(--ease),opacity .14s;
+}
+.nav-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.nav-btn:active{transform:translateY(1px)}
+.nav-btn.off,.nav-btn:disabled{opacity:.34;cursor:default}
+.nav-btn.home{border-color:color-mix(in srgb,var(--accent) 58%,transparent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.nav-pos{
+  font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--wood-ink2);
+  padding:0 3px;min-width:26px;text-align:center;opacity:.8;
+}
+.home-brand{display:none;font-family:var(--font-brand,var(--font-head));font-weight:800;letter-spacing:.2em;
+  font-size:14px;color:var(--accent2);padding:0 4px}
+html[data-route="home"] .home-brand{display:inline-block}
+html[data-route="home"] .nav-btn.home{opacity:.34}
+@media (max-width:560px){
+  .nav-btn{height:31px;padding:0 8px;font-size:11px}
+  .nav-btn span{display:none}
+  .nav-btn.home span{display:inline}
+  .nav-pos{display:none}
+}
+
+/* ── ④ 무료판 배너 ──────────────────────────────────────────── */
+.free-banner{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px;padding:8px 12px;border-radius:10px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 20%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));
+  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  color:var(--cell-ink,var(--ink));font-size:11.5px;line-height:1.5;
+}
+.free-banner b{font-family:var(--mono);letter-spacing:.1em;color:var(--accent2)}
+.free-banner span{color:var(--wood-ink2)}
+
+/* ── ② 인테리어 실무 ────────────────────────────────────────── */
+.istats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media (max-width:900px){.istats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.istat{
+  position:relative;padding:11px 12px 12px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.istat .lb{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--wood-ink2);margin-bottom:4px}
+.istat .vl{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.istat .vl small{font-size:11px;font-weight:700;margin-left:2px;color:var(--wood-ink2)}
+.istat .dt{margin-top:5px;font-size:10.5px;color:var(--wood-ink2);line-height:1.45}
+.istat.acc{border-color:color-mix(in srgb,var(--accent) 62%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 20%,var(--panel)),var(--panel))}
+.istat.acc .vl{color:var(--accent2)}
+@media (max-width:560px){
+  .istat{padding:9px 10px 10px}
+  .istat .vl{font-size:18px}
+  .istat .dt{font-size:9.5px}
+}
+.conv-out{display:flex;align-items:center;height:37px;padding:0 10px;border-radius:9px;
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);
+  font-family:var(--mono);font-size:14px;font-weight:800;color:var(--accent2)}
+.conv-big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));
+  border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.conv-big span{font-size:11.5px;color:var(--wood-ink2)}
+.conv-big b{font-family:var(--mono);font-size:19px;color:var(--accent2)}
+
+/* 견적서 */
+.iq-list{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.iq-row{
+  padding:9px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.iq-line1{display:flex;gap:6px;align-items:center}
+.iq-name{flex:1;min-width:0;font-weight:700}
+.iq-del{
+  width:28px;height:28px;flex:0 0 28px;border-radius:8px;border:1px solid color-mix(in srgb,var(--danger, #b4453a) 45%,transparent);
+  background:transparent;color:var(--danger,#b4453a);font-size:12px;line-height:1;
+}
+.iq-row input{width:100%;padding:7px 8px;border-radius:8px;font-size:12.5px;
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+  background:var(--panel);color:var(--ink)}
+.iq-spec{margin-top:5px !important;font-size:11.5px !important;color:var(--wood-ink2) !important}
+.iq-line2{display:grid;grid-template-columns:78px 54px 132px minmax(0,1fr);gap:6px;align-items:end;margin-top:6px}
+.iq-mini{display:flex;flex-direction:column;gap:3px;min-width:0}
+.iq-mini span{font-size:9.5px;letter-spacing:.06em;color:var(--wood-ink2)}
+.iq-amt{font-family:var(--mono);font-size:12.5px;font-weight:800;text-align:right;color:var(--accent2);align-self:end;
+  padding-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iq-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.iq-actions .btn{flex:1 1 130px;min-width:120px}
+.iq-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.iq-t{padding:11px 12px;border-radius:12px;background:var(--panel);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);display:flex;flex-direction:column;gap:2px}
+.iq-t small{font-size:10.5px;letter-spacing:.06em;color:var(--wood-ink2)}
+.iq-t b{font-family:var(--mono);font-size:19px;color:var(--ink)}
+.iq-t.acc{border-color:color-mix(in srgb,var(--accent) 62%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 20%,var(--panel)),var(--panel))}
+.iq-t.acc b{color:var(--accent2);font-size:22px}
+@media (max-width:560px){
+  .iq-line2{grid-template-columns:66px 44px 108px minmax(0,1fr);gap:4px}
+  .iq-amt{font-size:11px}
+  .iq-totals{grid-template-columns:1fr 1fr;gap:7px}
+  .iq-t.acc{grid-column:1/-1}
+  .iq-actions .btn{flex:1 1 100%;min-width:0}
+}
+
+/* 견적서 인쇄 */
+.iq-sheet{display:none}
+@media print{
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;visibility:visible !important;position:static;width:100%}
+  #printRoot,#printRoot *{visibility:visible !important}
+  html,body{background:#fff !important}
+  #printRoot .iq-table th,#printRoot .iq-table td{color:#111 !important}
+  #printRoot .iq-print-head{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:12px}
+  @page{size:A4;margin:16mm}
+  .iq-print-head{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:12px}
+  .iq-print-head b{font-size:19px;letter-spacing:.2em}
+  .iq-table{width:100%;border-collapse:collapse;font-size:12px}
+  .iq-table th,.iq-table td{border:1px solid #999;padding:6px 8px;text-align:left}
+  .iq-table th{background:#f0ece2}
+  .iq-table tfoot td{font-weight:700}
+  .iq-table tr.tot td{background:#f6f1e4;font-size:13.5px}
+}
+
+/* ── ③ 1인칭 정면 조준 사격 ─────────────────────────────────── */
+.rg-board{--aimx:0px;--aimy:0px}
+.rg-armsel{
+  display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:8px 10px;border-radius:11px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);flex-wrap:wrap;
+}
+.rg-armsel-lb{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--wood-ink2)}
+.rg-arm{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);
+  background:color-mix(in srgb,var(--accent) 6%,var(--panel));color:var(--ink2);
+  transition:all .16s var(--ease);
+}
+.rg-arm .rg-arm-ico svg{width:26px;height:17px;display:block}
+.rg-arm-tx{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.rg-arm-tx b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.rg-arm-tx small{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--wood-ink2)}
+.rg-arm[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F8E8BC,#D9B566 45%,#A57E2C);color:#2B1B05;
+  border-color:#8C6A22;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(0,0,0,.35);
+}
+.rg-arm[aria-pressed="true"] .rg-arm-tx b,.rg-arm[aria-pressed="true"] .rg-arm-tx small{color:#2B1B05}
+.rg-arm-state{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--accent2)}
+
+.rg-fp{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  transform:translate(16%,30%) scale(.92);
+  transition:opacity .16s linear,transform .3s cubic-bezier(.2,.85,.2,1);
+  will-change:transform;
+}
+.rg-fp-svg{width:100%;height:100%;display:block;filter:drop-shadow(-6px -8px 18px rgba(0,0,0,.55))}
+.rg-board.armed-gun .rg-fp-gun,
+.rg-board.armed-knife .rg-fp-knife{opacity:1;transform:translate(var(--aimx),var(--aimy)) scale(1)}
+.rg-board.armed-gun .rg-fp-gun .rg-fp-body{animation:rgRaise .32s cubic-bezier(.2,.9,.2,1)}
+@keyframes rgRaise{0%{opacity:.2}100%{opacity:1}}
+.rg-board.armed-gun.firing .rg-fp-gun{animation:rgKick .19s cubic-bezier(.2,.9,.3,1)}
+@keyframes rgKick{0%{transform:translate(var(--aimx),var(--aimy)) scale(1)}
+  30%{transform:translate(calc(var(--aimx) + 6px),calc(var(--aimy) + 14px)) scale(1.04) rotate(1.2deg)}
+  100%{transform:translate(var(--aimx),var(--aimy)) scale(1)}}
+.rg-board.armed-knife.striking .rg-fp-knife{animation:rgSlashArm .26s ease-out}
+@keyframes rgSlashArm{0%{transform:translate(var(--aimx),var(--aimy)) rotate(0)}
+  40%{transform:translate(calc(var(--aimx) - 12px),calc(var(--aimy) - 10px)) rotate(-7deg)}
+  100%{transform:translate(var(--aimx),var(--aimy)) rotate(0)}}
+
+/* 조준점 — 무기를 들면 즉시 선명하게 */
+.rg-reticle{width:52px;height:52px;margin:-26px 0 0 -26px;color:#4BFF7E;opacity:0}
+.rg-board.armed-gun .rg-reticle,
+.rg-board.armed-knife .rg-reticle{opacity:1;filter:drop-shadow(0 0 7px rgba(75,255,126,.95)) drop-shadow(0 0 14px rgba(75,255,126,.45))}
+.rg-board.armed-knife .rg-reticle{color:#FFD166;filter:drop-shadow(0 0 7px rgba(255,209,102,.9))}
+
+/* 총구 화염 */
+.rg-flash2{
+  position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFFBEA 0 24%,#FFD166 38%,rgba(255,140,50,.8) 58%,rgba(255,90,20,0) 76%);
+  pointer-events:none;mix-blend-mode:screen;
+}
+.rg-flash2.on{animation:rgMuzzle2 .19s ease-out}
+@keyframes rgMuzzle2{0%{opacity:1;transform:scale(.35)}45%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(1.9)}}
+
+/* 탄피 */
+.rg-shell2{
+  position:absolute;width:7px;height:14px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(180deg,#FFE9A8,#D9B566 42%,#8C6A22 100%);
+  box-shadow:0 0 7px rgba(255,205,110,.6);
+  animation:rgShell2 .85s cubic-bezier(.25,.6,.4,1) forwards;
+}
+@keyframes rgShell2{0%{transform:translate(0,0) rotate(0);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+/* 칼 — 던지고 베는 이펙트 */
+.rg-throw{position:absolute;width:64px;height:16px;margin:-8px 0 0 -32px;pointer-events:none;
+  animation:rgThrow .4s cubic-bezier(.3,.1,.2,1) forwards}
+.rg-throw svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 8px rgba(200,225,255,.55))}
+@keyframes rgThrow{
+  0%{transform:translate(var(--fromx,180px),var(--fromy,200px)) rotate(18deg) scale(1.15);opacity:.25}
+  55%{opacity:1}
+  100%{transform:translate(0,0) rotate(-24deg) scale(.95);opacity:0}}
+.rg-slash{position:absolute;width:126px;height:126px;margin:-63px 0 0 -63px;pointer-events:none;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(255,255,255,.85) 72%,rgba(190,230,255,.5) 78%,transparent 88%);
+  transform:rotate(var(--rot,0deg));
+  animation:rgSlashFx .42s ease-out forwards}
+@keyframes rgSlashFx{0%{opacity:0;transform:rotate(var(--rot,0deg)) scale(.5)}
+  35%{opacity:1;transform:rotate(var(--rot,0deg)) scale(1)}
+  100%{opacity:0;transform:rotate(calc(var(--rot,0deg) + 18deg)) scale(1.18)}}
+.rg-cut{
+  position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  background:
+    linear-gradient(38deg,transparent 44%,rgba(255,255,255,.92) 50%,transparent 56%),
+    linear-gradient(38deg,transparent 47%,#1A0805 50%,transparent 53%);
+  filter:drop-shadow(0 0 6px rgba(255,120,90,.55));
+  transform:rotate(8deg);
+}
+.rg-cut.bull{box-shadow:0 0 0 2px rgba(255,214,120,.7),0 0 18px rgba(255,180,90,.5)}
+
+/* 무기 선택 프롬프트(보드 가운데) */
+.rg-armsel-board{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+  padding:16px 20px;border-radius:14px;max-width:88%;
+  background:rgba(8,14,18,.72);border:1px solid rgba(201,162,75,.45);
+  box-shadow:0 18px 48px -22px rgba(0,0,0,.9);backdrop-filter:blur(3px);
+  transition:opacity .16s linear,visibility .16s;
+}
+.rg-armsel-board b{font-family:var(--font-head);font-size:15px;color:#F3E7CE;letter-spacing:.02em}
+.rg-armsel-board span{font-size:10.5px;line-height:1.6;color:rgba(233,220,192,.72);max-width:250px}
+.rg-armsel-board.off{opacity:0;visibility:hidden}
+.rg-armsel-board.shake{animation:rgShake .22s ease}
+.rg-prompt-btns{display:flex;gap:7px;margin-top:4px}
+.rg-pbtn{
+  padding:8px 14px;border-radius:9px;font-size:12px;font-weight:800;color:#2B1B05;
+  background:linear-gradient(180deg,#F8E8BC,#D9B566 45%,#A57E2C);border:1px solid #8C6A22;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(0,0,0,.35);
+}
+.rg-pbtn:active{transform:translateY(1px)}
+@media (max-width:560px){
+  .rg-armsel{gap:6px;padding:7px 8px}
+  .rg-arm{padding:6px 9px}
+  .rg-arm-tx b{font-size:11.5px}
+  .rg-arm-state{font-size:9.5px;width:100%;margin:2px 0 0}
+  .rg-armsel-board{padding:12px 14px}
+  .rg-armsel-board b{font-size:13.5px}
+  .rg-armsel-board span{font-size:9.5px}
+}
+
+/* ── 모바일 상단 바 폭 정리 (390px 가로 넘침 0) ─────────────── */
+@media (max-width:560px){
+  .head{gap:6px;padding:8px 9px}
+  .navgrp{gap:4px}
+  .head .mini-clock,.head .mini-clock-txt{display:none !important}
+  .head .themes .theme-dots{gap:3px;padding:2px 3px}
+  .head .tdot{width:16px;height:16px}
+  .head .titles{min-width:44px}
+  .home-brand{display:none !important}
+}
+@media (max-width:430px){
+  .head .shield-btn{display:none}
+  .nav-btn{padding:0 7px}
+}
+
+/* 조준점 — 더 크고 선명하게 */
+.rg-reticle{width:64px;height:64px;margin:-32px 0 0 -32px}
+.rg-reticle svg circle:first-child{stroke-width:1.6}
+.rg-reticle svg path{stroke-width:2.4}
+.rg-board.armed-gun .rg-reticle{color:#5BFF88}
+.rg-board.armed-knife .rg-reticle{color:#FFD86B}
+
+/* 파일 선택 버튼을 앱 버튼처럼 */
+#bkFile{
+  display:block;width:100%;margin-top:8px;font-size:12px;color:var(--wood-ink2);
+  padding:0;border:0;background:transparent;
+}
+#bkFile::file-selector-button{
+  font:inherit;font-size:12px;font-weight:700;letter-spacing:.01em;
+  padding:9px 14px;margin-right:10px;border-radius:9px;cursor:pointer;
+  color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent) 46%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+#bkFile::file-selector-button:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.tip-line{margin-top:8px;font-size:10.5px;line-height:1.6;color:var(--wood-ink2)}
+
+/* 강조 카드 가독성 — 금색 글씨 대신 잉크색 + 브래스 포인트 */
+.istat.acc .vl,.iq-t.acc b{color:var(--ink)}
+.istat.acc{border-left:3px solid var(--accent)}
+.iq-t.acc{border-left:3px solid var(--accent)}
+.iq-t.acc b{font-size:22px}
+
+/* 견적서 인쇄 시 화면 밖 시트만 보이도록 */
+.iq-sheet{display:none}
+
+/* 아이폰 홈 인디케이터 · 안드로이드 제스처 영역 회피 */
+.stage{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.rg-wrap,.iq-totals{margin-bottom:env(safe-area-inset-bottom,0px)}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+
+/* 저장 파일 고르기 — 브라우저 기본 문구 대신 앱 버튼 */
+.vh,#bkFile.vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!important;opacity:0;pointer-events:none}
+.file-drop{
+  display:flex;align-items:center;gap:10px;margin-top:9px;padding:9px 11px;border-radius:10px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+  background:color-mix(in srgb,var(--accent) 7%,var(--panel));
+  transition:background .15s var(--ease),border-color .15s;
+}
+.file-drop:hover{background:color-mix(in srgb,var(--accent) 14%,var(--panel));border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.file-drop .fd-btn{
+  flex:0 0 auto;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;
+  color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent) 46%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.file-drop .fd-name{font-size:11px;color:var(--wood-ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── ④ 사격장 v3 — 1인칭 정면 시점 · 무기별 표적(유리병 / 나무) ──────── */
+.rg-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.rg-ctl .rg-dist{margin:0}
+.rg-fire{
+  min-width:106px;padding:9px 20px;border-radius:10px;cursor:pointer;
+  font-family:var(--font-head);font-size:13.5px;font-weight:900;letter-spacing:.1em;color:#2B1B05;
+  background:linear-gradient(180deg,#F8E8BC,#D9B566 45%,#A57E2C);border:1px solid #8C6A22;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.4);
+  transition:transform .1s,filter .16s var(--ease);
+}
+.rg-fire:active{transform:translateY(2px) scale(.985)}
+.rg-fire[disabled]{filter:grayscale(1) brightness(.72);opacity:.6;box-shadow:none;cursor:not-allowed}
+
+/* 보드 = 사격장 (정면 원근) */
+.rg-board{background:#060A0D;isolation:isolate}
+.rg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.rg-scene{position:absolute;inset:0;overflow:hidden;border-radius:13px}
+.rg-wall{
+  position:absolute;left:0;right:0;top:0;height:62%;
+  background:
+    repeating-linear-gradient(90deg,rgba(120,155,175,.055) 0 1px,transparent 1px 9.5%),
+    linear-gradient(180deg,#0A1014 0%,#101A20 62%,#0B1318 100%);
+}
+.rg-wall::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55));
+}
+.rg-lamp{
+  position:absolute;left:50%;top:-10%;width:76%;height:52%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0%,rgba(190,220,235,.16),rgba(120,160,180,.05) 46%,transparent 72%);
+  pointer-events:none;
+}
+.rg-floor{
+  position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:
+    repeating-linear-gradient(180deg,rgba(150,180,195,.09) 0 1px,transparent 1px 33px),
+    linear-gradient(180deg,#0E1A20 0%,#0C161B 40%,#070E12 100%);
+  clip-path:polygon(11% 0,89% 0,100% 100%,0 100%);
+  box-shadow:inset 0 18px 26px -14px rgba(0,0,0,.9);
+}
+.rg-lane{
+  position:absolute;left:50%;bottom:0;width:74%;height:44%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(160,200,220,.13),rgba(120,165,185,.03) 64%,transparent 88%);
+  clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
+  pointer-events:none;
+}
+.rg-vig{
+  position:absolute;inset:0;border-radius:13px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.72) 100%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.6);
+}
+
+/* ── 표적 스테이지 ── */
+.rg-stage{
+  position:absolute;inset:0;pointer-events:none;
+  transform:scale(var(--rs,1));transform-origin:50% 62%;
+  transition:transform .3s var(--ease),opacity .24s linear;
+}
+.rg-stage-bottles{opacity:.5}
+.rg-board.armed-gun .rg-stage-bottles{opacity:1}
+.rg-board.armed-knife .rg-stage-bottles{opacity:0}
+.rg-stage-wood{opacity:0}
+.rg-board.armed-knife .rg-stage-wood{opacity:1}
+
+.rg-shelf{position:absolute;left:0;width:100%;pointer-events:none}
+.rg-shelf svg{width:100%;height:100%;display:block}
+.rg-shelf-front{bottom:36%;height:14%}
+.rg-shelf-back{bottom:55%;height:10%;opacity:.85}
+
+.rg-bottle{
+  position:absolute;left:var(--x);bottom:var(--b);width:var(--w);height:var(--h);
+  transform:translateX(-50%);
+  filter:drop-shadow(0 7px 9px rgba(0,0,0,.6));
+}
+.rg-bottle svg{width:100%;height:100%;display:block}
+.rg-bottle-hero{filter:drop-shadow(0 9px 12px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(120,255,180,.12))}
+.rg-bottle.down{animation:rgShatter .34s ease-out forwards}
+@keyframes rgShatter{
+  0%{opacity:1;transform:translateX(-50%) scale(1)}
+  38%{opacity:.92;transform:translateX(-50%) scale(1.12) rotate(-3deg)}
+  100%{opacity:0;transform:translateX(-50%) scale(.5) translateY(16%)}
+}
+
+.rg-stand{position:absolute;left:0;right:0;bottom:22%;height:32%;pointer-events:none;opacity:.9}
+.rg-stand svg{width:100%;height:100%;display:block}
+.rg-wood,.rg-log{position:absolute;left:var(--x);bottom:var(--b);width:var(--d);aspect-ratio:1/1;transform:translateX(-50%)}
+.rg-wood svg,.rg-log svg{width:100%;height:100%;display:block}
+.rg-wood{filter:drop-shadow(0 14px 20px rgba(0,0,0,.7)) drop-shadow(0 0 24px rgba(190,140,80,.12))}
+.rg-log{filter:drop-shadow(0 8px 12px rgba(0,0,0,.65));opacity:.92}
+
+/* ── 1인칭 무기: 화면 하단 중앙에서 정면을 응시 ── */
+.rg-fp{
+  position:absolute;top:auto;right:auto;bottom:0;left:50%;width:auto;height:auto;
+  pointer-events:none;opacity:0;
+  transform:translate(-50%,14%) scale(.93);
+  transition:opacity .18s linear,transform .34s cubic-bezier(.2,.85,.2,1);
+  will-change:transform;
+}
+.rg-fp .rg-fp-svg{width:100%;height:auto;display:block}
+.rg-fp-gun{width:100%;filter:drop-shadow(0 -6px 22px rgba(0,0,0,.7))}
+.rg-fp-knife{width:100%;filter:drop-shadow(0 -6px 22px rgba(0,0,0,.7))}
+.rg-board.armed-gun .rg-fp-gun,
+.rg-board.armed-knife .rg-fp-knife{opacity:1;transform:translate(-50%,0) scale(1)}
+.rg-board.armed-gun.firing .rg-fp-gun{animation:rgKick2 .18s cubic-bezier(.2,.9,.3,1)}
+@keyframes rgKick2{
+  0%{transform:translate(-50%,0) scale(1)}
+  26%{transform:translate(-50%,15px) scale(1.035)}
+  100%{transform:translate(-50%,0) scale(1)}
+}
+.rg-board.armed-knife.throwing .rg-fp-knife{animation:rgHandThrow .42s ease-out}
+@keyframes rgHandThrow{
+  0%{transform:translate(-50%,0) scale(1);opacity:1}
+  30%{transform:translate(-50%,-12px) scale(1.03);opacity:1}
+  52%{transform:translate(-50%,8px) scale(.93);opacity:.2}
+  100%{transform:translate(-50%,0) scale(1);opacity:1}
+}
+
+/* 조준점: 권총=녹색, 나이프=금색 */
+.rg-reticle{
+  position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;
+  color:#5BFF88;opacity:0;transition:opacity .12s linear;z-index:6;
+  filter:drop-shadow(0 0 8px rgba(91,255,136,.95)) drop-shadow(0 0 18px rgba(91,255,136,.4));
+}
+.rg-reticle.on{opacity:1}
+.rg-reticle svg{width:100%;height:100%;display:block}
+.rg-board.armed-knife .rg-reticle{color:#FFD86B;filter:drop-shadow(0 0 8px rgba(255,216,107,.95)) drop-shadow(0 0 18px rgba(255,216,107,.4))}
+
+/* 총구 화염 · 탄피 */
+.rg-flash2{
+  position:absolute;left:50%;top:15%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFFCEB 0 20%,#FFD166 36%,rgba(255,150,50,.85) 56%,rgba(255,90,20,0) 76%);
+  pointer-events:none;mix-blend-mode:screen;
+}
+.rg-flash2.on{animation:rgMuzzle2 .18s ease-out}
+@keyframes rgMuzzle2{0%{opacity:1;transform:scale(.35)}45%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(1.8)}}
+.rg-shell2{
+  position:absolute;width:7px;height:14px;border-radius:2px;pointer-events:none;z-index:5;
+  background:linear-gradient(180deg,#FFE9A8,#D9B566 42%,#8C6A22 100%);
+  box-shadow:0 0 7px rgba(255,205,110,.6);
+  animation:rgShell2 .8s cubic-bezier(.25,.6,.4,1) forwards;
+}
+@keyframes rgShell2{0%{transform:translate(0,0) rotate(0);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+/* ── 명중 흔적 · 파편 ── */
+.rg-marks{position:absolute;inset:0;pointer-events:none}
+.rg-hole{
+  position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#2A0E06 0 34%,#120503 70%);
+  box-shadow:0 0 0 2px rgba(233,220,192,.45),0 0 14px rgba(0,0,0,.75),inset 0 0 4px #000;
+}
+.rg-hole.miss{width:12px;height:12px;margin:-6px 0 0 -6px;opacity:.7;
+  background:radial-gradient(circle at 42% 38%,#1B1207 0 40%,#0A0603 72%);
+  box-shadow:0 0 0 2px rgba(233,220,192,.18)}
+.rg-hole.bull{box-shadow:0 0 0 2px rgba(255,214,120,.85),0 0 20px rgba(255,190,90,.55),inset 0 0 4px #000}
+.rg-flash{
+  position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#FFF9E2 0 30%,rgba(255,214,120,.85) 45%,rgba(255,150,60,0) 72%);
+  animation:rgFlash .26s ease-out forwards;
+}
+@keyframes rgFlash{0%{transform:scale(.4);opacity:1}100%{transform:scale(7);opacity:0}}
+.rg-pop{
+  position:absolute;transform:translate(-50%,-100%);font-family:var(--mono);font-size:13px;font-weight:800;
+  color:#FFF3D2;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none;z-index:7;white-space:nowrap;
+  animation:rgPop .9s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.rg-pop.bull{color:#FFD37A;font-size:15px}
+.rg-pop.miss{color:#C9D3DC;font-size:11.5px}
+@keyframes rgPop{0%{opacity:0;transform:translate(-50%,-60%)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%)}}
+
+.rg-shard{
+  position:absolute;width:var(--sz,6px);height:var(--sz,6px);margin:calc(var(--sz,6px) / -2) 0 0 calc(var(--sz,6px) / -2);
+  pointer-events:none;z-index:5;animation:rgShardFly .72s cubic-bezier(.2,.6,.4,1) forwards;
+}
+.rg-shard.glass{clip-path:polygon(50% 0,100% 62%,64% 100%,0 74%,14% 22%);
+  background:linear-gradient(150deg,#FFFFFF,#BFE8DA 45%,#5FA98E);box-shadow:0 0 6px rgba(190,255,230,.7)}
+.rg-shard.wood{clip-path:polygon(0 18%,100% 0,84% 100%,10% 78%);
+  background:linear-gradient(160deg,#C79A5E,#8A5E33 60%,#4E3016)}
+@keyframes rgShardFly{
+  0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.7);opacity:0}
+}
+
+.rg-cut{
+  position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;
+  background:
+    linear-gradient(38deg,transparent 44%,rgba(255,246,225,.95) 50%,transparent 56%),
+    linear-gradient(38deg,transparent 47%,#2A1508 50%,transparent 53%);
+  filter:drop-shadow(0 0 6px rgba(255,140,90,.45));transform:rotate(8deg);
+}
+.rg-cut.bull{box-shadow:0 0 0 2px rgba(255,214,120,.6),0 0 18px rgba(255,180,90,.45)}
+
+/* 던진 칼 · 꽂힌 칼 */
+.rg-fly{position:absolute;width:70px;height:18px;margin:-9px 0 0 -35px;pointer-events:none;z-index:5;
+  animation:rgFly .36s cubic-bezier(.35,.55,.2,1) forwards}
+.rg-fly svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 8px rgba(210,235,255,.6))}
+@keyframes rgFly{
+  0%{transform:translate(var(--fx,0),var(--fy,0)) rotate(calc(var(--r0,0deg) - 24deg)) scale(1.3);opacity:.15}
+  40%{opacity:1}
+  100%{transform:translate(0,0) rotate(var(--r0,0deg)) scale(.42);opacity:0}
+}
+.rg-stuck{position:absolute;width:46px;height:12px;margin:-6px 0 0 -10px;pointer-events:none;z-index:4;
+  transform:rotate(var(--rot,26deg));transform-origin:12% 50%;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.8));
+  animation:rgStuckIn .3s ease-out both, rgStuckOut .5s ease-in 3.4s forwards}
+.rg-stuck svg{width:100%;height:100%;display:block}
+@keyframes rgStuckIn{0%{opacity:0;transform:rotate(var(--rot,26deg)) scale(1.5)}
+  60%{opacity:1;transform:rotate(calc(var(--rot,26deg) + 4deg)) scale(.98)}
+  100%{opacity:1;transform:rotate(var(--rot,26deg)) scale(1)}}
+@keyframes rgStuckOut{0%{opacity:1}100%{opacity:0}}
+.rg-board.shake{animation:rgShake .18s ease}
+@keyframes rgShake{0%,100%{transform:translate(0,0)}30%{transform:translate(-2px,1px)}60%{transform:translate(2px,-1px)}}
+
+@media (max-width:560px){
+  .rg-ctl{gap:7px}
+  .rg-fire{min-width:88px;padding:8px 14px;font-size:12.5px}
+  .rg-fp-gun{width:100%}
+  .rg-fp-knife{width:100%}
+  .rg-reticle{width:54px;height:54px;margin:-27px 0 0 -27px}
+}
 </style>
+<script>window.OK_FREE=false;</script>
+
 </head>
 <body>
 <svg class="okdefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1615,10 +2167,22 @@ html[data-theme="white"] .shield{
 
   <div class="main">
     <header class="head">
-      <button class="home-btn" id="homeBtn" aria-label="캐비닛 홈으로">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <span>캐비닛</span>
-      </button>
+      <div class="navgrp" id="navGrp" role="group" aria-label="워크시트 이동">
+        <span class="home-brand" aria-hidden="true">OFFICEKIT</span>
+        <button class="nav-btn" id="navBack" title="뒤로 (직전 화면)" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <button class="nav-btn" id="navFwd" title="앞으로 (되돌리기)" aria-label="앞으로">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          <span>앞으로</span>
+        </button>
+        <button class="nav-btn home" id="homeBtn" title="캐비닛 홈으로" aria-label="홈으로">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span>홈</span>
+        </button>
+        <span class="nav-pos" id="navPos" aria-hidden="true">0/0</span>
+      </div>
       <div class="titles"><b id="headTitle">오늘</b><span id="headSub">TODAY</span></div>
       <span class="mini-clock" id="hdrClock" title="현재 시각" aria-label="현재 시각">
         <svg viewBox="0 0 48 52" aria-hidden="true">
@@ -1670,7 +2234,7 @@ html[data-theme="white"] .shield{
         <div class="drawers" id="drawers">
           <button class="drawer" data-go="backup">
             <span class="knob"></span>
-            <span class="d-txt"><b>백업 · 복원</b><small>JSON 내보내기 · 불러오기</small></span>
+            <span class="d-txt"><b>기록 저장 · 불러오기</b><small>저장하기 · 불러오기</small></span>
           </button>
           <button class="drawer" data-go="about">
             <span class="knob"></span>
@@ -2129,7 +2693,7 @@ html[data-theme="white"] .shield{
             <h2>형식 <span class="k">TEMPLATE</span></h2>
             <div class="chipbar" id="rpTpl"></div>
             <div class="hr"></div>
-            <div class="field"><label class="f" for="rpName">보고자</label><input type="text" id="rpName" placeholder="손형준"></div>
+            <div class="field"><label class="f" for="rpName">보고자</label><input type="text" id="rpName" placeholder="홍길동"></div>
             <div class="field"><label class="f" for="rpDept">부서·직함</label><input type="text" id="rpDept" placeholder="기술지원팀 책임"></div>
             <div class="field"><label class="f" for="rpNote">추가 메모 (선택)</label><textarea id="rpNote" rows="3" placeholder="다음 주 중점 사항 등"></textarea></div>
             <div class="row"><button class="btn primary" id="rpMake">초안 만들기</button><button class="btn" id="rpCopy">복사</button></div>
@@ -2164,18 +2728,22 @@ html[data-theme="white"] .shield{
 
       <!-- 백업 -->
       <section class="view" id="view-backup">
-        <div class="vhead"><div><h1>백업 · 복원</h1><p>모든 기록을 JSON 한 파일로. 새 기기·새 앱으로 옮길 때 씁니다.</p></div><div class="sub" id="bkSub">BACKUP</div></div>
+        <div class="vhead"><div><h1>기록 저장 · 불러오기</h1><p>모든 기록을 사람이 읽을 수 있는 저장 파일 한 장으로. 새 기기·새 앱으로 옮길 때 그대로 불러옵니다.</p></div><div class="sub" id="bkSub">SAVE</div></div>
         <div class="grid2" style="align-items:start">
           <div class="panel">
-            <h2>내보내기 <span class="k">EXPORT</span></h2>
-            <p class="tiny">일정·업무·시트·연차·주식·기록·지표·설정을 모두 담습니다.</p>
-            <button class="btn primary" id="bkExport" style="margin-top:9px;width:100%">JSON 파일로 저장</button>
+            <h2>저장하기 <span class="k">SAVE</span></h2>
+            <p class="tiny">일정·업무·시트·연차·주식·기록·지표·설정을 모두 담습니다. 화면의 입력값은 이미 이 기기에 자동 저장되고 있습니다.</p>
+            <button class="btn primary" id="bkExport" style="margin-top:9px;width:100%">저장하기 (파일)</button>
             <button class="btn" id="bkText" style="margin-top:7px;width:100%">텍스트로 복사</button>
           </div>
           <div class="panel">
-            <h2>복원 <span class="k">RESTORE</span></h2>
-            <p class="tiny">같은 형식의 JSON을 넣으면 현재 기록을 덮어씁니다.</p>
-            <input type="file" id="bkFile" accept="application/json" style="margin-top:8px">
+            <h2>불러오기 <span class="k">LOAD</span></h2>
+            <p class="tiny">앞에서 저장한 파일을 그대로 넣으면 현재 기록을 덮어씁니다.</p>
+            <label class="file-drop" for="bkFile">
+              <span class="fd-btn">저장 파일 고르기</span>
+              <span class="fd-name" id="bkFileName">선택된 파일 없음</span>
+            </label>
+            <input type="file" id="bkFile" accept=".txt,.json,text/plain,application/json" class="vh">
             <div class="hr"></div>
             <h2>초기화 <span class="k">RESET</span></h2>
             <button class="btn danger" id="bkReset" style="width:100%">모든 기록 지우고 예시로 되돌리기</button>
@@ -2370,7 +2938,7 @@ html[data-theme="white"] .shield{
             </div>
             <div class="row">
               <div class="field"><label class="f" for="pbPhone">연락처</label><input type="text" id="pbPhone" placeholder="031-555-0101"></div>
-              <div class="field"><label class="f" for="pbMemo">메모</label><input type="text" id="pbMemo" placeholder="베어링 납기 담당"></div>
+              <div class="field"><label class="f" for="pbMemo">메모</label><input type="text" id="pbMemo" placeholder="정기 발주 담당"></div>
             </div>
             <button class="btn primary" id="pbAdd" style="width:100%">＋ 저장</button>
           </div>
@@ -2677,7 +3245,7 @@ html[data-theme="white"] .shield{
           <div class="panel">
             <h2>라벨 내용 <span class="k">LABEL</span></h2>
             <div class="row">
-              <div class="field"><label class="f" for="qlName">품명</label><input type="text" id="qlName" value="원심펌프 임펠러" placeholder="예: 원심펌프 임펠러"></div>
+              <div class="field"><label class="f" for="qlName">품명</label><input type="text" id="qlName" value="스테인리스 브래킷" placeholder="예: 스테인리스 브래킷"></div>
               <div class="field"><label class="f" for="qlCode">품번</label><input type="text" id="qlCode" value="IMP-200A" placeholder="예: IMP-200A"></div>
             </div>
             <div class="row">
@@ -2889,32 +3457,563 @@ html[data-theme="white"] .shield{
             <div class="rg-stat"><small>최고 점수</small><b id="rgTop">0</b></div>
             <button class="btn sm ghost" id="rgReset">표적 초기화</button>
           </div>
-          <div class="rg-dist" id="rgDist">
-            <button class="rg-dbtn" data-d="25">25m <small>원거리 ×3</small></button>
-            <button class="rg-dbtn on" data-d="15">15m <small>중거리 ×2</small></button>
-            <button class="rg-dbtn" data-d="7">7m <small>근거리 ×1</small></button>
-          </div>
-          <div class="rg-board" id="rgBoard" aria-label="사격 표적지 — 표적을 탭하세요">
-            <div class="rg-target" id="rgTarget">
-              <div class="rg-rings"></div>
-              <div class="rg-cross rg-cross-h"></div>
-              <div class="rg-cross rg-cross-v"></div>
-            </div>
-            <div class="rg-marks" id="rgMarks"></div>
-            <div class="rg-reticle" id="rgReticle" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="1.3"/>
-                <path d="M32 3v15M32 46v15M3 32h15M46 32h15" stroke="currentColor" stroke-width="1.7"/>
-                <circle cx="32" cy="32" r="1.9" fill="currentColor"/></svg>
-            </div>
-            <div class="rg-gun" id="rgGun" aria-hidden="true">
-              <img class="rg-gun-img" src="data:image/webp;base64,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" alt="요원 가젯 권총" draggable="false">
-              <div class="rg-muzzle" id="rgMuzzle"></div>
-            </div>
-            <div class="rg-hint" id="rgHint">탭해서 쏘세요 · 한가운데 10점</div>
+
+          <div class="rg-armsel" id="rgArmsel" role="group" aria-label="무기 선택">
+            <span class="rg-armsel-lb">무기</span>
+            <button class="rg-arm" data-w="gun" aria-pressed="false">
+              <span class="rg-arm-ico" aria-hidden="true">
+                <svg viewBox="0 0 40 26"><path d="M4 8h26v6H14l-2 8H7l2-8H4z" fill="currentColor"/><path d="M30 10h5v3h-5z" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
+              </span>
+              <span class="rg-arm-tx"><b>권총</b><small>PISTOL</small></span>
+            </button>
+            <button class="rg-arm" data-w="knife" aria-pressed="false">
+              <span class="rg-arm-ico" aria-hidden="true">
+                <svg viewBox="0 0 40 26"><path d="M6 12l16-8v8l-6 2 6 2v8L6 14z" fill="currentColor" opacity=".9"/><path d="M23 8h5v10h-5z" fill="currentColor"/><path d="M29 11h7v4h-7z" fill="currentColor" opacity=".65"/></svg>
+              </span>
+              <span class="rg-arm-tx"><b>택티컬 나이프</b><small>KNIFE</small></span>
+            </button>
+            <span class="rg-arm-state" id="rgArmState">무기 없음</span>
           </div>
 
-          <div class="tiny rg-note">실제 총기·사격과 무관한 장난감입니다. 소리는 🔊 버튼으로 켜고 끌 수 있습니다.</div>
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+          <div class="rg-ctl">
+            <div class="rg-dist" id="rgDist">
+              <button class="rg-dbtn" data-d="25">25m <small>원거리 ×3</small></button>
+              <button class="rg-dbtn on" data-d="15">15m <small>중거리 ×2</small></button>
+              <button class="rg-dbtn" data-d="7">7m <small>근거리 ×1</small></button>
+            </div>
+            <button class="rg-fire" id="rgFire" disabled>발사</button>
+          </div>
+
+          <div class="rg-board" id="rgBoard" aria-label="사격장 — 무기를 고르고 화면을 누르면 발사·투척합니다">
+
+            <!-- 공용 그라디언트 -->
+            <svg class="rg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="bG" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#0F3A2C"/><stop offset=".5" stop-color="#2C6A50"/><stop offset="1" stop-color="#40906C"/>
+                </linearGradient>
+                <linearGradient id="bA" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#4A2405"/><stop offset=".5" stop-color="#A2601A"/><stop offset="1" stop-color="#C98A2E"/>
+                </linearGradient>
+                <linearGradient id="bC" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#1D3A42"/><stop offset=".55" stop-color="#4E7E88"/><stop offset="1" stop-color="#87B6BE"/>
+                </linearGradient>
+                <linearGradient id="bCap" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#6E5220"/><stop offset=".42" stop-color="#F2DCA6"/><stop offset="1" stop-color="#6E5220"/>
+                </linearGradient>
+                <radialGradient id="wFace" cx=".4" cy=".34" r=".78">
+                  <stop offset="0" stop-color="#BA8A4E"/><stop offset=".58" stop-color="#96683A"/><stop offset="1" stop-color="#6B4724"/>
+                </radialGradient>
+                <linearGradient id="wLog" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5E4023"/><stop offset="1" stop-color="#3A2614"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- 사격장 정면 배경 -->
+            <div class="rg-scene" aria-hidden="true">
+              <div class="rg-wall"></div>
+              <div class="rg-lamp"></div>
+              <div class="rg-floor"></div>
+              <div class="rg-lane"></div>
+              <div class="rg-vig"></div>
+            </div>
+
+            <!-- 권총 표적 · 선반 위 유리병 -->
+            <div class="rg-stage rg-stage-bottles" id="rgStageBottles">
+              <div class="rg-shelf rg-shelf-back" aria-hidden="true">
+                <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                  <polygon points="26,0 374,0 374,18 26,18" fill="#6A4A28"/>
+                  <polygon points="26,18 374,18 374,34 26,34" fill="#412A12"/>
+                  <polygon points="26,18 374,18 374,21 26,21" fill="#8A6537" opacity=".55"/>
+                  <rect x="34" y="34" width="9" height="46" fill="#33200E"/>
+                  <rect x="357" y="34" width="9" height="46" fill="#33200E"/>
+                </svg>
+              </div>
+              <div class="rg-shelf rg-shelf-front" aria-hidden="true">
+                <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                  <polygon points="0,0 400,0 400,24 0,24" fill="#7B5836"/>
+                  <polygon points="0,24 400,24 400,46 0,46" fill="#4A3118"/>
+                  <polygon points="0,24 400,24 400,28 0,28" fill="#9A7341" opacity=".6"/>
+                  <polygon points="0,0 400,0 400,3 0,3" fill="#A9834E" opacity=".45"/>
+                  <rect x="22" y="46" width="11" height="34" fill="#35220F"/>
+                  <rect x="367" y="46" width="11" height="34" fill="#35220F"/>
+                  <path d="M14 44h50M330 44h56" stroke="#2B1A08" stroke-width="2" opacity=".5"/>
+                </svg>
+              </div>
+
+              <div class="rg-bottle rg-tgt" data-tgt="bottle" style="--x:38%;--b:62.5%;--w:7%;--h:15%">
+                <svg viewBox="0 0 60 160" preserveAspectRatio="none">
+                  <path d="M22 24h16v30c0 9 12 15 12 32v62c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-17 12-23 12-32Z" fill="url(#bC)"/>
+                  <path d="M15 152v-64c0-15 9-19 9-28V25" fill="none" stroke="#EAF6F0" stroke-opacity=".35" stroke-width="2.6"/>
+                  <rect x="19" y="16" width="22" height="10" rx="2.4" fill="url(#bCap)"/>
+                  <rect x="14" y="112" width="32" height="30" rx="2" fill="#EDE0C4" opacity=".9"/>
+                </svg>
+              </div>
+              <div class="rg-bottle rg-tgt" data-tgt="bottle" style="--x:62.5%;--b:62.5%;--w:7%;--h:15%">
+                <svg viewBox="0 0 60 160" preserveAspectRatio="none">
+                  <path d="M22 24h16v30c0 9 12 15 12 32v62c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-17 12-23 12-32Z" fill="url(#bA)"/>
+                  <path d="M15 152v-64c0-15 9-19 9-28V25" fill="none" stroke="#FFE9C6" stroke-opacity=".35" stroke-width="2.6"/>
+                  <rect x="19" y="16" width="22" height="10" rx="2.4" fill="url(#bCap)"/>
+                  <rect x="14" y="112" width="32" height="30" rx="2" fill="#EDE0C4" opacity=".9"/>
+                </svg>
+              </div>
+
+              <div class="rg-bottle rg-tgt" data-tgt="bottle" style="--x:29%;--b:46.5%;--w:9.6%;--h:25%">
+                <svg viewBox="0 0 60 160" preserveAspectRatio="none">
+                  <path d="M22 24h16v30c0 9 12 15 12 32v62c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-17 12-23 12-32Z" fill="url(#bA)"/>
+                  <path d="M15 152v-64c0-15 9-19 9-28V25" fill="none" stroke="#FFE9C6" stroke-opacity=".4" stroke-width="2.4"/>
+                  <rect x="19" y="16" width="22" height="10" rx="2.4" fill="url(#bCap)"/>
+                  <rect x="14" y="112" width="32" height="30" rx="2" fill="#EDE0C4" opacity=".92"/>
+                  <rect x="18" y="119" width="24" height="3.2" rx="1.6" fill="#8C6A22" opacity=".5"/>
+                  <rect x="18" y="127" width="16" height="2.6" rx="1.3" fill="#8C6A22" opacity=".38"/>
+                </svg>
+              </div>
+              <div class="rg-bottle rg-tgt" data-tgt="bottle" style="--x:70.5%;--b:46.5%;--w:9.6%;--h:25%">
+                <svg viewBox="0 0 60 160" preserveAspectRatio="none">
+                  <path d="M22 24h16v30c0 9 12 15 12 32v62c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-17 12-23 12-32Z" fill="url(#bG)"/>
+                  <path d="M15 152v-64c0-15 9-19 9-28V25" fill="none" stroke="#EAF6F0" stroke-opacity=".4" stroke-width="2.4"/>
+                  <rect x="19" y="16" width="22" height="10" rx="2.4" fill="url(#bCap)"/>
+                  <rect x="14" y="112" width="32" height="30" rx="2" fill="#EDE0C4" opacity=".92"/>
+                  <rect x="18" y="119" width="24" height="3.2" rx="1.6" fill="#8C6A22" opacity=".5"/>
+                </svg>
+              </div>
+              <div class="rg-bottle rg-bottle-hero rg-tgt" data-tgt="bottle" style="--x:50%;--b:46%;--w:12.5%;--h:32%">
+                <svg viewBox="0 0 60 160" preserveAspectRatio="none">
+                  <path d="M22 24h16v30c0 9 12 15 12 32v62c0 6-4 10-10 10H20c-6 0-10-4-10-10V86c0-17 12-23 12-32Z" fill="url(#bG)"/>
+                  <path d="M15 152v-64c0-15 9-19 9-28V25" fill="none" stroke="#EAF6F0" stroke-opacity=".42" stroke-width="2.2"/>
+                  <path d="M45 150v-62c0-15-8-19-8-28V30" fill="none" stroke="#0B2A20" stroke-opacity=".5" stroke-width="2.4"/>
+                  <rect x="19" y="16" width="22" height="10" rx="2.4" fill="url(#bCap)"/>
+                  <rect x="13" y="110" width="34" height="32" rx="2" fill="#F0E4C9" opacity=".94"/>
+                  <rect x="17" y="117" width="26" height="3.4" rx="1.7" fill="#8C6A22" opacity=".5"/>
+                  <rect x="17" y="126" width="18" height="2.8" rx="1.4" fill="#8C6A22" opacity=".38"/>
+                  <rect x="17" y="133" width="22" height="2.8" rx="1.4" fill="#8C6A22" opacity=".3"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 칼 표적 · 나무 통나무 과녁 -->
+            <div class="rg-stage rg-stage-wood" id="rgStageWood">
+              <div class="rg-stand" aria-hidden="true">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+                  <rect x="192" y="30" width="16" height="130" fill="#3B2612"/>
+                  <polygon points="200,120 132,160 116,160 188,116" fill="#33200F"/>
+                  <polygon points="200,120 268,160 284,160 212,116" fill="#33200F"/>
+                  <rect x="120" y="150" width="160" height="10" rx="3" fill="#241505"/>
+                </svg>
+              </div>
+              <div class="rg-log rg-tgt" data-tgt="wood" style="--x:20%;--b:47%;--d:19%">
+                <svg viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="98" fill="#4A3118"/>
+                  <circle cx="100" cy="100" r="92" fill="url(#wFace)"/>
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="#33200F" stroke-width="6" opacity=".9"/>
+                  <g transform="translate(100 100)" fill="none" stroke="#6B4623" stroke-opacity=".5" stroke-width="2">
+                    <circle r="72"/><circle r="54"/><circle r="38"/><circle r="22"/>
+                  </g>
+                  <g transform="translate(100 100)" fill="none" stroke="#40290F" stroke-opacity=".3" stroke-width="1.4">
+                    <circle r="83"/><circle r="63"/><circle r="46"/><circle r="30"/><circle r="13"/>
+                  </g>
+                  <path d="M100 8 L94 46 L104 74" stroke="#3A2410" stroke-width="2.4" fill="none" opacity=".55"/>
+                </svg>
+              </div>
+              <div class="rg-log rg-tgt" data-tgt="wood" style="--x:80%;--b:47%;--d:19%">
+                <svg viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="98" fill="#4A3118"/>
+                  <circle cx="100" cy="100" r="92" fill="url(#wFace)"/>
+                  <circle cx="100" cy="100" r="92" fill="none" stroke="#33200F" stroke-width="6" opacity=".9"/>
+                  <g transform="translate(100 100)" fill="none" stroke="#6B4623" stroke-opacity=".5" stroke-width="2">
+                    <circle r="70"/><circle r="50"/><circle r="32"/>
+                  </g>
+                  <g transform="translate(100 100)" fill="none" stroke="#40290F" stroke-opacity=".3" stroke-width="1.4">
+                    <circle r="82"/><circle r="60"/><circle r="41"/><circle r="22"/>
+                  </g>
+                  <path d="M100 192 L96 150 L106 122" stroke="#3A2410" stroke-width="2.4" fill="none" opacity=".5"/>
+                </svg>
+              </div>
+              <div class="rg-wood rg-tgt" data-tgt="wood" id="rgWoodMain" style="--x:50%;--b:34%;--d:46%">
+                <svg viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="99" fill="#4A3118"/>
+                  <circle cx="100" cy="100" r="93" fill="url(#wFace)"/>
+                  <circle cx="100" cy="100" r="93" fill="none" stroke="#2E1D0C" stroke-width="7"/>
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="#8A5E33" stroke-opacity=".5" stroke-width="2"/>
+                  <g transform="translate(100 100)" fill="none" stroke="#6B4623" stroke-opacity=".55" stroke-width="2.4">
+                    <circle r="74"/><circle r="58"/><circle r="42"/><circle r="27"/>
+                  </g>
+                  <g transform="translate(100 100)" fill="none" stroke="#3E2A15" stroke-opacity=".3" stroke-width="1.6">
+                    <circle r="83"/><circle r="66"/><circle r="50"/><circle r="34"/><circle r="18"/>
+                  </g>
+                  <path d="M100 7 L93 48 L103 76 L97 96" stroke="#38230F" stroke-width="2.6" fill="none" opacity=".55"/>
+                  <path d="M193 104 L156 100 L120 106" stroke="#38230F" stroke-width="2" fill="none" opacity=".4"/>
+                  <path d="M14 96 L52 100 L80 94" stroke="#38230F" stroke-width="2" fill="none" opacity=".4"/>
+                  <circle cx="100" cy="100" r="7" fill="#B23A2E" opacity=".85"/>
+                  <circle cx="100" cy="100" r="3.2" fill="#F3E7CE" opacity=".9"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="rg-marks" id="rgMarks"></div>
+
+            <!-- 1인칭 정면 · 권총 -->
+                        <!-- 1인칭 정면 · 권총 -->
+                        <!-- 1인칭 정면 · 권총 (화면 하단 중앙에서 정면 응시) -->
+                        <!-- 1인칭 정면 · 권총 (총신·가늠자·가늠쇠를 바로 뒤에서) -->
+                        <!-- 1인칭 정면 · 권총 (총신·가늠자·가늠쇠를 바로 뒤에서) -->
+                        <!-- 1인칭 정면 · 권총 (총신·가늠자·가늠쇠를 바로 뒤에서) -->
+            <div class="rg-fp rg-fp-gun" id="rgFpGun" aria-hidden="true">
+              <svg class="rg-fp-svg" viewBox="0 0 560 270" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                  <linearGradient id="gDeck" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#262E38"/><stop offset=".3" stop-color="#3E4B59"/><stop offset=".55" stop-color="#56657500"/><stop offset=".56" stop-color="#4E5D6C"/><stop offset="1" stop-color="#232A33"/>
+                  </linearGradient>
+                  <linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#28313A"/><stop offset="1" stop-color="#0F141A"/>
+                  </linearGradient>
+                  <linearGradient id="gGrip" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0C1117"/><stop offset=".24" stop-color="#252C34"/><stop offset=".6" stop-color="#2E353E"/><stop offset="1" stop-color="#0A0F14"/>
+                  </linearGradient>
+                  <linearGradient id="gGlove" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0" stop-color="#4A372A"/><stop offset=".42" stop-color="#2F2218"/><stop offset="1" stop-color="#0A0705"/>
+                  </linearGradient>
+                  <linearGradient id="gFinger" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#553E2C"/><stop offset=".55" stop-color="#2E2018"/><stop offset="1" stop-color="#120A06"/>
+                  </linearGradient>
+                  <linearGradient id="gSleeve" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#05080C"/><stop offset=".55" stop-color="#131C25"/><stop offset="1" stop-color="#2B3844"/>
+                  </linearGradient>
+                  <radialGradient id="gFiberGlow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#9BFFB8" stop-opacity=".95"/><stop offset=".45" stop-color="#6BFF99" stop-opacity=".45"/><stop offset="1" stop-color="#4BFF7E" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- 왼팔 · 왼손 (오른쪽은 미러) -->
+                <g id="gHandArm">
+                  <path d="M 0 270 L 172 270 C 180 240 180 214 172 190 L 112 166 C 66 192 28 230 0 270 Z" fill="url(#gSleeve)"/>
+                  <path d="M 112 166 L 172 190 L 160 210 L 100 186 Z" fill="#31404E"/>
+                  <path d="M 118 176 L 158 196" stroke="#54697C" stroke-opacity=".3" stroke-width="2.6"/>
+                  <!-- 장갑 (손등 · 손가락 마디) -->
+                  <path d="M 241 154 C 216 156 196 166 184 182 C 174 196 170 214 171 232 C 172 250 176 262 182 270 L 241 270 Z" fill="url(#gGlove)"/>
+                  <path d="M 184 168 C 204 160 224 156 241 154" fill="none" stroke="#8A6B4C" stroke-opacity=".4" stroke-width="2.4"/>
+                  <path d="M 171 232 C 186 234 214 234 241 233" fill="none" stroke="#0A0705" stroke-opacity=".4" stroke-width="2"/>
+                  <g fill="none" stroke="#070504" stroke-opacity=".62" stroke-width="2.8" stroke-linecap="round">
+                    <path d="M 186 196 C 204 200 224 202 241 201"/>
+                    <path d="M 176 222 C 198 226 220 228 241 227"/>
+                    <path d="M 178 248 C 198 252 220 254 241 253"/>
+                  </g>
+                  <g fill="none" stroke="#7A5F45" stroke-opacity=".26" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M 190 200 C 206 204 224 206 241 205"/>
+                    <path d="M 180 226 C 200 230 220 232 241 231"/>
+                    <path d="M 182 252 C 200 256 220 258 241 257"/>
+                  </g>
+                  <path d="M 184 182 C 198 176 220 170 241 166" fill="none" stroke="#070504" stroke-opacity=".35" stroke-width="2"/>
+                  <!-- 엄지 -->
+                  <path d="M 240 164 C 254 174 258 192 254 210 C 247 194 244 180 236 170 Z" fill="url(#gFinger)" stroke="#0B0603" stroke-width="1.2"/>
+                </g>
+                <use href="#gHandArm" transform="translate(560,0) scale(-1,1)"/>
+
+                <!-- 그립 · 프레임 -->
+                <path d="M 224 150 L 336 150 L 356 262 L 204 262 Z" fill="url(#gGrip)"/>
+                <path d="M 226 160 L 334 160 L 335 168 L 225 168 Z" fill="#141920"/>
+                <path d="M 230 168 L 214 256" stroke="#7C8A98" stroke-opacity=".1" stroke-width="4"/>
+                <path d="M 242 172 L 238 258" stroke="#05080B" stroke-opacity=".3" stroke-width="2"/>
+                <g fill="#05080B" opacity=".3">
+                  <circle cx="252" cy="182" r="1.2"/><circle cx="268" cy="179" r="1.2"/><circle cx="284" cy="184" r="1.2"/>
+                  <circle cx="300" cy="179" r="1.2"/><circle cx="314" cy="184" r="1.2"/><circle cx="258" cy="196" r="1.2"/>
+                  <circle cx="244" cy="200" r="1.2"/><circle cx="274" cy="198" r="1.2"/><circle cx="290" cy="193" r="1.2"/>
+                  <circle cx="306" cy="198" r="1.2"/><circle cx="320" cy="194" r="1.2"/><circle cx="250" cy="214" r="1.2"/>
+                  <circle cx="266" cy="211" r="1.2"/><circle cx="282" cy="216" r="1.2"/><circle cx="298" cy="211" r="1.2"/>
+                  <circle cx="314" cy="216" r="1.2"/><circle cx="240" cy="226" r="1.2"/><circle cx="256" cy="230" r="1.2"/>
+                  <circle cx="272" cy="225" r="1.2"/><circle cx="288" cy="230" r="1.2"/><circle cx="304" cy="225" r="1.2"/>
+                  <circle cx="318" cy="230" r="1.2"/><circle cx="248" cy="244" r="1.2"/><circle cx="264" cy="240" r="1.2"/>
+                  <circle cx="280" cy="245" r="1.2"/><circle cx="296" cy="240" r="1.2"/><circle cx="312" cy="245" r="1.2"/>
+                </g>
+                <path d="M 206 252 L 354 252 L 356 262 L 204 262 Z" fill="#0B1016"/>
+                <path d="M 208 254 L 352 254" stroke="#7C8A98" stroke-opacity=".16" stroke-width="1.6"/>
+
+                <!-- 프레임 후면 -->
+                <path d="M 188 116 L 372 116 L 364 152 L 196 152 Z" fill="url(#gFrame)"/>
+                <path d="M 192 120 L 368 120" stroke="#93A5B6" stroke-opacity=".18" stroke-width="2"/>
+                <g stroke="#05080B" stroke-opacity=".5" stroke-width="2.6">
+                  <path d="M 202 126 L 202 150"/><path d="M 212 126 L 212 150"/><path d="M 222 126 L 222 150"/>
+                  <path d="M 358 126 L 358 150"/><path d="M 348 126 L 348 150"/><path d="M 338 126 L 338 150"/>
+                </g>
+
+                <!-- 슬라이드 상면 (뒤가 넓고 앞이 좁은 원근) -->
+                <path d="M 160 116 L 400 116 L 314 44 L 246 44 Z" fill="url(#gDeck)"/>
+                <path d="M 160 116 L 246 44 L 232 44 L 150 108 Z" fill="#161C23" opacity=".95"/>
+                <path d="M 400 116 L 314 44 L 328 44 L 410 108 Z" fill="#12181E" opacity=".95"/>
+                <path d="M 266 46 L 294 46 L 314 114 L 246 114 Z" fill="#CBD9E5" opacity=".08"/>
+                <path d="M 168 110 L 250 48" stroke="#CBD9E5" stroke-opacity=".22" stroke-width="3"/>
+                <path d="M 392 110 L 310 50" stroke="#0A0E13" stroke-opacity=".3" stroke-width="2"/>
+                <path d="M 332 72 L 376 106 L 362 106 L 318 74 Z" fill="#090E13" opacity=".7"/>
+                <path d="M 338 71 L 380 104" stroke="#8FA0B0" stroke-opacity=".25" stroke-width="2"/>
+                <path d="M 246 44 L 314 44 L 315 38 L 245 38 Z" fill="#0B1015"/>
+
+                <!-- 가늠자: U 노치 하나로 읽히게 -->
+                <path d="M 196 128 L 196 94 L 260 94 L 260 116 L 300 116 L 300 94 L 364 94 L 364 128 Z" fill="#29323C"/>
+                <path d="M 196 95 L 260 95 L 260 100 L 196 100 Z" fill="#93A5B6" opacity=".38"/>
+                <path d="M 300 95 L 364 95 L 364 100 L 300 100 Z" fill="#93A5B6" opacity=".38"/>
+                <path d="M 260 94 L 260 118 M 300 94 L 300 118" stroke="#CBDCea" stroke-opacity=".75" stroke-width="2.6"/>
+                <path d="M 260 118 L 300 118" stroke="#04070A" stroke-opacity=".7" stroke-width="4"/>
+                <path d="M 196 126 L 196 94" stroke="#0A0F14" stroke-opacity=".4" stroke-width="2"/>
+
+                <!-- 가늠쇠 (앞) -->
+                <path d="M 262 42 L 298 42 L 296 52 L 264 52 Z" fill="#131920"/>
+                <path d="M 272 24 L 288 24 L 289 44 L 271 44 Z" fill="#1E262E"/>
+                <path d="M 272 24 L 280 24 L 280 44 L 271 44 Z" fill="#35424E" opacity=".9"/>
+                <circle cx="280" cy="31" r="10" fill="url(#gFiberGlow)"/>
+                <circle cx="280" cy="31" r="4" fill="#8CFFAE"/>
+                <circle cx="278.8" cy="29.8" r="1.7" fill="#F0FFF5" opacity=".9"/>
+              </svg>
+              <div class="rg-flash2" id="rgMuzzle"></div>
+            </div>
+
+            <!-- 1인칭 정면 · 택티컬 나이프 -->
+            <div class="rg-fp rg-fp-knife" id="rgFpKnife" aria-hidden="true">
+              <svg class="rg-fp-svg" viewBox="0 0 560 270" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                  <linearGradient id="kBlade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#4C5763"/><stop offset=".16" stop-color="#B7C6D4"/><stop offset=".38" stop-color="#F2F8FF"/>
+                    <stop offset=".6" stop-color="#C6D2DF"/><stop offset=".84" stop-color="#7C8894"/><stop offset="1" stop-color="#363F49"/>
+                  </linearGradient>
+                  <linearGradient id="kGrip" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0B1016"/><stop offset=".26" stop-color="#262D36"/><stop offset=".6" stop-color="#2E353E"/><stop offset="1" stop-color="#090E13"/>
+                  </linearGradient>
+                  <linearGradient id="kBrass" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#6A4E1B"/><stop offset=".32" stop-color="#F6E6BA"/><stop offset=".62" stop-color="#C9A24B"/><stop offset="1" stop-color="#584015"/>
+                  </linearGradient>
+                  <linearGradient id="kGlove" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0" stop-color="#4A372A"/><stop offset=".42" stop-color="#2F2218"/><stop offset="1" stop-color="#0A0705"/>
+                  </linearGradient>
+                  <linearGradient id="kFinger" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#553E2C"/><stop offset=".55" stop-color="#2E2018"/><stop offset="1" stop-color="#120A06"/>
+                  </linearGradient>
+                  <linearGradient id="kSleeve" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#05080C"/><stop offset=".55" stop-color="#131C25"/><stop offset="1" stop-color="#2B3844"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 왼팔 · 왼손 (오른쪽은 미러) -->
+                <g id="kHandArm">
+                  <path d="M 0 270 L 172 270 C 180 240 180 214 172 190 L 112 166 C 66 192 28 230 0 270 Z" fill="url(#kSleeve)"/>
+                  <path d="M 112 166 L 172 190 L 160 210 L 100 186 Z" fill="#31404E"/>
+                  <path d="M 118 176 L 158 196" stroke="#54697C" stroke-opacity=".3" stroke-width="2.6"/>
+                  <path d="M 251 170 C 226 172 206 182 194 198 C 184 212 180 230 181 248 C 182 260 186 268 190 270 L 251 270 Z" fill="url(#kGlove)"/>
+                  <path d="M 194 184 C 214 176 234 172 251 170" fill="none" stroke="#8A6B4C" stroke-opacity=".38" stroke-width="2.4"/>
+                  <g fill="none" stroke="#070504" stroke-opacity=".62" stroke-width="2.8" stroke-linecap="round">
+                    <path d="M 192 206 C 212 210 234 211 251 210"/>
+                    <path d="M 184 230 C 206 234 232 235 251 234"/>
+                    <path d="M 186 254 C 208 258 232 259 251 258"/>
+                  </g>
+                  <g fill="none" stroke="#7A5F45" stroke-opacity=".24" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M 196 210 C 214 214 234 215 251 214"/>
+                    <path d="M 188 234 C 208 238 232 239 251 238"/>
+                    <path d="M 190 258 C 210 262 232 263 251 262"/>
+                  </g>
+                  <path d="M 250 176 C 264 186 268 204 264 222 C 257 206 254 192 246 182 Z" fill="url(#kFinger)" stroke="#0B0603" stroke-width="1.2"/>
+                </g>
+                <use href="#kHandArm" transform="translate(560,0) scale(-1,1)"/>
+
+                <!-- 손잡이 -->
+                <path d="M 240 182 L 320 182 L 326 244 L 234 244 Z" fill="url(#kGrip)"/>
+                <g stroke="#04070A" stroke-opacity=".6" stroke-width="5">
+                  <path d="M 239 192 L 321 192"/><path d="M 238 206 L 322 206"/><path d="M 237 220 L 323 220"/><path d="M 236 234 L 324 234"/>
+                </g>
+                <g stroke="#5E6E7C" stroke-opacity=".2" stroke-width="1.8">
+                  <path d="M 239 196 L 321 196"/><path d="M 238 210 L 322 210"/><path d="M 237 224 L 323 224"/><path d="M 236 238 L 324 238"/>
+                </g>
+                <path d="M 234 244 L 326 244 L 328 262 L 232 262 Z" fill="url(#kBrass)"/>
+                <path d="M 234 256 L 326 256 L 326 262 L 234 262 Z" fill="#45300E" opacity=".55"/>
+                <path d="M 228 164 L 332 164 L 330 184 L 230 184 Z" fill="url(#kBrass)"/>
+                <path d="M 228 178 L 332 178 L 331 184 L 229 184 Z" fill="#45300E" opacity=".5"/>
+
+                <!-- 칼날 (정면으로 겨눈 날) -->
+                <path d="M 280 62 C 296 98 312 134 322 164 L 238 164 C 248 134 264 98 280 62 Z" fill="url(#kBlade)"/>
+                <path d="M 280 68 C 267 102 253 134 246 162" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2.8"/>
+                <path d="M 280 68 C 293 102 307 134 314 162" fill="none" stroke="#27323C" stroke-opacity=".4" stroke-width="4.4"/>
+                <path d="M 280 80 L 280 160" stroke="#8C9CAB" stroke-opacity=".24" stroke-width="1.6"/>
+                <path d="M 279 96 L 281 112 M 279 126 L 281 144" stroke="#EAF2FA" stroke-opacity=".28" stroke-width="1.5"/>
+                <g stroke="#2C3842" stroke-opacity=".28" stroke-width="1.6">
+                  <path d="M 248 154 L 257 157"/><path d="M 245 144 L 254 147"/>
+                  <path d="M 312 154 L 303 157"/><path d="M 315 144 L 306 147"/>
+                </g>
+                <path d="M 238 162 L 322 162 L 323 168 L 237 168 Z" fill="#6B7885"/>
+              </svg>
+            </div>
+
+<div class="rg-reticle" id="rgReticle" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="32" cy="32" r="2.4" fill="currentColor"/><path d="M32 0v14M32 50v14M0 32h14M50 32h14" stroke="currentColor" stroke-width="2"/><path d="M32 20v6M32 38v6M20 32h6M38 32h6" stroke="currentColor" stroke-width="1.2" opacity=".8"/></svg>
+            </div>
+
+            <div class="rg-armsel-board" id="rgPrompt">
+              <b>무기를 고르세요</b>
+              <span>권총을 고르면 선반 위 유리병을, 나이프를 고르면 나무 과녁을 정면으로 겨눕니다</span>
+              <div class="rg-prompt-btns">
+                <button class="rg-pbtn" data-w="gun">권총 겨누기</button>
+                <button class="rg-pbtn" data-w="knife">나이프 들기</button>
+              </div>
+            </div>
+
+            <div class="rg-hint" id="rgHint">무기를 고르면 정면 조준 자세가 됩니다</div>
+          </div>
+
+<div class="tiny rg-note">실제 총기·사격과 무관한 장난감입니다. 소리는 기기 볼륨으로 조절됩니다.</div>
         </div>
+      </section>
+
+
+
+      <!-- ══════════ v2.2 인테리어 실무 4종 ══════════ -->
+
+      <!-- 1. 면적 · 평↔㎡ · 회베 -->
+      <section class="view" id="view-intarea">
+        <div class="vhead"><div><h1>공간 면적 · 평↔㎡</h1><p>실측 가로·세로·천장고를 넣으면 바닥·벽·천장·부피(루베)와 창호 차감까지 한 번에 나옵니다. 현장에서 줄자만 있으면 끝.</p></div><div class="sub">AREA</div></div>
+        <div class="istats" id="iaStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>실측 입력 <span class="k">MEASURE</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="iaW">가로 (m)</label><input type="number" id="iaW" inputmode="decimal" step="0.01" value="8.2"></div>
+              <div class="field"><label class="f" for="iaD">세로 (m)</label><input type="number" id="iaD" inputmode="decimal" step="0.01" value="6.4"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="iaH">천장고 (m)</label><input type="number" id="iaH" inputmode="decimal" step="0.01" value="2.4"></div>
+              <div class="field"><label class="f" for="iaOpen">창호·문 합계 (㎡)</label><input type="number" id="iaOpen" inputmode="decimal" step="0.1" value="4.2"></div>
+            </div>
+            <p class="tiny" id="iaSaved" style="margin-top:6px">가로·세로를 입력하세요</p>
+            <div class="chipbar" style="margin-top:9px">
+              <button class="chip" id="iaFromWall">벽 면적 → 도배·페인트</button>
+              <button class="chip" id="iaFromFloor">바닥 면적 → 타일·마루</button>
+              <button class="chip" id="iaFromQuote">견적서로 보내기</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>평 ↔ ㎡ 바로 변환 <span class="k">CONVERT</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="iaPy">평</label><input type="number" id="iaPy" inputmode="decimal" step="0.1" value="34"></div>
+              <div class="field"><label class="f">= ㎡</label><div class="conv-out" id="iaPyOut">—</div></div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <div class="field"><label class="f" for="iaM2">㎡</label><input type="number" id="iaM2" inputmode="decimal" step="0.1" value="84"></div>
+              <div class="field"><label class="f">= 평</label><div class="conv-out" id="iaM2Out">—</div></div>
+            </div>
+            <div class="hr"></div>
+            <div class="conv-big"><span>창호 차감한 벽 면적</span><b id="iaWallOut">—</b></div>
+            <div class="tiny" style="margin-top:8px;line-height:1.75">
+              1평 = 3.305785㎡ · 헤베(㎡)는 면적, 루베(㎥)는 부피 단위입니다. 도배·페인트는 <b>벽 면적</b>, 타일·장판은 <b>바닥 면적</b>을 씁니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 도배 · 페인트 -->
+      <section class="view" id="view-intwall">
+        <div class="vhead"><div><h1>도배 · 페인트 물량</h1><p>벽 면적만 넣으면 벽지 롤 수와 페인트 리터(L)를 로스율까지 반영해 계산합니다. 자재 주문 그대로.</p></div><div class="sub">WALL FINISH</div></div>
+        <div class="istats" id="iwStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>도배 <span class="k">WALLPAPER</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="iwWall">벽 면적 (㎡)</label><input type="number" id="iwWall" inputmode="decimal" step="0.1" value="52"></div>
+              <div class="field"><label class="f" for="iwKind">벽지 종류</label>
+                <select id="iwKind">
+                  <option value="hapji">합지 (16.5㎡/롤)</option>
+                  <option value="silk" selected>실크 (16.5㎡/롤)</option>
+                  <option value="wide">광폭 실크 (17.7㎡/롤)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="iwRoll">1롤 면적 (㎡)</label><input type="number" id="iwRoll" inputmode="decimal" step="0.1" value="16.5"></div>
+              <div class="field"><label class="f" for="iwLoss">로스율 (%)</label><input type="number" id="iwLoss" inputmode="numeric" step="1" min="0" max="40" value="12"></div>
+            </div>
+            <label class="check" style="margin:4px 0 6px"><input type="checkbox" id="iwCeil">천장까지 바른다</label>
+            <div class="field"><label class="f" for="iwCeilArea">천장 면적 (㎡)</label><input type="number" id="iwCeilArea" inputmode="decimal" step="0.1" value="52"></div>
+            <div class="chipbar" style="margin-top:9px"><button class="chip" id="iwPullArea">면적 계산기 값 가져오기</button></div>
+          </div>
+          <div class="panel">
+            <h2>페인트 <span class="k">PAINT</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="iwPaint">페인트 종류</label>
+                <select id="iwPaint">
+                  <option value="water" selected>수성 (실내 9.5㎡/L)</option>
+                  <option value="oil">유성 (8㎡/L)</option>
+                  <option value="primer">프라이머 (10㎡/L)</option>
+                </select>
+              </div>
+              <div class="field"><label class="f" for="iwCoats">칠 횟수</label><input type="number" id="iwCoats" inputmode="numeric" step="1" min="1" max="5" value="2"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="iwCover">1L당 (㎡/회)</label><input type="number" id="iwCover" inputmode="decimal" step="0.5" value="9.5"></div>
+              <div class="field"><label class="f">로스율</label><div class="conv-out" style="font-size:12px">도배와 같은 값</div></div>
+            </div>
+            <div class="rows-out" id="iwNote" style="margin-top:9px"></div>
+            <p class="tiny" id="iwSaved" style="margin-top:6px"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 타일 · 강마루 · 장판 -->
+      <section class="view" id="view-intfloor">
+        <div class="vhead"><div><h1>타일 · 강마루 · 장판 물량</h1><p>바닥 면적과 할증률만 넣으면 타일 매수·박스, 강마루 박스, 장판 롤 수를 각각 계산합니다.</p></div><div class="sub">FLOORING</div></div>
+        <div class="istats" id="ifStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>시공 면적 <span class="k">AREA</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="ifArea">바닥 면적 (㎡)</label><input type="number" id="ifArea" inputmode="decimal" step="0.1" value="52"></div>
+              <div class="field"><label class="f" for="ifLoss">할증률 (%)</label><input type="number" id="ifLoss" inputmode="numeric" step="1" min="0" max="30" value="7"></div>
+            </div>
+            <div class="chipbar" style="margin-top:9px"><button class="chip" id="ifPullArea">면적 계산기 값 가져오기</button></div>
+            <div class="rows-out" id="ifNote" style="margin-top:10px"></div>
+            <p class="tiny" id="ifSaved" style="margin-top:6px"></p>
+          </div>
+          <div class="panel">
+            <h2>자재 규격 <span class="k">SPEC</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="ifTw">타일 가로 (mm)</label><input type="number" id="ifTw" inputmode="numeric" value="600"></div>
+              <div class="field"><label class="f" for="ifTh">타일 세로 (mm)</label><input type="number" id="ifTh" inputmode="numeric" value="600"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="ifPerBox">1박스 장수</label><input type="number" id="ifPerBox" inputmode="numeric" value="4"></div>
+              <div class="field"><label class="f" for="ifWoodM2">강마루 1박스 (㎡)</label><input type="number" id="ifWoodM2" inputmode="decimal" step="0.01" value="1.49"></div>
+            </div>
+            <div class="field"><label class="f" for="ifVinylM2">장판 1롤 (㎡)</label><input type="number" id="ifVinylM2" inputmode="decimal" step="0.5" value="45"></div>
+            <p class="tiny" style="margin-top:8px">규격은 자재사마다 다릅니다. 주문 전에 거래처 카탈로그의 1박스/1롤 면적으로 바꿔 넣으세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 인테리어 견적서 -->
+      <section class="view" id="view-intquote">
+        <div class="vhead"><div><h1>인테리어 견적서</h1><p>항목·수량·단가를 넣으면 금액과 부가세 10%가 자동 합산됩니다. 입력은 이 기기에 바로 저장되고, 필요하면 파일·표·인쇄로 넘깁니다.</p></div><div class="sub">ESTIMATE</div></div>
+        <div class="panel">
+          <h2>항목 <span class="k">ITEMS</span><span class="sp"></span><span class="tiny" id="iqCount">0개 항목</span></h2>
+          <div class="chipbar" id="iqPreset"></div>
+          <div id="iqRows" class="iq-list"></div>
+          <div class="iq-actions">
+            <button class="btn" id="iqAdd">＋ 항목 추가</button>
+            <button class="btn primary" id="iqSaveFile">저장하기</button>
+            <button class="btn" id="iqCsv">표(CSV)로 저장</button>
+            <button class="btn" id="iqPrint">인쇄 · PDF</button>
+            <button class="btn danger" id="iqClear">모두 지우기</button>
+          </div>
+          <p class="tiny" id="iqSaved" style="margin-top:7px">입력하면 자동 저장됩니다</p>
+        </div>
+        <div class="iq-totals">
+          <div class="iq-t"><small>공급가액</small><b id="iqSupply">0원</b></div>
+          <div class="iq-t"><small id="iqVatLabel">부가세 10%</small><b id="iqVat">0원</b>
+            <label class="check tiny" style="margin-top:2px"><input type="checkbox" id="iqVatOn" checked>부가세 포함</label></div>
+          <div class="iq-t acc"><small>합계</small><b id="iqTotal">0원</b></div>
+        </div>
+        <div id="iqSheet" class="iq-sheet" aria-hidden="true"></div>
+        <div class="print-only" id="iqPrintArea"></div>
       </section>
 
 
@@ -5560,7 +6659,7 @@ const KEY={sch:"wk.schedule",note:"wk.minutes",todo:"wk.todos",met:"wk.metrics",
   clean:"wk.clean",pay:"wk.pay",fx:"wk.fxmeta",profile:"wk.profile2"};
 const S={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));markSaved()}catch(e){toast("저장 공간이 가득 찼습니다 — 백업 후 정리하세요")}}
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));markSaved()}catch(e){toast("저장 공간이 가득 찼습니다 — 기록을 저장한 뒤 정리하세요")}}
 };
 let prefs=S.get(KEY.prefs,{});
 prefs=Object.assign({theme:"walnut",pins:[],view:"today",cal:null,vat:"add",tpl:"weekly",metric:null,chart:"line",payMode:"year",closed:[]},prefs||{});
@@ -5670,8 +6769,9 @@ const CATS=[
   {id:"hr",no:"03",code:"HR",tag:"인사 · 급여 · 인수인계",en:"HR & PAYROLL",hint:"연차 · 실수령 · 52시간 · 인수인계"},
   {id:"money",no:"04",code:"FIN",tag:"재무 · 해외발주 · 세무",en:"MONEY",hint:"환율 · 부가세 · 미수금 · 주식"},
   {id:"calc",no:"05",code:"CALC",tag:"실무 계산 · 출하",en:"CALCULATOR",hint:"영업일 · 단위 · QR 라벨"},
-  {id:"work",no:"06",code:"OPS",tag:"업무 · 의사결정",en:"WORKDAY",hint:"일정 · 보드 · 견적 비교"},
-  {id:"util",no:"07",code:"KIT",tag:"비서 · 도구",en:"CONCIERGE",hint:"시계 · 운세 · 명언 · 보안"}
+  {id:"int",no:"06",code:"INT",tag:"인테리어 실무",en:"INTERIOR",hint:"면적 · 도배 · 타일 · 견적"},
+  {id:"work",no:"07",code:"OPS",tag:"업무 · 의사결정",en:"WORKDAY",hint:"일정 · 보드 · 견적 비교"},
+  {id:"util",no:"08",code:"KIT",tag:"비서 · 도구",en:"CONCIERGE",hint:"시계 · 운세 · 명언 · 보안"}
 ];
 const TOOLS=[
   {id:"docs",hide:true,cat:"doc",nm:"문서 빌더",en:"BUILDER",icon:"docs",meta:"견적서 · 업무요청서 · 회의록",keys:"견적서 업무요청서 회의록 문서 인쇄 pdf"},
@@ -5710,15 +6810,26 @@ const TOOLS=[
   {id:"qrlabel",cat:"calc",nm:"출하 QR 라벨",en:"LABEL & QR",icon:"qr",meta:"체크리스트 · A4 라벨 인쇄",keys:"qr 라벨 출하 발송 체크리스트 바코드 인쇄 스티커 qr코드 생성"},
   {id:"pdfkit",cat:"doc",nm:"PDF · 이미지 압축",en:"PDF & IMAGE",icon:"pdf",meta:"로컬 처리 · 서버 전송 없음",keys:"pdf 합치기 병합 분할 자르기 페이지 추출 이미지 압축 용량 줄이기 사진 리사이즈"},
   {id:"contract",cat:"doc",nm:"계약서 위험 조항",en:"CLAUSE SCAN",icon:"scan",meta:"위약금 · 지체상금 · 자동연장",keys:"계약서 발주서 조항 위약금 지체상금 자동연장 해지 손해배상 리스크 검토 독소조항"},
-  {id:"range",cat:"util",nm:"요원 사격 표적",en:"TARGET RANGE",icon:"target",meta:"스트레스 해소 · 무해한 표적 연습",keys:"사격 표적 게임 스트레스 해소 총 권총 사격장 이스터에그 표적지 콤보"}
+  {id:"range",cat:"util",nm:"요원 사격 표적",en:"TARGET RANGE",icon:"target",meta:"권총 · 칼로 스트레스 해소",keys:"사격 표적 게임 스트레스 해소 총 권총 칼 나이프 사격장 이스터에그 표적지 콤보"},
+  /* ── v2.2 인테리어 실무 4종 ── */
+  {id:"intarea",cat:"int",nm:"면적 · 평↔㎡ · 회베",en:"AREA",icon:"scale",meta:"가로×세로×천장고 · 창호 차감",keys:"인테리어 면적 평 제곱미터 ㎡ 헤베 회베 루베 천장고 벽면적 창호 문 차감 도배 페인트 바닥"},
+  {id:"intwall",cat:"int",nm:"도배 · 페인트 물량",en:"WALL FINISH",icon:"clean",meta:"합지/실크 롤 수 · 페인트 L",keys:"인테리어 도배 벽지 합지 실크 롤 수 페인트 수성 유성 L 리터 소요량 로스율"},
+  {id:"intfloor",cat:"int",nm:"타일 · 강마루 · 장판",en:"FLOORING",icon:"sheet",meta:"박스/매수 + 할증률",keys:"인테리어 타일 강마루 장판 마루 바닥재 박스 매수 할증 물량 600각 300각 600x600"},
+  {id:"intquote",cat:"int",nm:"인테리어 견적서",en:"ESTIMATE",icon:"receipt",meta:"수량×단가 · 부가세 10% · 저장하기",keys:"인테리어 견적서 자재 시공 수량 단가 부가세 합계 저장 인쇄"}
 ];
 const TOOLMAP=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
+/* ── 지인 공유 무료판: 허용 목록만 남긴다 ── */
+if(typeof OK_FREE!=="undefined"&&OK_FREE&&Array.isArray(OK_FREE_TOOLS)){
+  const keep=new Set(OK_FREE_TOOLS);
+  for(let i=TOOLS.length-1;i>=0;i--) if(!keep.has(TOOLS[i].id)) TOOLS.splice(i,1);
+  for(let i=CATS.length-1;i>=0;i--) if(!TOOLS.some(t=>t.cat===CATS[i].id)) CATS.splice(i,1);
+}
 const VIEWTITLE={today:["오늘의 데스크","TODAY"],cal:["일정 · 달력","CALENDAR"],board:["업무 보드","BOARD"],
   sheet:["자동계산 시트","SHEET"],hr:["인사카드 · 연차","HR"],stock:["내 주식 시트","STOCK"],
   notes:["기록 · 회의록","NOTES"],formula:["엑셀 수식 치트키","FORMULA"],docs:["문서 빌더","DOCUMENT"],
   mail:["메일 · 보고 문안","TEMPLATE"],pay:["급여 계산기","PAYROLL"],tax:["부가세 · 마진","VAT"],
   clean:["데이터 클리너","CLEANER"],keys:["단축키 검색표","SHORTCUT"],focus:["집중 타이머","FOCUS"],
-  report:["보고서 초안","REPORT"],metrics:["지표 · 그래프","METRICS"],backup:["백업 · 복원","BACKUP"],
+  report:["보고서 초안","REPORT"],metrics:["지표 · 그래프","METRICS"],backup:["기록 저장 · 불러오기","SAVE"],
   about:["설정 · 면책","NOTICE"],workday:["영업일 · 납기일","WORKDAY"],units:["단위 변환","UNITS"],
   textcount:["글자수 · 바이트","TEXT"],clock:["시계 · 세계시간","CLOCK"],fortune:["만세력 · 오늘의 운세","FORTUNE"],
   quote:["오늘의 명언","QUOTE"],phonebook:["거래처 전화번호부","PHONEBOOK"],mask:["개인정보 마스킹","MASK"],memo:["비밀 메모","GHOST NOTE"],
@@ -5727,6 +6838,8 @@ const VIEWTITLE={today:["오늘의 데스크","TODAY"],cal:["일정 · 달력","
   vendor:["견적 3곳 비교","BID SCORE"],qrlabel:["출하 QR 라벨","LABEL & QR"],
   pdfkit:["PDF · 이미지 도구","PDF & IMAGE"],contract:["계약서 조항 스캔","CLAUSE SCAN"],
   arledger:["세금계산서 · 미수금","A/R LEDGER"],handover:["업무 인수인계서","HANDOVER"],
+  intarea:["공간 면적 · 평↔㎡","AREA"],intwall:["도배 · 페인트 물량","WALL FINISH"],
+  intfloor:["타일 · 강마루 · 장판","FLOORING"],intquote:["인테리어 견적서","ESTIMATE"],
   range:["요원 사격 표적","TARGET RANGE"]};
 
 /* ---------- cabinet render ---------- */
@@ -5768,6 +6881,10 @@ function cellMeta(id){
     if(id==="arledger")return typeof arShort==="function"?arShort():"입금 D-Day 추적";
     if(id==="handover")return "1장 인쇄 / PDF";
     if(id==="range")return rgShort();
+    if(id==="intarea")return typeof intAreaShort==="function"?intAreaShort():"평·㎡·루베 한 번에";
+    if(id==="intwall")return typeof intWallShort==="function"?intWallShort():"롤 수 · 페인트 L";
+    if(id==="intfloor")return typeof intFloorShort==="function"?intFloorShort():"박스/매수 + 할증";
+    if(id==="intquote")return typeof intQuoteShort==="function"?intQuoteShort():"수량×단가 · 부가세";
   }catch(e){}
   return "";
 }
@@ -5842,8 +6959,14 @@ const SHOWCASE=[
   {id:"pay",code:"LEDGER",note:"실수령 · 퇴직금"},
   {id:"focus",code:"MERLIN",note:"뽀모도로 · TOP 3"}
 ];
+if(typeof OK_FREE!=="undefined"&&OK_FREE&&Array.isArray(OK_FREE_SHOWCASE)){
+  const cur={mail:["DISPATCH","결재 · 일정 · 견적"],intquote:["ESTIMATE","자재·시공 견적서"],
+             qrlabel:["LABEL","출하 QR 라벨"],range:["RANGE","권총 · 나이프 조준"]};
+  SHOWCASE.length=0;
+  OK_FREE_SHOWCASE.forEach(id=>{if(cur[id])SHOWCASE.push({id,code:cur[id][0],note:cur[id][1]})});
+}
 function showcaseHtml(){
-  return SHOWCASE.map(sc=>{
+  return SHOWCASE.filter(sc=>TOOLMAP[sc.id]).map(sc=>{
     const t=TOOLMAP[sc.id];if(!t)return "";
     return `<button class="slot" data-go="${t.id}" aria-label="${esc(t.nm)} 열기">
       <span class="slot-top"><span class="emblem">${icon(t.icon)}</span>
@@ -5954,13 +7077,43 @@ function renderRail(){
       TOOLS.filter(t=>t.cat===c.id&&!t.hide).map(t=>`<a class="rnav" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}</a>`).join("")).join("")
     +`<div class="rgroup">더 보기</div>`+TOOLS.filter(t=>t.hide&&!SHOWCASE.some(s=>s.id===t.id)).map(t=>`<a class="rnav" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}</a>`).join("")
     +`<div class="rgroup">UTILITY</div>
-      <a class="rnav" href="#" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>백업 · 복원</a>
+      <a class="rnav" href="#" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>기록 저장 · 불러오기</a>
       <a class="rnav" href="#" data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 8h.01"/></svg>설정 · 면책</a>`;
 }
 
-/* ---------- router ---------- */
+/* ---------- router (방문 히스토리 · 뒤로/앞으로/홈) ---------- */
 let currentTool="home";
-function go(id){
+let navStack=["home"], navIdx=0;
+const NAV_MAX=40;
+function navLabel(id){const tt=VIEWTITLE[id];return id==="home"?"캐비닛":(tt?tt[0]:id)}
+function navSync(){
+  const b=$("#navBack"),f=$("#navFwd"),p=$("#navPos"),h=$("#homeBtn");
+  if(h){const atHome=(currentTool==="home");h.disabled=atHome;h.classList.toggle("off",atHome)}
+  if(b){b.disabled=navIdx<=0;b.classList.toggle("off",navIdx<=0)}
+  if(f){const can=navIdx<navStack.length-1;f.disabled=!can;f.classList.toggle("off",!can)}
+  if(p)p.textContent=`${navIdx+1}/${navStack.length}`;
+}
+function navPush(id){
+  if(navStack[navIdx]===id)return;
+  navStack=navStack.slice(0,navIdx+1);
+  navStack.push(id);
+  if(navStack.length>NAV_MAX)navStack=navStack.slice(navStack.length-NAV_MAX);
+  navIdx=navStack.length-1;
+  navSync();
+}
+function navTo(idx,syncBrowser){
+  if(idx<0||idx>=navStack.length)return;
+  navIdx=idx;
+  go(navStack[idx],{push:false,fromHistory:true});
+  if(syncBrowser){try{history.replaceState({ok:navStack[idx],i:navIdx},"",navStack[idx]==="home"?"#":("#"+navStack[idx]))}catch(e){}}
+}
+function navBack(){
+  if(navIdx>0)navTo(navIdx-1,true);
+  else toast("첫 화면입니다 — 홈으로 갑니다"),go("home");
+}
+function navFwd(){ if(navIdx<navStack.length-1)navTo(navIdx+1,true); else toast("앞으로 갈 화면이 없습니다"); }
+function go(id,opt){
+  opt=opt||{};
   currentTool=id;
   const home=(id==="home");
   document.documentElement.dataset.route=home?"home":"tool";
@@ -5977,21 +7130,49 @@ function go(id){
     renderView(id);
   }
   window.scrollTo({top:0,behavior:"instant"});
-  try{history.replaceState(null,"",home?"#":("#"+id))}catch(e){}
+  if(!opt.fromHistory){navPush(id);}
+  navSync();
+  if(!opt.fromHistory){
+    try{history.pushState({ok:id,i:navIdx},"",home?"#":("#"+id))}catch(e){ try{history.replaceState(null,"",home?"#":("#"+id))}catch(e2){} }
+  }
+  if(typeof onRouteChange==="function")onRouteChange(id);
+}
+function navInit(){
+  const b=$("#navBack"),f=$("#navFwd"),h=$("#homeBtn");
+  if(b)b.addEventListener("click",navBack);
+  if(f)f.addEventListener("click",navFwd);
+  if(h)h.addEventListener("click",()=>{
+    if(currentTool!=="home")go("home");
+    else toast("이미 캐비닛 홈입니다");
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.altKey&&e.key==="ArrowLeft"){e.preventDefault();navBack()}
+    if(e.altKey&&e.key==="ArrowRight"){e.preventDefault();navFwd()}
+  });
+  window.addEventListener("popstate",e=>{
+    const st=e.state;
+    if(st&&typeof st.i==="number"&&navStack[st.i]===st.ok){navTo(st.i,false)}
+    else if(st&&st.ok){const ix=navStack.lastIndexOf(st.ok);if(ix>=0)navTo(ix,false)}
+  });
+  // 첫 진입: 해시로 바로 열린 경우 그 화면을 홈 다음 칸으로
+  const h0=(location.hash||"").replace(/^#/,"");
+  navSync();
+  if(h0&&(RENDER[h0]||h0==="home")) go(h0);
 }
 const RENDER={today:renderToday,cal:renderCal,board:renderBoard,sheet:renderSheet,hr:renderHr,stock:renderStock,
   notes:renderNotes,formula:renderFormula,docs:renderDocs,mail:renderMail,pay:renderPay,tax:renderTax,clean:renderClean,
   keys:renderKeys,focus:renderFocus,report:renderReport,metrics:renderMetrics,backup:renderBackup,about:renderAbout,
+  workday:renderWorkday,units:renderUnits,textcount:renderTextCount,
   clock:renderClock,fortune:renderFortune,quote:renderQuote,phonebook:renderPhonebook,mask:renderMask,memo:renderMemo,range:renderRange,
   fxduty:renderFxduty,tableconv:renderTableconv,receipt:renderReceipt,overtime:renderOvertime,vendor:renderVendor,
-  qrlabel:renderQrlabel,pdfkit:renderPdfkit,contract:renderContract,arledger:renderArledger,handover:renderHandover};
+  qrlabel:renderQrlabel,pdfkit:renderPdfkit,contract:renderContract,arledger:renderArledger,handover:renderHandover,
+  intarea:renderIntArea,intwall:renderIntWall,intfloor:renderIntFloor,intquote:renderIntQuote};
 function renderView(id){ if(RENDER[id])RENDER[id](); }
 
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");
   if(g){e.preventDefault();go(g.dataset.go)}
 });
-$("#homeBtn").addEventListener("click",()=>go("home"));
 $("#searchInput").addEventListener("keydown",e=>{
   if(e.key==="Enter"){const first=$("#searchDrop .sr-item");if(first)first.click()}
   if(e.key==="Escape"){$("#searchDrop").hidden=true;$("#searchInput").blur()}
@@ -6661,7 +7842,7 @@ const FX_RECIPES=[
     why:["AND = 모두 만족, OR = 하나만 만족. 3개 이상도 쉼표로 이어 붙입니다.","OR 안에 AND를 넣으면 'A이거나 (B이고 C)' 조건도 만들 수 있습니다."]},
   {id:"switchcase",cat:"조건 분기",nm:"SWITCH 코드 → 이름 매핑",fn:"SWITCH",fields:[
     {k:"cell",lb:"코드 셀",v:"B2"}],
-    build:v=>`=SWITCH(${v.cell},"A01","원심펌프","A02","기어펌프","A03","스크류펌프","기타")`,
+    build:v=>`=SWITCH(${v.cell},"A01","노트북","A02","모니터","A03","프린터","기타")`,
     why:["IFS보다 짧고, 코드표가 바뀌면 여기만 고치면 됩니다.","마지막 인수 하나는 '어디에도 없을 때' 값입니다."]},
   {id:"ifblank",cat:"조건 분기",nm:"빈칸 · 미입력 판별",fn:"IF",fields:[
     {k:"cell",lb:"확인할 셀",v:"D2"}],
@@ -6894,7 +8075,7 @@ const MAIL_SIT=[
     build:v=>({subject:`[일정] ${v.subject}`,body:`${v.to}께,\n\n${v.subject} 관련하여 일정을 조율하고자 연락드립니다.\n\n· 후보 일시: ${v.when}\n· 장소: ${v.where}\n\n두 일시 중 가능한 때를 알려주시면 확정하여 초대를 보내드리겠습니다.\n바쁘신 중에 감사합니다.\n\n${profile.name||""}\n${profile.dept||""}`})},
   {id:"delay",nm:"일정 지연 안내",fields:[{k:"to",lb:"수신",v:"고객사 담당자님"},{k:"subject",lb:"지연된 업무",v:"납품 일정"},{k:"why",lb:"사유",v:"자재 입고가 이틀 늦어졌습니다"},{k:"when",lb:"변경 일정",v:"12/21로 조정"}],
     build:v=>({subject:`[안내] ${v.subject} 일정 변경`,body:`${v.to}께,\n\n${v.subject} 관련하여 일정이 아래와 같이 조정되었습니다.\n\n· 사유: ${v.why}\n· 변경 일정: ${v.when}\n\n먼저 말씀드렸어야 할 부분인데 늦게 연락드려 죄송합니다.\n진행 상황은 변경 일정 전까지 다시 공유드리겠습니다.\n\n${profile.name||""}\n${profile.dept||""}`})},
-  {id:"quote",nm:"견적 회신",fields:[{k:"to",lb:"수신",v:"○○ 주식회사 담당자님"},{k:"item",lb:"품목",v:"현장 배관 자재 3종"},{k:"price",lb:"금액",v:"4,300,000원 (VAT 별도)"},{k:"valid",lb:"유효기간",v:"14일"}],
+  {id:"quote",nm:"견적 회신",fields:[{k:"to",lb:"수신",v:"○○ 주식회사 담당자님"},{k:"item",lb:"품목",v:"사무용 비품 3종"},{k:"price",lb:"금액",v:"4,300,000원 (VAT 별도)"},{k:"valid",lb:"유효기간",v:"14일"}],
     build:v=>({subject:`[견적] ${v.item} 견적 회신`,body:`${v.to}께,\n\n문의 주신 ${v.item} 견적을 아래와 같이 회신드립니다.\n\n· 금액: ${v.price}\n· 견적 유효기간: ${v.valid}\n· 납기: 발주 후 7일 이내\n\n상세 내역은 첨부 견적서를 확인 부탁드립니다.\n추가 궁금한 점은 언제든 연락 주세요.\n\n${profile.name||""}\n${profile.company||""}\n${profile.phone||""}`})},
   {id:"handover",nm:"인수인계서",fields:[{k:"to",lb:"인수자",v:"후임 담당자"},{k:"scope",lb:"담당 업무",v:"창고 입출고·검수·배차"},{k:"note",lb:"핵심 유의사항",v:"매주 수요일 정기 입고, 검수 사진 필수 저장"},{k:"due",lb:"인수인계 기한",v:"12/26"}],
     build:v=>({subject:`인수인계서 — ${v.scope}`,body:`${v.to}께,\n\n${v.scope} 업무 인수인계서를 정리해 전달드립니다.\n\n1. 담당 업무\n- ${v.scope}\n\n2. 유의사항\n- ${v.note}\n\n3. 진행 중인 건\n- 각 건별 담당자·납기 정리본 첨부\n\n4. 인수인계 기한: ${v.due}\n\n문서에 없는 내용은 인수인계 기간에 직접 확인해 주세요.\n\n${profile.name||""}\n${profile.dept||""}`})},
@@ -7398,7 +8579,7 @@ $("#qNew").addEventListener("click",()=>{qIdx=Math.floor(Math.random()*QUOTES.le
 $("#qCopy").addEventListener("click",()=>{const q=QUOTES[qIdx%QUOTES.length];copyText(`${q[0]}\n${q[1]}\n— ${q[2]}`)});
 
 /* ---------------- 거래처 전화번호부 ---------------- */
-let pbData=S.get("wk.phonebook",[{company:"○○정밀",name:"김과장",phone:"031-555-0101",memo:"베어링 납기 담당"},{company:"△△물류",name:"이대리",phone:"010-2345-6789",memo:"배차·운송"}]);
+let pbData=S.get("wk.phonebook",[{company:"○○정밀",name:"김과장",phone:"031-555-0101",memo:"정기 발주 담당"},{company:"△△물류",name:"이대리",phone:"010-2345-6789",memo:"배차·운송"}]);
 function renderPhonebook(){
   const q=($("#pbSearch").value||"").toLowerCase();
   const list=pbData.filter(c=>!q||`${c.company} ${c.name} ${c.phone} ${c.memo||""}`.toLowerCase().includes(q));
@@ -7754,17 +8935,47 @@ function collectAll(){
     sch,notes,tasks,sheet,hr,stock,mets,focus:focusLog,top3,docs:docsData,mail:mailData,pay:payData,prefs,profile,phonebook:pbData}};
 }
 $("#bkExport").addEventListener("click",()=>{
-  dl(`officekit-backup-${todayKey()}.json`,JSON.stringify(collectAll(),null,1),"application/json");
-  toast("백업 파일을 저장했습니다");
+  const all=collectAll();
+  const txt=["오피스킷 기록 저장본",`저장 시각: ${new Date().toLocaleString("ko-KR")}`,"".padEnd(46,"─"),
+    ...readableLines(all.data),
+    "".padEnd(46,"─"),
+    "아래는 다시 불러오기용 데이터입니다. 지우지 마세요.",
+    "===OFFICEKIT-RESTORE===",
+    JSON.stringify(all,null,1),
+    "===END==="].join("\n");
+  dl(`오피스킷-기록-${todayKey()}.txt`,txt,"text/plain;charset=utf-8");
+  toast("저장했습니다 — 이 파일을 보관하세요");
 });
-$("#bkText").addEventListener("click",()=>copyText(JSON.stringify(collectAll())));
+function readableLines(d){
+  const L=[];
+  const add=(t,...xs)=>L.push(t,...xs);
+  if(Array.isArray(d.sch)&&d.sch.length){add(`[일정] ${d.sch.length}건`,...d.sch.map(e=>`  · ${e.date||""} ${e.time||""} ${e.title||""} ${e.note?"— "+e.note:""}`))}
+  if(Array.isArray(d.tasks)&&d.tasks.length){add(`[업무] ${d.tasks.length}건`,...d.tasks.map(t=>`  · [${({todo:"할일",doing:"진행",review:"검토",done:"완료"})[t.status]||t.status}] ${t.title} (${t.due||"-"})`))}
+  if(Array.isArray(d.sheet)&&d.sheet.length){add(`[계산 시트] ${d.sheet.length}개 항목`,...d.sheet.map(r=>`  · ${r.name} ${r.qty} × ${won(r.price)} = ${won(Number(r.qty)*Number(r.price))}원`))}
+  if(d.pay){add("[급여 설정]",`  · 연봉 ${won(d.pay.income)}원 · 가족 ${d.pay.family}인`)}
+  if(d.hr&&d.hr.profile){add("[인사카드]",`  · ${d.hr.profile.name||""} ${d.hr.profile.dept||""} ${d.hr.profile.rank||""} · 입사 ${d.hr.profile.joinDate||""}`)}
+  if(Array.isArray(d.stock)&&d.stock.length){add(`[주식] ${d.stock.length}종목`,...d.stock.map(s=>`  · ${s.name}${s.code?"("+s.code+")":""} ${s.qty}주 평단 ${won(s.avg)} · 현재 ${won(s.price)}`))}
+  if(Array.isArray(d.notes)&&d.notes.length){add(`[기록] ${d.notes.length}건`,...d.notes.map(n=>`  · ${n.date||""} ${n.title||""}`))}
+  if(Array.isArray(d.phonebook)&&d.phonebook.length){add(`[전화번호부] ${d.phonebook.length}곳`,...d.phonebook.map(p=>`  · ${p.company||""} ${p.name||""} ${p.phone||""}`))}
+  if(Array.isArray(d.mets)&&d.mets.length){add(`[지표] ${d.mets.length}건`)}
+  return L;
+}
+function parseSaved(text){
+  const t=String(text||"");
+  const i=t.indexOf("===OFFICEKIT-RESTORE===");
+  if(i>=0){const j=t.indexOf("===END===",i);const body=t.slice(i+"===OFFICEKIT-RESTORE===".length,j<0?t.length:j);return JSON.parse(body)}
+  return JSON.parse(t);
+}
+$("#bkText").addEventListener("click",()=>copyText(readableLines(collectAll().data).join("\n")));
 $("#bkFile").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
+  const f=e.target.files[0];
+  const nm=$("#bkFileName"); if(nm)nm.textContent=f?f.name:"선택된 파일 없음";
+  if(!f)return;
   const rd=new FileReader();
   rd.onload=()=>{
     try{
-      const j=JSON.parse(rd.result),d=j.data||j;
-      ask("현재 기록을 백업 파일로 덮어씁니다.",()=>{
+      const j=parseSaved(rd.result),d=j.data||j;
+      ask("현재 기록을 저장 파일 내용으로 덮어씁니다.",()=>{
         if(d.sch)S.set(KEY.sch,sch=d.sch);
         if(d.notes)S.set(KEY.note,notes=d.notes);
         if(d.tasks)S.set(KEY.task,tasks=d.tasks);
@@ -7782,7 +8993,7 @@ $("#bkFile").addEventListener("change",e=>{
         if(d.prefs){prefs=Object.assign(prefs,d.prefs);S.set(KEY.prefs,prefs);setTheme(prefs.theme,false)}
         toast("복원했습니다");go("home");
       },{ok:"덮어쓰기"});
-    }catch(err){toast("백업 파일을 읽을 수 없습니다")}
+    }catch(err){toast("저장 파일을 읽을 수 없습니다")}
   };
   rd.readAsText(f);
 });
@@ -7906,6 +9117,7 @@ function boot(){
     if(all){e.preventDefault();setAllShelves(all.dataset.shall==="open")}
   });
   const hash=(location.hash||"").replace("#","");
+  navInit();
   if(hash&&(VIEWTITLE[hash]))go(hash);else go("home");
   if(openNoteId==null&&notes&&notes.length)openNoteId=null;
   $("#ftBirth").value=prefs.birth||"1985-03-14";
@@ -8071,7 +9283,7 @@ function renderFxduty(){
 let tcTab5=S.get("wk.tc.tab","text"), tcAlign5=S.get("wk.tc.align","left");
 const tcWch=ch=>/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch)?2:1;
 const tcSW=s=>[...String(s)].reduce((a,c)=>a+tcWch(c),0);
-const TC_SAMPLE="품번\t품명\t수량\t단가\t금액\nIMP-200A\t임펠러\t4\t125,000\t500,000\nCASE-15\t케이싱\t2\t380,000\t760,000\nSEAL-08\t메커니컬 씰\t8\t24,500\t196,000";
+const TC_SAMPLE="품번\t품명\t수량\t단가\t금액\nNB-15\t노트북 거치대\t4\t25,000\t100,000\nMON-27\t27인치 모니터\t2\t180,000\t360,000\nCABLE-C\tUSB-C 케이블\t8\t12,500\t100,000";
 function tcRows(){
   const raw=$("#tcIn").value.replace(/\r/g,"");
   const lines=raw.split("\n").filter(l=>l.trim()!=="");
@@ -8973,11 +10185,16 @@ function clockInit(){
 clockInit();
 
 /* ══════════════════════════════════════════════════════════════════
-   11. 요원 사격 표적 — 스트레스 해소용 무해한 아케이드
+   11. 요원 사격 표적 — 1인칭 정면 사격장 (권총 · 유리병 / 나이프 · 나무)
    ══════════════════════════════════════════════════════════════════ */
 let rgScore=0, rgHits=0, rgShots=0, rgCombo=0, rgBestCombo=0, rgTop=Number(S.get("wk.rg.top",0))||0, rgSound=true;
 let rgDist=15;
 const RG_DIST={25:{mx:3,scale:.58,label:"원거리 25m"},15:{mx:2,scale:.8,label:"중거리 15m"},7:{mx:1,scale:1,label:"근거리 7m"}};
+let rgWeapon="none";                 // none | gun | knife
+let rgAim={x:.5,y:.42};              // 조준점 (보드 비율)
+const RG_WNM={gun:"권총",knife:"택티컬 나이프"};
+const RG_KNIFE_SVG='<svg viewBox="0 0 92 22"><path d="M2 11l46-9v8l18 5-18 5v-9z" fill="#D8E6F4"/><path d="M8 11l32-6.2v5.2l-32 6.2z" fill="#FFFFFF" opacity=".5"/><path d="M50 6h14v12H50z" fill="#20262D"/><path d="M64 9h12v6H64z" fill="#C9A24B"/></svg>';
+
 function rgShort(){return rgTop>0?`최고 ${rgTop}점 · 무해한 표적 연습`:"스트레스 해소 · 표적 연습"}
 function rgHud(){
   const set=(id,v)=>{const el=$("#"+id);if(el)el.textContent=v};
@@ -8988,149 +10205,743 @@ function rgHud(){
   set("rgAcc",rgShots?Math.round(rgHits/rgShots*100)+"%":"—");
   set("rgTop",fmtNum(Math.max(rgTop,rgScore)));
 }
-function rgBang(score){
+
+/* ── 합성음: 사격 · 유리 깨짐 · 나무 타격 ── */
+function rgSfx(kind){
   if(!rgSound)return;
   try{
     const ac=ntAudio();if(!ac)return;
     if(ac.state==="suspended")ac.resume();
-    const t=ac.currentTime, len=0.17;
-    const buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<d.length;i++){const k=1-i/d.length;d[i]=(Math.random()*2-1)*Math.pow(k,2.3)}
-    const src=ac.createBufferSource();src.buffer=buf;
-    const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500+score*100;
-    const g=ac.createGain();g.gain.setValueAtTime(0.46,t);g.gain.exponentialRampToValueAtTime(0.001,t+len);
-    src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start(t);
-    const o=ac.createOscillator(),og=ac.createGain();
-    o.type="sine";o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(48,t+0.16);
-    og.gain.setValueAtTime(0.34,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.18);
-    o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+0.2);
+    const t=ac.currentTime;
+    const noise=(len,freq,type,gain,delay)=>{
+      const d0=t+(delay||0);
+      const buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate);
+      const d=buf.getChannelData(0);
+      for(let i=0;i<d.length;i++){const k=1-i/d.length;d[i]=(Math.random()*2-1)*Math.pow(k,2.2)}
+      const src=ac.createBufferSource();src.buffer=buf;
+      const f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;
+      const g=ac.createGain();g.gain.setValueAtTime(gain,d0);g.gain.exponentialRampToValueAtTime(.001,d0+len);
+      src.connect(f);f.connect(g);g.connect(ac.destination);src.start(d0);
+    };
+    if(kind==="glass"){
+      noise(.24,4800,"highpass",.34);
+      [0,.05,.1].forEach((o,i)=>{
+        const os=ac.createOscillator(),og=ac.createGain();
+        os.type="triangle";os.frequency.setValueAtTime(2300+i*760,t+o);
+        os.frequency.exponentialRampToValueAtTime(5200+i*900,t+o+.15);
+        og.gain.setValueAtTime(.09,t+o);og.gain.exponentialRampToValueAtTime(.001,t+o+.2);
+        os.connect(og);og.connect(ac.destination);os.start(t+o);os.stop(t+o+.22);
+      });
+      noise(.16,1400,"lowpass",.22);
+    } else if(kind==="wood"){
+      noise(.11,820,"bandpass",.55);
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.type="sine";o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(72,t+.13);
+      g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2);
+    } else {
+      noise(.17,1600,"lowpass",.46);
+      noise(.12,2400,"highpass",.16);
+      const o=ac.createOscillator(),og=ac.createGain();
+      o.type="sine";o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(46,t+.16);
+      og.gain.setValueAtTime(.34,t);og.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+.2);
+    }
   }catch(e){}
 }
-function rgMark(x,y,score,board){
-  const marks=$("#rgMarks");if(!marks)return;
-  const hole=document.createElement("div");
-  hole.className="rg-hole"+(score>=9?" bull":"");
-  hole.style.left=x+"px";hole.style.top=y+"px";hole.innerHTML="<i></i>";
-  const pop=document.createElement("span");
-  pop.className="rg-pop"+(score>=9?" bull":"");
-  pop.textContent=(score>=9?"★ ":"+")+score+(rgCombo>1?` ×${rgCombo}`:"");
-  pop.style.left=x+"px";pop.style.top=(y-6)+"px";
-  const flash=document.createElement("div");
-  flash.className="rg-flash";flash.style.left=x+"px";flash.style.top=y+"px";
-  marks.appendChild(hole);marks.appendChild(pop);marks.appendChild(flash);
-  setTimeout(()=>flash.remove(),260);setTimeout(()=>pop.remove(),900);
-  const holes=[...marks.querySelectorAll(".rg-hole")];
-  if(holes.length>70)holes.slice(0,holes.length-70).forEach(h=>h.remove());
-  board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");
-}
-function rgGunFire(ev,board){
-  const gun=$("#rgGun");if(!gun)return;
-  const gr=gun.getBoundingClientRect(), br=board.getBoundingClientRect();
-  const gx=gr.left+gr.width*0.97, gy=gr.top+gr.height*0.15;
-  const ang=Math.atan2(ev.clientY-gy, ev.clientX-gx)*180/Math.PI;
-  const a=clamp(ang,-12,4);
-  gun.style.setProperty("--a",a.toFixed(1)+"deg");
-  gun.classList.remove("fire");void gun.offsetWidth;gun.classList.add("fire");
-  // 총구 섬광 (이미지 총구 위치: 가로 99.5% · 세로 14.1%, 요소 중심 보정 -8px)
-  const mz=$("#rgMuzzle");
-  if(mz){
-    mz.style.left=(gr.width*0.995-8)+"px";
-    mz.style.top=(gr.height*0.141)+"px";
-    mz.classList.remove("on");void mz.offsetWidth;mz.classList.add("on");
-  }
-  // 빈 탄피 배출 (약실 위치를 권총 회전각에 맞춰 보정)
-  const shell=document.createElement("i");
-  shell.className="rg-shell";
-  const ox=gr.width*0.78, oy=gr.height*0.42;          // transform-origin(78% 42%)
-  const lx=gr.width*0.56, ly=gr.height*0.105;         // 약실(배출구) 로컬 좌표
-  const rad=a*Math.PI/180, ca=Math.cos(rad), sa=Math.sin(rad);
-  const sx=ox+(lx-ox)*ca-(ly-oy)*sa, sy=oy+(lx-ox)*sa+(ly-oy)*ca;
-  shell.style.left=(gr.left-br.left+sx)+"px";
-  shell.style.top=(gr.top-br.top+sy)+"px";
-  shell.style.setProperty("--dx",(Math.random()>0.5?1:-1)*(40+Math.random()*40)+"px");
-  shell.style.setProperty("--dy",(70+Math.random()*40)+"px");
-  shell.style.setProperty("--rot",(240+Math.random()*260)+"deg");
-  board.appendChild(shell);
-  setTimeout(()=>shell.remove(),1000);
-  setTimeout(()=>gun.classList.remove("fire"),190);
-}
-function rgShoot(ev){
-  const board=$("#rgBoard");if(!board)return;
-  const r=board.getBoundingClientRect();
-  const cx=r.left+r.width/2, cy=r.top+r.height/2;
-  let x=ev.clientX-r.left, y=ev.clientY-r.top;
-  const inside=x>=0&&y>=0&&x<=r.width&&y<=r.height;
-  x=clamp(x,4,r.width-4);y=clamp(y,4,r.height-4);
+
+/* ── 무기 · 조준 ── */
+function rgBoard(){return $("#rgBoard")}
+function rgScale(){
   const cfg=RG_DIST[rgDist]||RG_DIST[15];
-  const maxR=r.width*0.5*cfg.scale;
-  const dist=Math.hypot(ev.clientX-cx,ev.clientY-cy);
-  let score=inside?clamp(Math.ceil(10-(dist/maxR)*9.4),1,10):1;
-  rgShots++;
-  if(score>=6){rgHits++;rgCombo++;if(rgCombo>rgBestCombo)rgBestCombo=rgCombo}else rgCombo=0;
-  const mult=cfg.mx*(1+Math.floor(Math.max(0,rgCombo-1)/3));
-  rgScore+=score*mult;
-  if(rgScore>rgTop){rgTop=rgScore;S.set("wk.rg.top",rgTop)}
-  rgMark(x,y,score,board);
-  rgGunFire(ev,board);
-  rgBang(score);
+  $$("#rgStageBottles,#rgStageWood").forEach(s=>s.style.setProperty("--rs",cfg.scale));
+}
+function rgMoveAim(px,py,show){
+  const b=rgBoard(), ret=$("#rgReticle"); if(!b||!ret) return;
+  const r=b.getBoundingClientRect();
+  rgAim.x=clamp((px-r.left)/r.width,0,1);
+  rgAim.y=clamp((py-r.top)/r.height,0,1);
+  ret.style.left=(rgAim.x*100)+"%";
+  ret.style.top=(rgAim.y*100)+"%";
+  if(show) ret.classList.add("on");
+}
+function rgAimClient(){
+  const b=rgBoard(); if(!b) return {clientX:0,clientY:0};
+  const r=b.getBoundingClientRect();
+  return {clientX:r.left+r.width*rgAim.x, clientY:r.top+r.height*rgAim.y};
+}
+function rgArm(w,quiet){
+  rgWeapon=w;
+  const b=rgBoard(); if(!b) return;
+  b.classList.toggle("armed-gun",w==="gun");
+  b.classList.toggle("armed-knife",w==="knife");
+  $$("#rgArmsel .rg-arm").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.w===w)));
+  const st=$("#rgArmState");
+  if(st) st.textContent = w==="none" ? "무기 없음" : RG_WNM[w]+" 정면 조준";
+  const ret=$("#rgReticle");
+  if(ret){
+    ret.style.left=(rgAim.x*100)+"%";
+    ret.style.top=(rgAim.y*100)+"%";
+    ret.classList.toggle("on",w!=="none");
+  }
+  const pr=$("#rgPrompt"); if(pr) pr.classList.toggle("off",w!=="none");
+  const fb=$("#rgFire");
+  if(fb){ fb.textContent = w==="knife" ? "투척" : "발사"; fb.disabled = (w==="none") }
   const hint=$("#rgHint");
   if(hint){
-    hint.textContent=(score>=10?"명중! 한가운데":score>=8?"아주 좋습니다":score>=5?"명중":"빗나감")+` · ${cfg.label} ×${cfg.mx}`;
-    hint.classList.remove("hit");void hint.offsetWidth;hint.classList.add("hit");
+    hint.textContent = w==="gun" ? "정면 조준 · 화면을 누르면 즉시 사격"
+      : w==="knife" ? "정면 조준 · 화면을 누르면 즉시 투척"
+        : "무기를 고르면 정면 조준 자세가 됩니다";
+    hint.classList.remove("hit"); void hint.offsetWidth; hint.classList.add("hit");
+  }
+  if(!quiet) toast(w==="gun"?"권총 정면 조준":w==="knife"?"나이프 정면 조준":"무기 해제");
+}
+
+/* ── 표적 판정 ── */
+function rgHitTest(px,py){
+  let best=null;
+  const stage = rgWeapon==="knife" ? "#rgStageWood" : "#rgStageBottles";
+  $$(stage + " .rg-tgt").forEach(el=>{
+    if(el.classList.contains("down")) return;
+    const b=el.getBoundingClientRect(); if(!b.width||!b.height) return;
+    const cx=b.left+b.width/2, cy=b.top+b.height/2;
+    const d=Math.hypot((px-cx)/(b.width/2),(py-cy)/(b.height/2));
+    const tol=1.16;
+    if(d<=tol && (!best||d<best.d)) best={el,d,tol};
+  });
+  return best;
+}
+function rgBottlesLeft(){ return $$("#rgStageBottles .rg-tgt:not(.down)").length }
+function rgStockBottles(){
+  $$("#rgStageBottles .rg-tgt").forEach(el=>{
+    el.classList.remove("down");
+    el.style.animation="none"; void el.offsetWidth; el.style.animation="";
+  });
+}
+
+/* ── 이펙트 ── */
+function rgImpact(x,y,kind,bull,miss){
+  const marks=$("#rgMarks"); if(!marks) return;
+  const f=document.createElement("div");
+  f.className="rg-flash"; f.style.left=x+"px"; f.style.top=y+"px";
+  marks.appendChild(f); setTimeout(()=>f.remove(),280);
+  if(kind==="knife"){
+    const c=document.createElement("div");
+    c.className="rg-cut"+(bull?" bull":"");
+    c.style.left=x+"px"; c.style.top=y+"px";
+    c.style.transform="rotate("+(-40+Math.random()*22).toFixed(0)+"deg)";
+    marks.appendChild(c);
+    const cuts=[...marks.querySelectorAll(".rg-cut")];
+    if(cuts.length>14) cuts.slice(0,cuts.length-14).forEach(e=>e.remove());
+  } else {
+    const h=document.createElement("div");
+    h.className="rg-hole"+(miss?" miss":"")+(bull?" bull":"");
+    h.style.left=x+"px"; h.style.top=y+"px";
+    marks.appendChild(h);
+    const holes=[...marks.querySelectorAll(".rg-hole")];
+    if(holes.length>40) holes.slice(0,holes.length-40).forEach(e=>e.remove());
+  }
+}
+function rgShards(x,y,kind){
+  const marks=$("#rgMarks"); if(!marks) return;
+  const n=kind==="glass"?13:9;
+  for(let i=0;i<n;i++){
+    const s=document.createElement("i");
+    s.className="rg-shard "+(kind==="glass"?"glass":"wood");
+    s.style.left=x+"px"; s.style.top=y+"px";
+    const ang=Math.random()*Math.PI*2, sp=26+Math.random()*70;
+    s.style.setProperty("--dx",(Math.cos(ang)*sp).toFixed(0)+"px");
+    s.style.setProperty("--dy",(Math.sin(ang)*sp+30).toFixed(0)+"px");
+    s.style.setProperty("--rot",(Math.random()*720-360).toFixed(0)+"deg");
+    s.style.setProperty("--sz",(4+Math.random()*7).toFixed(1)+"px");
+    marks.appendChild(s);
+    setTimeout(()=>s.remove(),780);
+  }
+}
+function rgPop(x,y,score,hit){
+  const marks=$("#rgMarks"); if(!marks) return;
+  const pop=document.createElement("span");
+  pop.className="rg-pop"+(hit?(score>=9?" bull":""):" miss");
+  pop.textContent = hit ? ((score>=9?"★ ":"+")+score+(rgCombo>1?" ×"+rgCombo:"")) : "빗나감";
+  pop.style.left=x+"px"; pop.style.top=(y-6)+"px";
+  marks.appendChild(pop);
+  setTimeout(()=>pop.remove(),900);
+}
+function rgFlash(){
+  const mz=$("#rgMuzzle"); if(!mz) return;
+  mz.classList.remove("on"); void mz.offsetWidth; mz.classList.add("on");
+}
+function rgShell(){
+  const b=rgBoard(); if(!b) return;
+  const s=document.createElement("i");
+  s.className="rg-shell2";
+  const r=b.getBoundingClientRect();
+  s.style.left=(r.width*.57)+"px";
+  s.style.top=(r.height*.79)+"px";
+  s.style.setProperty("--dx",(58+Math.random()*46).toFixed(0)+"px");
+  s.style.setProperty("--dy",(-92-Math.random()*40).toFixed(0)+"px");
+  s.style.setProperty("--rot",(420+Math.random()*260).toFixed(0)+"deg");
+  b.appendChild(s);
+  setTimeout(()=>s.remove(),860);
+}
+function rgFly(x,y){
+  const b=rgBoard(), marks=$("#rgMarks"); if(!b||!marks) return;
+  const r=b.getBoundingClientRect();
+  const k=document.createElement("div");
+  k.className="rg-fly";
+  k.style.left=x+"px"; k.style.top=y+"px";
+  k.style.setProperty("--fx",(r.width*.5-x).toFixed(0)+"px");
+  k.style.setProperty("--fy",(r.height*.86-y).toFixed(0)+"px");
+  k.style.setProperty("--r0",(16+Math.random()*22).toFixed(0)+"deg");
+  k.innerHTML=RG_KNIFE_SVG;
+  marks.appendChild(k);
+  setTimeout(()=>k.remove(),440);
+}
+function rgStuck(x,y){
+  const marks=$("#rgMarks"); if(!marks) return;
+  const k=document.createElement("div");
+  k.className="rg-stuck";
+  k.style.left=x+"px"; k.style.top=y+"px";
+  k.style.setProperty("--rot",(18+Math.random()*20).toFixed(0)+"deg");
+  k.innerHTML=RG_KNIFE_SVG;
+  marks.appendChild(k);
+  setTimeout(()=>k.remove(),4100);
+}
+
+/* ── 발사 · 투척 ── */
+function rgShoot(ev){
+  const board=rgBoard(); if(!board) return;
+  if(rgWeapon==="none"){
+    const pr=$("#rgPrompt");
+    if(pr){pr.classList.remove("shake");void pr.offsetWidth;pr.classList.add("shake");}
+    toast("먼저 권총이나 나이프를 고르세요");
+    return;
+  }
+  const r=board.getBoundingClientRect();
+  const cx=clamp(ev.clientX,r.left+2,r.right-2), cy=clamp(ev.clientY,r.top+2,r.bottom-2);
+  const x=cx-r.left, y=cy-r.top;
+  const cfg=RG_DIST[rgDist]||RG_DIST[15];
+  const hit=rgHitTest(cx,cy);
+  rgShots++;
+  let score=0;
+  if(hit){
+    score=clamp(Math.round(10-(hit.d/hit.tol)*7),3,10);
+    rgHits++;
+    rgCombo++;
+    if(rgCombo>rgBestCombo) rgBestCombo=rgCombo;
+    rgScore += score*cfg.mx*(1+Math.floor(Math.max(0,rgCombo-1)/3));
+    if(rgScore>rgTop){ rgTop=rgScore; S.set("wk.rg.top",rgTop) }
+  } else rgCombo=0;
+
+  if(rgWeapon==="gun"){
+    board.classList.remove("firing"); void board.offsetWidth; board.classList.add("firing");
+    setTimeout(()=>board.classList.remove("firing"),210);
+    rgFlash(); rgShell(); rgSfx("shot");
+    if(hit){
+      hit.el.classList.add("down");
+      rgShards(x,y,"glass");
+      rgSfx("glass");
+    }
+    rgImpact(x,y,"gun",score>=9,!hit);
+  } else {
+    board.classList.remove("throwing"); void board.offsetWidth; board.classList.add("throwing");
+    setTimeout(()=>board.classList.remove("throwing"),430);
+    rgFly(x,y);
+    rgSfx(hit?"wood":"shot");
+    if(hit){
+      rgImpact(x,y,"knife",score>=9,false);
+      rgShards(x,y,"wood");
+      setTimeout(()=>rgStuck(x,y),300);
+    }
+  }
+  rgPop(x,y,score,!!hit);
+
+  const hint=$("#rgHint");
+  if(hint){
+    hint.textContent = hit
+      ? (rgWeapon==="knife" ? "나무에 꽂혔습니다 · " : "명중 · ")
+        + (score>=10?"한가운데":score>=8?"아주 좋습니다":"명중") + " · " + cfg.label + " ×" + cfg.mx
+      : "빗나갔습니다 · 다시 조준하세요";
+    hint.classList.remove("hit"); void hint.offsetWidth; hint.classList.add("hit");
   }
   rgHud();
+  if(rgWeapon==="gun" && !rgBottlesLeft()){
+    setTimeout(()=>{ rgStockBottles(); toast("유리병을 다시 세웠습니다") },950);
+  }
 }
+
 function renderRange(){
   rgHud();
   const wrap=$("#rgWrap");
-  if(wrap&&!wrap.dataset.rgb){
+  if(wrap && !wrap.dataset.rgb){
     wrap.dataset.rgb="1";
+    const board=rgBoard();
+
+    // 사격장 화면(표적지) — 누를 때마다 즉시 발사/투척
     wrap.addEventListener("click",e=>{
-      if(e.target.closest("button"))return;
+      if(e.target.closest("button")) return;
+      if(!e.target.closest("#rgBoard")) return;
       rgShoot(e);
     });
     wrap.addEventListener("touchstart",e=>{
-      if(e.target.closest("button"))return;
-      const t=e.touches[0];if(!t)return;
+      if(e.target.closest("button")) return;
+      if(!e.target.closest("#rgBoard")) return;
+      const t=e.touches[0]; if(!t) return;
       e.preventDefault();
+      if(rgWeapon!=="none") rgMoveAim(t.clientX,t.clientY,true);
       rgShoot({clientX:t.clientX,clientY:t.clientY});
       ntResumeAudio();
     },{passive:false});
-    // 조준경: 마우스/터치 따라 이동
-    const board=$("#rgBoard"), ret=$("#rgReticle");
-    board.addEventListener("pointermove",e=>{
-      const r=board.getBoundingClientRect();
-      ret.style.left=(e.clientX-r.left)+"px";
-      ret.style.top=(e.clientY-r.top)+"px";
-      ret.classList.add("on");
+
+    board.addEventListener("pointermove",e=>{ if(rgWeapon!=="none") rgMoveAim(e.clientX,e.clientY,true) });
+    board.addEventListener("pointerdown",e=>{ if(rgWeapon!=="none") rgMoveAim(e.clientX,e.clientY,true) });
+
+    // 무기 선택 (상단 바 + 보드 안 프롬프트)
+    $$("#rgArmsel .rg-arm, #rgPrompt .rg-pbtn").forEach(b=>{
+      b.addEventListener("click",()=>rgArm(b.dataset.w));
     });
-    board.addEventListener("pointerleave",()=>ret.classList.remove("on"));
-    // 거리 선택
+
+    // 발사 · 투척 버튼 — 조준점(중앙 정면)으로 즉시 발사
+    $("#rgFire").addEventListener("click",()=>{
+      if(rgWeapon==="none") return;
+      rgShoot(rgAimClient());
+      ntResumeAudio();
+    });
+
     $$("#rgDist .rg-dbtn").forEach(b=>b.addEventListener("click",()=>{
       rgDist=Number(b.dataset.d);
       $$("#rgDist .rg-dbtn").forEach(x=>x.classList.toggle("on",x===b));
+      rgScale();
       const cfg=RG_DIST[rgDist];
-      const t=$("#rgTarget");
-      if(t)t.style.transform=`scale(${cfg.scale})`;
       const hint=$("#rgHint");
-      if(hint)hint.textContent=`${cfg.label} · 점수 ×${cfg.mx} — 표적을 탭하세요`;
-      toast(`${cfg.label} · 점수 ×${cfg.mx}`);
+      if(hint) hint.textContent=cfg.label+" · 점수 ×"+cfg.mx+" — 화면을 누르면 발사";
+      toast(cfg.label+" · 점수 ×"+cfg.mx);
     }));
+
     $("#rgReset").addEventListener("click",()=>{
-      rgScore=0;rgHits=0;rgShots=0;rgCombo=0;rgBestCombo=0;
+      rgScore=0; rgHits=0; rgShots=0; rgCombo=0; rgBestCombo=0;
       $("#rgMarks").innerHTML="";
-      rgHud();toast("표적을 새로 걸었습니다");
+      rgStockBottles();
+      rgHud();
+      toast("표적을 새로 걸었습니다");
     });
   }
-  const t=$("#rgTarget");if(t)t.style.transform=`scale(${(RG_DIST[rgDist]||RG_DIST[15]).scale})`;
+  // 화면을 다시 열 때는 무기 없음에서 시작 → 두 무기 모두 체험 가능
+  rgArm("none",true);
+  rgScale();
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   OFFICEKIT v2.2 · 인테리어 실무 4종 (app6)
+   1) 공간 면적 · 평↔㎡ · 회베   2) 도배(롤) · 페인트(L)
+   3) 타일 · 강마루 · 장판 물량  4) 인테리어 자재·시공 견적
+   모든 계산은 브라우저 안에서만. 값은 입력 즉시 자동 저장됩니다.
+   ══════════════════════════════════════════════════════════════════ */
+"use strict";
+const M2PY = 3.305785;                 // 1평 = 3.305785㎡
+const IK = {
+  area: "wk.int.area",                 // {w,d,h,open}
+  wall: "wk.int.wall",                 // 벽/페인트 입력
+  floor: "wk.int.floor",               // 바닥재 입력
+  quote: "wk.int.quote",               // 견적 rows
+  qvat: "wk.int.quote.vat"
+};
+const iIn = id => { const el = $("#" + id); return el ? el : null; };
+const iNum = id => { const el = iIn(id); return el ? Number(String(el.value).replace(/[^0-9.\-]/g, "")) || 0 : 0; };
+const iSet = (id, v) => { const el = iIn(id); if (el) el.value = v; };
+const iTxt = (id, v) => { const el = $("#" + id); if (el) el.textContent = v; };
+const m2 = v => (Math.round(Number(v || 0) * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+const n1 = v => (Math.round(Number(v || 0) * 10) / 10).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+
+/* 공통 배선: 입력이 바뀌면 다시 그리고 저장 */
+function iBind(ids, saveKey, gather, rerender) {
+  ids.forEach(id => {
+    const el = iIn(id); if (!el) return;
+    const h = () => { if (saveKey && gather) S.set(saveKey, gather()); rerender(); };
+    el.addEventListener("input", h);
+    el.addEventListener("change", h);
+  });
+}
+function iStats(el, rows) {
+  if (!el) return;
+  el.innerHTML = rows.map(([lb, vl, unit, dt, acc], i) => `<div class="istat ${acc ? "acc" : ""}">
+      <div class="lb">${lb}</div>
+      <div class="vl">${vl}${unit ? `<small>${unit}</small>` : ""}</div>
+      ${dt ? `<div class="dt">${dt}</div>` : ""}</div>`).join("");
+}
+
+/* ─────────────────────────────── 1. 면적 ─────────────────────────────── */
+function intAreaCalc() {
+  const w = iNum("iaW"), d = iNum("iaD"), h = iNum("iaH"), op = iNum("iaOpen");
+  const floor = w * d, perim = 2 * (w + d), wallRaw = perim * h;
+  const wall = Math.max(0, wallRaw - op), vol = floor * h;
+  return { w, d, h, op, floor, perim, wallRaw, wall, ceil: floor, vol };
+}
+function intAreaShort() {
+  try { const a = intAreaCalc(); if (!a.floor) return "가로×세로×천장고 한 번에"; return `${m2(a.floor)}㎡ · ${m2(a.floor / M2PY)}평 · 벽 ${m2(a.wall)}㎡`; } catch (e) { return "평·㎡·루베 한 번에" }
+}
+function renderIntArea() {
+  intInit();
+  const a = intAreaCalc();
+  iStats($("#iaStats"), [
+    ["바닥 면적", m2(a.floor), "㎡", `${m2(a.floor / M2PY)}평 · 천장 ${m2(a.ceil)}㎡`, true],
+    ["벽 면적", m2(a.wall), "㎡", `둘레 ${m2(a.perim)}m × ${n1(a.h)}m − 창호 ${m2(a.op)}㎡`],
+    ["헤베 합계", m2(a.floor + a.wall + a.ceil), "㎡", "바닥 + 벽 + 천장"],
+    ["루베(부피)", m2(a.vol), "㎥", "가로×세로×천장고"]
+  ]);
+  const py = iNum("iaPy"), sq = iNum("iaM2");
+  iTxt("iaPyOut", py ? `${m2(py * M2PY)} ㎡` : "—");
+  iTxt("iaM2Out", sq ? `${m2(sq / M2PY)} 평` : "—");
+  iTxt("iaWallOut", `${m2(a.wall)} ㎡`);
+  const s = S.get(IK.area, null);
+  if (s) { iTxt("iaSaved", `저장됨 · ${m2(s.floor)}㎡ / 벽 ${m2(s.wall)}㎡`); }
+  iTxt("iaSaved", a.floor ? `자동 저장됨 · 바닥 ${m2(a.floor)}㎡ · 벽 ${m2(a.wall)}㎡` : "가로·세로를 입력하세요");
+}
+function intAreaGather() { const a = intAreaCalc(); return { w: a.w, d: a.d, h: a.h, open: a.op, floor: a.floor, wall: a.wall, ceil: a.ceil, vol: a.vol, py: a.floor / M2PY }; }
+function intAreaLoad() {
+  const s = S.get(IK.area, null); if (!s) return;
+  iSet("iaW", s.w); iSet("iaD", s.d); iSet("iaH", s.h); iSet("iaOpen", s.open);
+}
+
+/* ─────────────────────────── 2. 도배 · 페인트 ─────────────────────────── */
+const WALLPAPER = { hapji: { nm: "합지", roll: 16.5 }, silk: { nm: "실크", roll: 16.5 }, wide: { nm: "광폭 실크", roll: 17.7 } };
+const PAINT = { water: { nm: "수성(실내)", cover: 9.5 }, oil: { nm: "유성", cover: 8 }, primer: { nm: "프라이머", cover: 10 } };
+function intWallCalc() {
+  const base = iNum("iwWall");
+  const ceilOn = iIn("iwCeil") ? iIn("iwCeil").checked : false;
+  const ceilArea = iNum("iwCeilArea");
+  const area = base + (ceilOn ? ceilArea : 0);
+  const loss = iNum("iwLoss");
+  const need = area * (1 + loss / 100);
+  const kind = (iIn("iwKind") && iIn("iwKind").value) || "silk";
+  const roll = iNum("iwRoll") || WALLPAPER[kind].roll;
+  const rolls = need > 0 ? Math.ceil(need / roll) : 0;
+  const pt = (iIn("iwPaint") && iIn("iwPaint").value) || "water";
+  const cover = iNum("iwCover") || PAINT[pt].cover;
+  const coats = iNum("iwCoats") || 1;
+  const liters = cover > 0 ? (need * coats) / cover : 0;
+  let left = liters; const cans = [];
+  [[18, "18L"], [4, "4L"], [1, "1L"]].forEach(([sz, lb]) => {
+    const n = Math.floor(left / sz); if (n > 0) { cans.push(`${lb} × ${n}`); left -= sz * n; }
+  });
+  if (left > 0.05) cans.push(`${m2(left)}L 소분`);
+  return { base, ceilOn, ceilArea, area, loss, need, kind, roll, rolls, pt, cover, coats, liters, cans };
+}
+function intWallShort() {
+  try { const w = intWallCalc(); if (!w.area) return "롤 수 · 페인트 L"; return `벽지 ${w.rolls}롤 · 페인트 ${n1(w.liters)}L`; } catch (e) { return "롤 수 · 페인트 L" }
+}
+function renderIntWall() {
+  intInit();
+  const w = intWallCalc();
+  iStats($("#iwStats"), [
+    ["소요 면적", m2(w.need), "㎡", `실면적 ${m2(w.area)}㎡ + 로스 ${w.loss}%`, true],
+    ["벽지", w.rolls ? `${w.rolls}` : "—", w.rolls ? "롤" : "", w.rolls ? `${WALLPAPER[w.kind].nm} · 롤당 ${m2(w.roll)}㎡ · ${m2(w.need / (w.roll || 1))}롤분` : "면적을 입력하세요"],
+    ["페인트", w.liters ? n1(w.liters) : "—", w.liters ? "L" : "", w.liters ? `${PAINT[w.pt].nm} ${w.coats}회 · 1L= ${m2(w.cover)}㎡` : ""],
+    ["구매", w.cans.length ? n1(w.liters) + "L" : "—", "", w.cans.length ? w.cans.join(" + ") : ""]
+  ]);
+  const k = (iIn("iwKind") && iIn("iwKind").value) || "silk";
+  const pk = (iIn("iwPaint") && iIn("iwPaint").value) || "water";
+  const note = $("#iwNote");
+  if (note) note.innerHTML = `<div class="ol"><span>벽지 계산</span><b>${WALLPAPER[k].nm} 1롤 = ${m2(iNum("iwRoll") || WALLPAPER[k].roll)}㎡ · 로스 ${w.loss}%</b></div>
+    <div class="ol"><span>페인트 계산</span><b>${PAINT[pk].nm} 1L ${m2(iNum("iwCover") || PAINT[pk].cover)}㎡/회 × ${w.coats}회</b></div>
+    <div class="ol"><span>현장 팁</span><b>몰딩·걸레받이 ㎡는 빼지 않고, 문·창 개구부는 합계로 입력하세요</b></div>`;
+  iTxt("iwSaved", w.area ? "자동 저장됨" : "면적을 입력하면 바로 계산됩니다");
+}
+function intWallGather() { const w = intWallCalc(); return { wall: w.base, ceil: w.ceilOn, ceilArea: w.ceilArea, loss: w.loss, kind: w.kind, roll: w.roll, paint: w.pt, cover: w.cover, coats: w.coats }; }
+function intWallLoad() {
+  const s = S.get(IK.wall, null); if (!s) return;
+  iSet("iwWall", s.wall); if (iIn("iwCeil")) iIn("iwCeil").checked = !!s.ceil;
+  iSet("iwCeilArea", s.ceilArea); iSet("iwLoss", s.loss); if (iIn("iwKind")) iIn("iwKind").value = s.kind || "silk";
+  iSet("iwRoll", s.roll); if (iIn("iwPaint")) iIn("iwPaint").value = s.paint || "water";
+  iSet("iwCover", s.cover); iSet("iwCoats", s.coats);
+}
+
+/* ─────────────────────── 3. 타일 · 강마루 · 장판 ─────────────────────── */
+function intFloorCalc() {
+  const area = iNum("ifArea"), loss = iNum("ifLoss");
+  const need = area * (1 + loss / 100);
+  const tw = iNum("ifTw") || 600, th = iNum("ifTh") || 600, perBox = iNum("ifPerBox") || 4;
+  const tileM2 = (tw * th) / 1e6;
+  const tileCnt = tileM2 > 0 ? Math.ceil(need / tileM2) : 0;
+  const tileBox = perBox > 0 ? Math.ceil(tileCnt / perBox) : 0;
+  const woodM2 = iNum("ifWoodM2") || 1.49;
+  const woodBox = woodM2 > 0 ? Math.ceil(need / woodM2) : 0;
+  const vinylM2 = iNum("ifVinylM2") || 45;
+  const vinylRoll = vinylM2 > 0 ? Math.ceil(need / vinylM2) : 0;
+  return { area, loss, need, tw, th, perBox, tileM2, tileCnt, tileBox, woodM2, woodBox, vinylM2, vinylRoll };
+}
+function intFloorShort() {
+  try { const f = intFloorCalc(); if (!f.area) return "박스/매수 + 할증"; return `타일 ${f.tileBox}박스 · 마루 ${f.woodBox}박스`; } catch (e) { return "박스/매수 + 할증" }
+}
+function renderIntFloor() {
+  intInit();
+  const f = intFloorCalc();
+  iStats($("#ifStats"), [
+    ["시공 면적", m2(f.area), "㎡", `할증 ${f.loss}% → 실주문 ${m2(f.need)}㎡`, true],
+    ["타일", f.tileCnt ? `${f.tileCnt}` : "—", f.tileCnt ? "장" : "", f.tileCnt ? `${f.tw}×${f.th} · 1박스 ${f.perBox}장 → ${f.tileBox}박스` : ""],
+    ["강마루", f.woodBox ? `${f.woodBox}` : "—", f.woodBox ? "박스" : "", f.woodBox ? `1박스 ${m2(f.woodM2)}㎡ 기준` : ""],
+    ["장판", f.vinylRoll ? `${f.vinylRoll}` : "—", f.vinylRoll ? "롤" : "", f.vinylRoll ? `1롤 ${m2(f.vinylM2)}㎡ 기준` : ""]
+  ]);
+  const note = $("#ifNote");
+  if (note) note.innerHTML = `<div class="ol"><span>타일 매수</span><b>${f.tileCnt}장 (${m2(f.need)}㎡ ÷ ${m2(f.tileM2)}㎡/장, 올림)</b></div>
+    <div class="ol"><span>박스 환산</span><b>타일 ${f.tileBox}박스 · 마루 ${f.woodBox}박스 · 장판 ${f.vinylRoll}롤</b></div>
+    <div class="ol"><span>현장 팁</span><b>타일 5~10% · 마루·장판 5~7% 할증</b></div>
+    <div class="tip-line">벽 타일은 개구부(문·창)를 빼지 않고 그대로 시공 면적에 넣습니다.</div>`;
+  iTxt("ifSaved", f.area ? "자동 저장됨" : "면적을 입력하세요");
+}
+function intFloorGather() { const f = intFloorCalc(); return { area: f.area, loss: f.loss, tw: f.tw, th: f.th, perBox: f.perBox, woodM2: f.woodM2, vinylM2: f.vinylM2 }; }
+function intFloorLoad() {
+  const s = S.get(IK.floor, null); if (!s) return;
+  ["area:ifArea", "loss:ifLoss", "tw:ifTw", "th:ifTh", "perBox:ifPerBox", "woodM2:ifWoodM2", "vinylM2:ifVinylM2"].forEach(k => {
+    const [a, b] = k.split(":"); if (s[a] != null) iSet(b, s[a]);
+  });
+}
+
+/* ───────────────────────── 4. 인테리어 견적서 ───────────────────────── */
+const IQ_PRESET = [
+  ["도배", "실크 · 벽+천장", "㎡", 9000],
+  ["페인트", "수성 2회", "㎡", 6500],
+  ["타일", "600각 시공", "㎡", 45000],
+  ["강마루", "친환경 2.5T", "㎡", 52000],
+  ["장판", "1.8T 상급", "㎡", 28000],
+  ["전기", "콘센트·조명", "식", 180000],
+  ["철거", "폐기물 포함", "식", 250000],
+  ["출장비", "거리별", "회", 60000]
+];
+function iqRows() {
+  let r = S.get(IK.quote, null);
+  if (!Array.isArray(r)) {
+    // 처음 열 때: 실제 현장에서 쓰는 기본 3줄로 시작 (지우고 새로 쓰면 됩니다)
+    r = [
+      { id: uid(), name: "도배", spec: "실크 · 벽+천장 · 로스 12%", qty: 52, unit: "㎡", price: 9000 },
+      { id: uid(), name: "타일", spec: "600각 시공 · 줄눈 포함", qty: 18, unit: "㎡", price: 45000 },
+      { id: uid(), name: "출장비", spec: "현장 · 왕복", qty: 3, unit: "회", price: 60000 }
+    ];
+    S.set(IK.quote, r);
+  }
+  return r;
+}
+function iqSave(rows) { S.set(IK.quote, rows); iTxt("iqSaved", "자동 저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })); }
+function iqTotals(rows) {
+  const supply = rows.reduce((s, r) => s + (Number(r.qty) || 0) * (Number(r.price) || 0), 0);
+  const vatOn = S.get(IK.qvat, "add") !== "none";
+  const vat = vatOn ? Math.round(supply * 0.1) : 0;
+  return { supply, vat, total: supply + vat, vatOn, count: rows.length };
+}
+function intQuoteShort() {
+  try { const t = iqTotals(iqRows()); if (!t.count) return "수량×단가 · 부가세"; return `${t.count}개 항목 · 합계 ${won(t.total)}원`; } catch (e) { return "수량×단가 · 부가세" }
+}
+function iqRowHtml(r, i) {
+  return `<div class="iq-row" data-i="${i}">
+    <div class="iq-line1">
+      <input class="iq-name" data-k="name" value="${esc(r.name || "")}" placeholder="항목 (예: 도배)" aria-label="항목">
+      <button class="iq-del" data-del="${i}" aria-label="이 항목 지우기">✕</button>
+    </div>
+    <input class="iq-spec" data-k="spec" value="${esc(r.spec || "")}" placeholder="규격·메모 (예: 실크 · 벽+천장)" aria-label="규격">
+    <div class="iq-line2">
+      <label class="iq-mini"><span>수량</span><input type="number" inputmode="decimal" data-k="qty" value="${r.qty == null ? "" : r.qty}" placeholder="0" aria-label="수량"></label>
+      <input class="iq-unit" data-k="unit" value="${esc(r.unit || "")}" placeholder="단위" aria-label="단위">
+      <label class="iq-mini wide"><span>단가</span><input type="number" inputmode="numeric" data-k="price" value="${r.price == null ? "" : r.price}" placeholder="0" aria-label="단가"></label>
+      <b class="iq-amt">${won((Number(r.qty) || 0) * (Number(r.price) || 0))}</b>
+    </div>
+  </div>`;
+}
+function renderIntQuote() {
+  intInit();
+  const rows = iqRows(), box = $("#iqRows");
+  if (box) {
+    // rows are rebuilt on every change; keep scroll
+    box.innerHTML = rows.length ? rows.map(iqRowHtml).join("") : `<div class="empty" style="padding:16px">항목이 없습니다. 아래 <b>＋ 항목 추가</b> 또는 프리셋을 누르세요.</div>`;
+    box.querySelectorAll(".iq-row").forEach((el, i) => {
+      el.querySelectorAll("input").forEach(inp => {
+        const ev = () => {
+          const rows2 = iqRows(); const r = rows2[i]; if (!r) return;
+          const k = inp.dataset.k;
+          r[k] = k === "qty" || k === "price" ? (inp.value === "" ? "" : Number(inp.value)) : inp.value;
+          iqSave(rows2);
+          const amt = el.querySelector(".iq-amt");
+          if (amt) amt.textContent = won((Number(r.qty) || 0) * (Number(r.price) || 0));
+          iqDrawTotals();
+        };
+        inp.addEventListener("input", ev);
+        inp.addEventListener("change", ev);
+      });
+      const del = el.querySelector(".iq-del");
+      if (del) del.addEventListener("click", () => {
+        const rows2 = iqRows(); rows2.splice(i, 1); iqSave(rows2); renderIntQuote();
+      });
+    });
+  }
+  iqDrawTotals();
+}
+function iqDrawTotals() {
+  const t = iqTotals(iqRows());
+  iTxt("iqSupply", won(t.supply) + "원");
+  iTxt("iqVat", won(t.vat) + "원");
+  iTxt("iqTotal", won(t.total) + "원");
+  iTxt("iqVatLabel", t.vatOn ? "부가세 10%" : "부가세 없음");
+  iTxt("iqCount", `${t.count}개 항목`);
+}
+function iqAddRow(name, spec, unit, price) {
+  const rows = iqRows();
+  rows.push({ id: uid(), name: name || "", spec: spec || "", qty: name ? 1 : "", unit: unit || "", price: price || "" });
+  iqSave(rows); renderIntQuote();
+}
+function iqExportText() {
+  const rows = iqRows(), t = iqTotals(rows);
+  const L = ["인테리어 견적서", `작성일: ${todayKey()}`, "".padEnd(40, "─")];
+  rows.forEach((r, i) => {
+    L.push(`${i + 1}. ${r.name || "-"} ${r.spec ? "(" + r.spec + ")" : ""}`);
+    L.push(`   ${r.qty || 0} ${r.unit || ""} × ${won(r.price)}원 = ${won((Number(r.qty) || 0) * (Number(r.price) || 0))}원`);
+  });
+  L.push("".padEnd(40, "─"), `공급가액  ${won(t.supply)}원`, `부가세     ${won(t.vat)}원`, `합계       ${won(t.total)}원`);
+  return L.join("\n");
+}
+
+/* ─────────────────────────────── 배선 ─────────────────────────────── */
+let intReady = false;
+function intInit() {
+  if (intReady) return; intReady = true;
+
+  /* 1. 면적 */
+  intAreaLoad();
+  iBind(["iaW", "iaD", "iaH", "iaOpen"], IK.area, intAreaGather, renderIntArea);
+  iBind(["iaPy", "iaM2"], null, null, renderIntArea);
+  const b1 = $("#iaFromWall"); // 벽 도구로 보내기
+  if (b1) b1.addEventListener("click", () => {
+    const a = intAreaCalc();
+    if (!a.floor) { toast("가로·세로를 먼저 입력하세요"); return; }
+    iSet("iwWall", Math.round(a.wall * 10) / 10); iSet("iwCeilArea", Math.round(a.ceil * 10) / 10);
+    S.set(IK.wall, intWallGather());
+    go("intwall");
+  });
+  const b2 = $("#iaFromFloor");
+  if (b2) b2.addEventListener("click", () => {
+    const a = intAreaCalc();
+    if (!a.floor) { toast("가로·세로를 먼저 입력하세요"); return; }
+    iSet("ifArea", Math.round(a.floor * 10) / 10);
+    S.set(IK.floor, intFloorGather());
+    go("intfloor");
+  });
+  const b3 = $("#iaFromQuote");
+  if (b3) b3.addEventListener("click", () => {
+    const a = intAreaCalc();
+    const rows = iqRows();
+    rows.push({ id: uid(), name: "도배", spec: `벽 ${m2(a.wall)}㎡ · 실크`, qty: Math.round(a.wall * 10) / 10, unit: "㎡", price: 9000 });
+    rows.push({ id: uid(), name: "강마루", spec: `바닥 ${m2(a.floor)}㎡`, qty: Math.round(a.floor * 10) / 10, unit: "㎡", price: 52000 });
+    iqSave(rows); go("intquote");
+  });
+
+  /* 2. 도배·페인트 */
+  intWallLoad();
+  iBind(["iwWall", "iwCeilArea", "iwLoss", "iwRoll", "iwCover", "iwCoats"], IK.wall, intWallGather, renderIntWall);
+  ["iwKind", "iwPaint"].forEach(id => { const el = iIn(id); if (el) el.addEventListener("change", () => {
+    if (id === "iwKind") iSet("iwRoll", WALLPAPER[iIn("iwKind").value].roll);
+    if (id === "iwPaint") iSet("iwCover", PAINT[iIn("iwPaint").value].cover);
+    S.set(IK.wall, intWallGather()); renderIntWall();
+  }); });
+  const ic = iIn("iwCeil"); if (ic) ic.addEventListener("change", () => { S.set(IK.wall, intWallGather()); renderIntWall(); });
+  const pull = $("#iwPullArea");
+  if (pull) pull.addEventListener("click", () => {
+    const a = S.get(IK.area, null);
+    if (!a || !a.wall) { toast("면적 계산기에서 가로·세로를 먼저 입력하세요"); return; }
+    iSet("iwWall", Math.round(a.wall * 10) / 10); iSet("iwCeilArea", Math.round(a.ceil * 10) / 10);
+    S.set(IK.wall, intWallGather()); renderIntWall(); toast("면적 계산기 값을 가져왔습니다");
+  });
+
+  /* 3. 바닥재 */
+  intFloorLoad();
+  iBind(["ifArea", "ifLoss", "ifTw", "ifTh", "ifPerBox", "ifWoodM2", "ifVinylM2"], IK.floor, intFloorGather, renderIntFloor);
+  const pullF = $("#ifPullArea");
+  if (pullF) pullF.addEventListener("click", () => {
+    const a = S.get(IK.area, null);
+    if (!a || !a.floor) { toast("면적 계산기에서 가로·세로를 먼저 입력하세요"); return; }
+    iSet("ifArea", Math.round(a.floor * 10) / 10);
+    S.set(IK.floor, intFloorGather()); renderIntFloor(); toast("바닥 면적을 가져왔습니다");
+  });
+
+  /* 4. 견적 */
+  renderIntQuote();
+  const add = $("#iqAdd"); if (add) add.addEventListener("click", () => iqAddRow());
+  const pre = $("#iqPreset");
+  if (pre) pre.innerHTML = IQ_PRESET.map((p, i) => `<button class="chip" data-pre="${i}">＋ ${p[0]}</button>`).join("");
+  $$("#iqPreset .chip").forEach(ch => ch.addEventListener("click", () => {
+    const p = IQ_PRESET[Number(ch.dataset.pre)]; iqAddRow(p[0], p[1], p[2], p[3]);
+  }));
+  const vat = $("#iqVatOn");
+  if (vat) {
+    vat.checked = S.get(IK.qvat, "add") !== "none";
+    vat.addEventListener("change", () => { S.set(IK.qvat, vat.checked ? "add" : "none"); iqDrawTotals(); });
+  }
+  const save = $("#iqSaveFile");
+  if (save) save.addEventListener("click", () => {
+    const rows = iqRows();
+    if (!rows.length) { toast("항목을 먼저 추가하세요"); return; }
+    iqSave(rows);
+    dl(`인테리어-견적-${todayKey()}.txt`, iqExportText(), "text/plain;charset=utf-8");
+    toast("견적서를 파일로 저장했습니다");
+  });
+  const csv = $("#iqCsv");
+  if (csv) csv.addEventListener("click", () => {
+    const rows = iqRows();
+    if (!rows.length) { toast("항목을 먼저 추가하세요"); return; }
+    const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const t = iqTotals(rows);
+    const lines = ["항목,규격,수량,단위,단가,금액"];
+    rows.forEach(r => lines.push([r.name, r.spec, r.qty, r.unit, r.price, (Number(r.qty) || 0) * (Number(r.price) || 0)].map(q).join(",")));
+    lines.push(["공급가액", "", "", "", "", t.supply].map(q).join(","));
+    lines.push(["부가세", "", "", "", "", t.vat].map(q).join(","));
+    lines.push(["합계", "", "", "", "", t.total].map(q).join(","));
+    dl(`인테리어-견적-${todayKey()}.csv`, "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    toast("표(CSV)로 저장했습니다");
+  });
+  const prt = $("#iqPrint");
+  if (prt) prt.addEventListener("click", () => {
+    const rows = iqRows();
+    const t = iqTotals(rows);
+    let root = document.getElementById("printRoot");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "printRoot";
+      document.body.appendChild(root);
+    }
+    root.innerHTML = `<div class="iq-print-head"><b>인테리어 견적서</b><span>${todayKey()}</span></div>
+      <table class="iq-table"><thead><tr><th>항목</th><th>규격</th><th>수량</th><th>단가</th><th>금액</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.spec)}</td><td>${r.qty || 0} ${esc(r.unit || "")}</td><td>${won(r.price)}</td><td>${won((Number(r.qty) || 0) * (Number(r.price) || 0))}</td></tr>`).join("")}
+      </tbody><tfoot>
+      <tr><td colspan="4">공급가액</td><td>${won(t.supply)}원</td></tr>
+      <tr><td colspan="4">부가세</td><td>${won(t.vat)}원</td></tr>
+      <tr class="tot"><td colspan="4">합계</td><td>${won(t.total)}원</td></tr>
+      </tfoot></table>`;
+    const sheet = $("#iqSheet");
+    if (sheet) sheet.innerHTML = root.innerHTML;
+    setTimeout(() => window.print(), 60);
+  });
+  const clr = $("#iqClear");
+  if (clr) clr.addEventListener("click", () => ask("견적 항목을 모두 지웁니다. 되돌릴 수 없습니다.", () => {
+    iqSave([]); renderIntQuote();
+  }, { danger: true, ok: "모두 지우기" }));
+}
+
+/* 화면이 열릴 때: 첫 1회 배선 후 다시 그리기 */
+function intOnRoute(id) {
+  if (!/^int/.test(id)) return;
+  intInit();
+  if (id === "intarea") renderIntArea();
+  if (id === "intwall") renderIntWall();
+  if (id === "intfloor") renderIntFloor();
+  if (id === "intquote") renderIntQuote();
+}
+
+/* 라우터 훅: 인테리어 화면이 열릴 때 배선·복원 */
+function onRouteChange(id) {
+  try { intOnRoute(id); } catch (e) { if (window.console) console.warn("[int]", e); }
 }
 </script>
-
 <div class="ov on" id="lockGate" style="z-index:120">
   <div class="dlg" style="max-width:380px;text-align:center">
     <div style="font-family:var(--font-brand);letter-spacing:.28em;font-size:19px;color:var(--accent2)">OFFICEKIT</div>
-    <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px">DailyKit · v2</div>
+    <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px">DailyKit · v2.2</div>
     <h3>인증코드를 입력하세요</h3>
     <p class="tiny" id="lockMsg2" style="margin-bottom:9px">구매 안내문에 적힌 코드를 넣으면 열립니다.</p>
     <input type="text" id="lockCode2" placeholder="DK-OFFICE-XXXX" autocomplete="off" style="text-align:center;letter-spacing:.16em">
@@ -9147,8 +10958,9 @@ function renderRange(){
     if(v===CODE){ try{localStorage.setItem("ok.unlocked","1")}catch(e){} gate.classList.remove("on"); }
     else { document.getElementById("lockMsg2").textContent="인증코드가 맞지 않습니다. 구매 안내문의 코드를 확인하세요."; }
   });
+  document.getElementById("lockCode2").addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("lockGo2").click(); });
 })();
 </script>
 
-</body>
+
 </html>
