@@ -254,6 +254,41 @@ html[data-wide][data-route="home"] .rail{display:none}
 .rail .rfoot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:6px;border-top:1px solid color-mix(in srgb,var(--wood-ink) 12%,transparent)}
 .rail .rfoot small{font-size:9.5px;color:var(--wood-ink2);letter-spacing:.04em;padding:0 8px}
 
+/* ---------- purchase bar (free → 정식판 퍼널) ---------- */
+.pbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:7px 14px;background:var(--head-bg);color:var(--wood-ink);
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 30%, transparent);
+  font-size:12px;line-height:1.35;
+}
+.pbar .pb-ico{color:var(--accent);font-size:9px;flex:0 0 auto;line-height:1}
+.pbar .pb-t{order:1;flex:1;min-width:150px}
+.pbar .pb-t b{font-weight:700}
+.pbar .pb-t span{color:var(--wood-ink2)}
+.pbar .pb-btn{
+  order:2;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  height:30px;padding:0 12px;border-radius:8px;text-decoration:none;
+  background:linear-gradient(180deg,var(--accent2),var(--accent));color:#221704;
+  font-weight:800;font-size:11.5px;letter-spacing:.01em;
+  border:1px solid color-mix(in srgb,#000 18%, transparent);
+  box-shadow:0 2px 8px -2px rgba(0,0,0,.45);
+  transition:filter .16s var(--ease), transform .16s var(--ease);
+}
+.pbar .pb-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.pbar .pb-btn::after{content:"→";font-weight:900}
+.pbar.foot{
+  margin:14px 0 0;border:1px solid color-mix(in srgb,var(--accent) 34%, transparent);
+  border-radius:12px;border-bottom-width:1px;padding:10px 13px;
+  background:var(--head-bg);box-shadow:var(--shadow);
+}
+html[data-route="home"] .pbar.foot{display:flex}
+html:not([data-route="home"]) .pbar.foot{display:none}
+@media (max-width:560px){
+  .pbar{padding:7px 10px;gap:8px}
+  .pbar .pb-t span{display:none}
+  .pbar .pb-btn{height:28px;padding:0 10px;font-size:11px}
+}
+
 /* ---------- armory cabinet ---------- */
 .armory{max-width:1260px;margin:0 auto;padding:0 16px 44px;width:100%}
 .cabinet{
@@ -2204,6 +2239,12 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
       <div class="themes"><div class="theme-dots" id="themeDots"></div></div>
     </header>
 
+    <div class="pbar top" id="buyBarTop" aria-label="정식판 안내">
+      <span class="pb-ico" aria-hidden="true">◆</span>
+      <p class="pb-t"><b>이 화면은 무료 풀버전입니다.</b> <span>인증코드 잠금판과 사용설명서 PDF는 19,000원 정식판에 들어 있습니다.</span></p>
+      <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 구매 19,000원</a>
+    </div>
+
     <main class="armory" id="armory">
       <section class="cabinet" id="cabinet" aria-label="오피스 아머리 캐비닛">        <div class="cornice">
           <div class="brand-block">
@@ -2243,6 +2284,12 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
           </button>
         </div>
       </section>
+
+      <div class="pbar foot" id="buyBarFoot" aria-label="정식판 안내">
+        <span class="pb-ico" aria-hidden="true">◆</span>
+        <p class="pb-t"><b>정식판에는 사용설명서 PDF와 구매자 인증코드판이 함께 들어 있습니다.</b> <span>무료 풀버전은 계속 무료로 쓰셔도 됩니다. 문의는 스토어 메시지로 주세요.</span></p>
+        <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 + 사용설명서 받기</a>
+      </div>
     </main>
 
     <div class="stage" id="stage">
