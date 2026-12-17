@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고정비 감사 무료 체험판 (고정비 3개까지) | 데일리킷</title>
+<meta name="description" content="구독·통신·보험·대출·교통·주거 고정비를 3개까지 등록해 월·연 환산과 새는 돈 진단, 12개월 그래프까지 그대로 체험하는 무료판. 설치·로그인 없이 브라우저에서 바로.">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem("dk-fixedcost-theme");if(["dark","paper","mint","ivory"].indexOf(t)>=0)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>/* 고정비 감사 — 데일리킷 (단일 파일 도구) */
+:root{
+  --ink:#0B0E13; --panel:#12171F; --panel2:#171E28; --line:#232C38;
+  --text:#EDE8DC; --muted:#98A2B3; --dim:#6B7686;
+  --gold:#D7B46A; --gold2:#F0D9A8; --green:#4FD1A5; --amber:#E5A663; --red:#E8756B;
+  --sub:#7E9CD8; --tel:#C79BE0; --ins:#E0A9A0; --loan:#9FD3C7; --trans:#D8C58C; --home:#A9C0E8; --edu:#C2D89A; --etc:#A7AFBB;
+  --r:16px; --shadow:0 18px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 12% -10%, #1a2130 0%, transparent 60%),
+             radial-gradient(900px 500px at 100% 0%, #191d22 0%, transparent 55%), var(--ink);
+  color:var(--text); font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,system-ui,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-text-size-adjust:100%;
+  font-variant-numeric:tabular-nums;
+}
+a{color:var(--gold2)}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:inherit}
+::selection{background:#D7B46A55}
+
+/* ── header ─────────────────────────────────────────────── */
+header.top{position:sticky;top:0;z-index:40;background:rgba(11,14,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#2a2f38,#0d1015);border:1px solid #3a4250;box-shadow:inset 0 0 12px rgba(215,180,106,.35);position:relative;flex:0 0 auto}
+.mark::after{content:"";position:absolute;inset:7px;border-radius:3px;border:1px solid rgba(240,217,168,.75);box-shadow:0 0 10px rgba(240,217,168,.45)}
+.brand>div:last-child{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:15px;letter-spacing:.1em;font-weight:600;white-space:nowrap}
+.brand span{font-size:9.5px;color:var(--dim);letter-spacing:.26em;margin-top:1px}
+.topbar .spacer{flex:1}
+.topact{display:flex;gap:8px;align-items:center}
+.topact .btn{white-space:nowrap}
+.topact .mini{display:none}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .topbar{gap:8px;height:58px}
+  .topact .full{display:none}.topact .mini{display:inline}
+  .topact .btn.sm{padding:7px 9px}
+  .brand b{font-size:14px}
+  #auditStats{grid-template-columns:repeat(3,1fr) !important;gap:8px}
+  #auditStats .stat{padding:11px 10px}
+  #auditStats .stat .k{font-size:10.5px;line-height:1.3}
+  #auditStats .stat .v{font-size:16px;margin-top:4px}
+  #auditStats .stat .u{font-size:10px}
+  #yearStats{grid-template-columns:repeat(3,1fr) !important;gap:8px}
+  #yearStats .stat{padding:11px 9px}
+  #yearStats .stat .k{font-size:10.5px;line-height:1.3}
+  #yearStats .stat .v{font-size:15px;margin-top:4px}
+  h1{font-size:22px}
+  .tab{padding:9px 9px 11px;font-size:13.5px}
+  #stats .stat{padding:13px 12px}
+  #stats .stat .k{font-size:11px}
+  #stats .stat .v{font-size:19px}
+  .stat.small .v{font-size:17px}
+}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 12px 12px;border-bottom:2px solid transparent;font-size:14px;white-space:nowrap}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.tab:hover{color:var(--text)}
+
+/* ── layout ─────────────────────────────────────────────── */
+main{padding:26px 0 120px}
+.view{display:none}
+.view.on{display:block}
+h1{font-size:26px;line-height:1.28;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px;color:var(--gold2)}
+.lead{color:var(--muted);margin:0 0 22px;font-size:14px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* ── stat cards ─────────────────────────────────────────── */
+.stat{background:linear-gradient(180deg,#181f29,#12171f);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.stat .v{font-size:27px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.stat .u{font-size:12px;color:var(--dim);font-weight:500;margin-left:3px}
+.stat.gold .v{color:var(--gold2)}
+.stat.green .v{color:var(--green)}
+.stat.small .v{font-size:20px}
+@media(max-width:560px){.stat .v{font-size:22px}}
+
+/* ── buttons / inputs ───────────────────────────────────── */
+.btn{border:1px solid var(--line);background:#1a2230;color:var(--text);padding:10px 14px;border-radius:11px;font-size:14px;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.btn:hover{background:#212b3b;border-color:#2f3b4d}
+.btn.primary{background:linear-gradient(180deg,#EBD49B,#D7B46A);border-color:#C6A25A;color:#171206;font-weight:700}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:9px}
+.btn.danger{color:#F0B4AD;border-color:#4a2b2b;background:#24161800}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;background:#0E131B;border:1px solid #283242;color:var(--text);border-radius:10px;padding:10px 11px;font-size:14px}
+input::placeholder,textarea::placeholder{color:#5b6675}
+input:focus,select:focus{border-color:#4a5a72}
+.help{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5}
+
+/* ── chips ──────────────────────────────────────────────── */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #2b3646;color:var(--muted);background:#141b25;white-space:nowrap}
+.chip.sub{color:var(--sub);border-color:#2c3f60;background:#141a26}
+.chip.tel{color:var(--tel);border-color:#42304f;background:#1b1521}
+.chip.ins{color:var(--ins);border-color:#4f3230;background:#221716}
+.chip.loan{color:var(--loan);border-color:#2c4a45;background:#12201e}
+.chip.trans{color:var(--trans);border-color:#4a4327;background:#1f1c10}
+.chip.home{color:var(--home);border-color:#2e3f5c;background:#141a24}
+.chip.edu{color:var(--edu);border-color:#3b4a28;background:#19200f}
+.chip.etc{color:var(--etc);border-color:#333b46;background:#181c22}
+.chip.warn{color:var(--amber);border-color:#4d3a22;background:#231a10}
+.chip.ok{color:var(--green);border-color:#25483c;background:#11201b}
+
+/* ── item rows ──────────────────────────────────────────── */
+.list{display:flex;flex-direction:column;gap:9px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#121821}
+.item .nm{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .sub{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.45}
+.item .amt{text-align:right;font-weight:700;font-size:15px}
+.item .amt small{display:block;font-size:11px;color:var(--dim);font-weight:400}
+.item .ops{display:flex;gap:6px}
+@media(max-width:640px){
+  .item{grid-template-columns:1fr auto;grid-template-areas:"a b" "c c"}
+  .item .nm{grid-area:a}.item .amt{grid-area:b}.item .ops{grid-area:c;justify-content:flex-end}
+}
+
+/* ── audit cards ────────────────────────────────────────── */
+.audit{border:1px solid var(--line);border-radius:14px;padding:16px;background:#121821}
+.audit.hi{border-color:#4d3a22;background:linear-gradient(180deg,#1d1710,#121821)}
+.audit .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.audit .ttl{font-weight:700;font-size:14.5px}
+.audit .why{font-size:13px;color:#c9c2b3;line-height:1.6}
+.audit .why b{color:var(--gold2)}
+.audit .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.saving{color:var(--green);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px;line-height:1.7}
+
+/* ── tables / priority ──────────────────────────────────── */
+.prow{display:grid;grid-template-columns:38px 1fr 110px 84px 160px;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#121821;margin-bottom:8px}
+.prow .rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#1d2634;color:var(--gold2);border:1px solid #2c3a4d}
+.prow .save{font-weight:700;color:var(--green);text-align:right;font-size:14px}
+.prow .save small{font-weight:400;color:var(--dim);font-size:11px;display:inline}
+.prow .ops{justify-self:end;display:flex;gap:6px}
+@media(max-width:860px){.prow{grid-template-columns:34px 1fr auto;grid-template-areas:"r t s" "r e o"}}
+@media(max-width:860px){.prow .rank{grid-area:r}.prow .pt{grid-area:t}.prow .save{grid-area:s;text-align:right}.prow .pops{grid-area:e}.prow .ops{grid-area:o}}
+@media(max-width:640px){
+  .prow{grid-template-columns:1fr;grid-template-areas:"t" "s" "o";row-gap:7px}
+  .prow .rank{display:none}
+  .prow .save{text-align:left}
+  .prow .pops{display:none}
+  .prow .ops{grid-area:o;justify-self:start}
+  .prow .rank{width:24px;height:24px;font-size:12px}
+}
+
+/* ── checklist ──────────────────────────────────────────── */
+.cl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #232c38}
+.cl:last-child{border-bottom:0}
+.cl input{margin-top:3px;accent-color:#D7B46A;width:16px;height:16px;flex:0 0 auto}
+.cl .t{font-size:13.5px;line-height:1.55}
+.cl .s{font-size:11.5px;color:var(--dim);margin-top:2px}
+.cl.done .t{text-decoration:line-through;color:var(--dim)}
+
+/* ── months ─────────────────────────────────────────────── */
+.mrow{display:grid;grid-template-columns:64px 1fr 120px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #1c242f}
+.mrow:last-child{border-bottom:0}
+.mrow .m{font-size:13px;color:var(--muted)}
+.bar{height:9px;border-radius:6px;background:#1b2431;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#D7B46A,#F0D9A8)}
+.mrow .v{text-align:right;font-weight:700;font-size:14px}
+.mrow .v small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+@media(max-width:560px){.mrow{grid-template-columns:56px 1fr 96px;gap:8px}}
+
+/* ── modal ──────────────────────────────────────────────── */
+.scrim{position:fixed;inset:0;background:rgba(4,6,9,.72);backdrop-filter:blur(3px);display:none;z-index:80;padding:20px;overflow:auto}
+.scrim.on{display:block}
+.modal{max-width:560px;margin:60px auto;background:linear-gradient(180deg,#18202b,#111720);border:1px solid #2b3646;border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{margin-bottom:2px}
+.modal .close{position:absolute;right:0;top:0}
+.script{background:#0C1017;border:1px solid #263041;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:#ded8c8}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#1d2634;border:1px solid #34435a;color:var(--text);padding:11px 16px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:var(--shadow)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* footer note */
+.note{font-size:12px;color:var(--dim);line-height:1.7;margin-top:22px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:13px;border:1px solid #3a3320;background:linear-gradient(180deg,#1c1810,#141821);margin-bottom:16px}
+.banner .b-ic{color:var(--gold2);font-size:16px;line-height:1.2}
+.banner .b-tx{font-size:13px;color:#cfc8b8;line-height:1.6}
+.banner .b-tx b{color:var(--gold2)}
+
+/* report / print */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  header.top,.tabs,.topact,#toast,.scrim,main{display:none !important}
+  #print{display:block;padding:0}
+  .p-title{font-size:20px;font-weight:700;margin:0 0 4px}
+  .p-sub{color:#555;font-size:11px;margin-bottom:18px}
+  .p-card{border:1px solid #ccc;border-radius:8px;padding:12px;margin-bottom:12px;page-break-inside:avoid}
+  .p-kv{display:flex;justify-content:space-between;border-bottom:1px dotted #ddd;padding:5px 0;font-size:12px}
+  .p-kv b{font-weight:700}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   고정비 감사 · 화면 테마 스위처 (기존 레이아웃 그대로, 색·질감만)
+   다크(기본) / 화이트 페이퍼 / 클린 민트 / 웜 아이보리
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 상단 테마 스위치 ──────────────────────────────────────── */
+.tsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel);flex:0 0 auto}
+.tsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:999px;padding:5px 9px;font-size:11.5px;color:var(--muted);white-space:nowrap;line-height:1}
+.tsw button i{width:11px;height:11px;border-radius:50%;display:block;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.18) inset}
+.tsw button:hover{color:var(--text)}
+.tsw button.on{background:var(--gold);color:#171206;font-weight:700}
+.tsw button.on i{box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
+.tsw .lb{display:inline}
+@media(max-width:1080px){.tsw .lb{display:none}.tsw button{padding:6px}}
+@media(max-width:560px){.tsw{gap:1px;padding:2px}.tsw button{padding:5px}.tsw button i{width:10px;height:10px}}
+
+/* ══════════════════════════════════════════════════════════════
+   공통: 밝은 테마용 컴포넌트 매핑 (구조·간격은 그대로)
+   ══════════════════════════════════════════════════════════════ */
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]){--shadow:0 16px 34px -28px rgba(35,28,16,.45)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) header.top{background:var(--hdr);border-bottom:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .tabs{border-bottom:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .tsw{background:var(--panel2)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .card{background:var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .stat{background:var(--statbg);border:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .btn{background:var(--btnbg);border:1px solid var(--line);color:var(--text)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .btn:hover{background:var(--btnhover);border-color:var(--gold)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .btn.ghost{background:transparent}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,#fff);background:transparent}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) input[type=text],
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) input[type=number],
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) input[type=date],
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) select,
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) textarea{background:var(--inputbg);border:1px solid var(--line);color:var(--text)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) input::placeholder,
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) textarea::placeholder{color:var(--dim)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) input:focus,
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) select:focus{border-color:var(--gold)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .item{background:var(--itemBg);border:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .audit{background:var(--itemBg);border:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .audit.hi{background:var(--hilitebg);border-color:color-mix(in srgb,var(--gold) 45%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .audit .why{color:var(--why)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .prow{background:var(--itemBg);border:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .prow .rank{background:var(--rankbg);border:1px solid var(--line);color:var(--gold2)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .cl{border-bottom:1px dashed var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .cl input{accent-color:var(--gold)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .mrow{border-bottom:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .bar{background:var(--barbg)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .modal{background:var(--panel2);border:1px solid var(--line);box-shadow:0 30px 70px -34px rgba(30,24,12,.55)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .script{background:var(--scriptbg);border:1px solid var(--line);color:var(--text)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .scrim{background:rgba(28,22,12,.45)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) #toast{background:var(--toastbg);border-color:var(--toastbd);color:var(--toasttx)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .banner{background:var(--itemBg);border:1px solid var(--line)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .banner .b-tx{color:var(--why)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip{background:transparent;border:1px solid var(--line);color:var(--muted)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.sub{color:color-mix(in srgb,var(--sub) 58%,#101010);border-color:color-mix(in srgb,var(--sub) 40%,#fff);background:color-mix(in srgb,var(--sub) 13%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.tel{color:color-mix(in srgb,var(--tel) 58%,#101010);border-color:color-mix(in srgb,var(--tel) 40%,#fff);background:color-mix(in srgb,var(--tel) 13%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.ins{color:color-mix(in srgb,var(--ins) 58%,#101010);border-color:color-mix(in srgb,var(--ins) 40%,#fff);background:color-mix(in srgb,var(--ins) 13%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.loan{color:color-mix(in srgb,var(--loan) 58%,#101010);border-color:color-mix(in srgb,var(--loan) 42%,#fff);background:color-mix(in srgb,var(--loan) 15%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.trans{color:color-mix(in srgb,var(--trans) 50%,#101010);border-color:color-mix(in srgb,var(--trans) 45%,#fff);background:color-mix(in srgb,var(--trans) 16%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.home{color:color-mix(in srgb,var(--home) 55%,#101010);border-color:color-mix(in srgb,var(--home) 40%,#fff);background:color-mix(in srgb,var(--home) 13%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.edu{color:color-mix(in srgb,var(--edu) 50%,#101010);border-color:color-mix(in srgb,var(--edu) 45%,#fff);background:color-mix(in srgb,var(--edu) 16%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.etc{color:color-mix(in srgb,var(--etc) 55%,#101010);border-color:var(--line);background:color-mix(in srgb,var(--etc) 12%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,#fff);background:color-mix(in srgb,var(--amber) 12%,#fff)}
+html:is([data-theme="paper"],[data-theme="mint"],[data-theme="ivory"]) .chip.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,#fff);background:color-mix(in srgb,var(--green) 12%,#fff)}
+
+/* ══════════════════════════════════════════════════════════════
+   1) 🌙 다크 나이트 — 기존 다크 톤 (기본값)
+   ══════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .tsw button.on{background:var(--gold);color:#171206}
+
+/* ══════════════════════════════════════════════════════════════
+   2) 🤍 화이트 페이퍼 — 순백 지면, 잉크 텍스트, 얇은 헤어라인
+   ══════════════════════════════════════════════════════════════ */
+html[data-theme="paper"]{
+  color-scheme:light;
+  --ink:#F4F3F0; --panel:#FFFFFF; --panel2:#FFFFFF; --line:#E2DFD7;
+  --text:#1B1A17; --muted:#63605A; --dim:#8B8780;
+  --gold:#B98F3C; --gold2:#6E5320; --green:#1F8A63; --amber:#9A6B12; --red:#B2432F;
+  --sub:#4C6E9E; --tel:#7E5AA0; --ins:#B0604F; --loan:#3F8578; --trans:#8A742E; --home:#4A6B9E; --edu:#5F7D34; --etc:#6B7076;
+  --hdr:rgba(255,255,255,.92); --statbg:#FBFAF7; --itemBg:#FDFCFA; --hilitebg:#FAF5EC;
+  --inputbg:#FFFFFF; --btnbg:#F6F4EF; --btnhover:#EFECE4; --rankbg:#F1EEE7;
+  --barbg:#EDEAE2; --scriptbg:#F8F7F3; --why:#4A4740;
+  --toastbg:#1B1A17; --toastbd:#1B1A17; --toasttx:#F7F6F2;
+}
+html[data-theme="paper"] body{background:#F4F3F0;background-image:none;color:var(--text)}
+html[data-theme="paper"] ::selection{background:#B98F3C33}
+html[data-theme="paper"] .mark{background:#1B1A17;border-color:#1B1A17}
+html[data-theme="paper"] .mark::after{border-color:#EBD49B;box-shadow:none}
+html[data-theme="paper"] .btn.primary{background:#1B1A17;border-color:#1B1A17;color:#F7F6F2}
+html[data-theme="paper"] .btn.primary:hover{background:#332F28;filter:none}
+
+/* ══════════════════════════════════════════════════════════════
+   3) 🌿 클린 민트 — 순백 바탕, 민트 액센트, 부드러운 그림자
+   ══════════════════════════════════════════════════════════════ */
+html[data-theme="mint"]{
+  color-scheme:light;
+  --ink:#F3F9F7; --panel:#FFFFFF; --panel2:#FFFFFF; --line:#E1EDE9;
+  --text:#0E211D; --muted:#59706B; --dim:#87A09A;
+  --gold:#0FB98A; --gold2:#0A8F6B; --green:#0FA47E; --amber:#C08418; --red:#DE564B;
+  --sub:#2F76D0; --tel:#7A52C4; --ins:#CB5B49; --loan:#159C82; --trans:#A2842A; --home:#3B6FBE; --edu:#5C8A2A; --etc:#5F7280;
+  --hdr:rgba(255,255,255,.95); --statbg:#F2FBF8; --itemBg:#FFFFFF; --hilitebg:#EEFBF7;
+  --inputbg:#F8FBFA; --btnbg:#F4FAF8; --btnhover:#EAF6F2; --rankbg:#E9F9F3;
+  --barbg:#EAF4F1; --scriptbg:#F6FAF9; --why:#3F5854;
+  --toastbg:#0E211D; --toastbd:#0E211D; --toasttx:#FFFFFF;
+}
+html[data-theme="mint"] body{
+  background:#F3F9F7;
+  background-image:radial-gradient(760px 420px at 100% -8%, rgba(15,185,138,.10), transparent 60%),
+                   radial-gradient(560px 340px at -6% 8%, rgba(47,118,208,.07), transparent 62%);
+  color:var(--text);
+}
+html[data-theme="mint"] ::selection{background:#0FB98A33}
+html[data-theme="mint"] .mark{background:linear-gradient(150deg,#19C9A0,#0A8F6B);border-color:#0A8F6B;box-shadow:none}
+html[data-theme="mint"] .mark::after{border-color:rgba(255,255,255,.9);box-shadow:none}
+html[data-theme="mint"] .tab.on{color:var(--gold2);border-bottom-color:var(--gold)}
+html[data-theme="mint"] .btn.primary{background:linear-gradient(180deg,#16C79B,#0AA47C);border-color:#0AA47C;color:#fff}
+html[data-theme="mint"] .btn.primary:hover{filter:brightness(1.05)}
+html[data-theme="mint"] .tsw button.on{background:var(--gold);color:#fff}
+html[data-theme="mint"] .bar i{background:linear-gradient(90deg,#0FB98A,#5BD9B6)}
+html[data-theme="mint"] #stats .stat:first-child{background:linear-gradient(160deg,#12C097,#0A9474);border-color:#0A9474}
+html[data-theme="mint"] #stats .stat:first-child .k,
+html[data-theme="mint"] #stats .stat:first-child .u{color:rgba(255,255,255,.82)}
+html[data-theme="mint"] #stats .stat:first-child .v{color:#fff}
+
+/* ══════════════════════════════════════════════════════════════
+   4) 📜 웜 아이보리 — 따뜻한 지류 톤, 브론즈 액센트
+   ══════════════════════════════════════════════════════════════ */
+html[data-theme="ivory"]{
+  color-scheme:light;
+  --ink:#F5EFE2; --panel:#FDFAF1; --panel2:#FDFAF1; --line:#E3D8C2;
+  --text:#2A2419; --muted:#6B6151; --dim:#938872;
+  --gold:#A87B3A; --gold2:#7A5620; --green:#2F7D5B; --amber:#9A6B12; --red:#A8422F;
+  --sub:#54688C; --tel:#7A5C8C; --ins:#A45C4C; --loan:#3F7C70; --trans:#87702C; --home:#4C6892; --edu:#61772F; --etc:#6E6A60;
+  --hdr:rgba(250,244,232,.94); --statbg:#FBF5E9; --itemBg:#FEFBF4; --hilitebg:#FAF3E3;
+  --inputbg:#FEFCF6; --btnbg:#F8F2E6; --btnhover:#F2EADA; --rankbg:#F3ECDC;
+  --barbg:#EDE4D2; --scriptbg:#F9F3E7; --why:#4E4738;
+  --toastbg:#2A2419; --toastbd:#2A2419; --toasttx:#FBF6EA;
+}
+html[data-theme="ivory"] body{
+  background:#F5EFE2;
+  background-image:radial-gradient(820px 460px at 12% -10%, rgba(168,123,58,.10), transparent 62%),
+                   radial-gradient(680px 400px at 100% 2%, rgba(122,86,32,.07), transparent 60%);
+  color:var(--text);
+}
+html[data-theme="ivory"] ::selection{background:#A87B3A33}
+html[data-theme="ivory"] .mark{background:#2A2419;border-color:#2A2419}
+html[data-theme="ivory"] .mark::after{border-color:#EBD49B;box-shadow:none}
+html[data-theme="ivory"] .btn.primary{background:linear-gradient(180deg,#C9A25F,#A87B3A);border-color:#96692C;color:#241B0C}
+html[data-theme="ivory"] .tsw button.on{background:var(--gold);color:#241B0C}
+html[data-theme="ivory"] .bar i{background:linear-gradient(90deg,#A87B3A,#D3B075)}
+
+/* ── 인쇄는 테마와 무관하게 흰 종이 ─────────────────────────── */
+@media print{html[data-theme] body{background:#fff !important;color:#111 !important}}
+
+/* ── 무료 체험판 ─────────────────────────────────────────── */
+a.btn{text-decoration:none}
+.freebar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:16px 0 4px;padding:12px 15px;
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel));font-size:13px;line-height:1.5;color:var(--text)}
+.freebar .fb-t{min-width:0}
+@media(max-width:720px){.freetag{display:none}}
+.freebar b{color:var(--gold2);margin-right:8px}
+.freebar span{color:var(--muted)}
+.freebar a{white-space:nowrap;flex:0 0 auto}
+.freetag{font-size:11px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid #4a3f22;background:#1b1710;color:var(--gold2);white-space:nowrap}
+@media(max-width:560px){.freebar{font-size:12.5px;padding:11px 12px}.freebar a{width:100%;justify-content:center}}
+.upglist{display:grid;gap:7px;font-size:13.5px;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--panel)}
+.upgprice{font-size:25px;font-weight:700;color:var(--gold2);margin-top:14px;letter-spacing:-.01em}
+.upgprice small{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><div class="mark"></div><div><b>고정비 감사</b><span>DAILYKIT · FREE</span></div></div>
+      <span class="freetag">무료 체험판 · 3개까지</span>
+      <div class="spacer"></div>
+      <div class="topact">
+        <a class="btn sm primary" href="https://litt.ly/agudwns779_/sale/8CrkJ81" target="_blank" rel="noopener"><span class="full">전체판 보기</span><span class="mini">전체판</span></a>
+        <button class="btn sm ghost" id="btnHelp"><span class="full">사용 안내</span><span class="mini">안내</span></button>
+        <button class="btn sm" id="btnSave">저장</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-v="summary">요약</button>
+      <button class="tab" data-v="items">고정비 등록</button>
+      <button class="tab" data-v="audit">자동 진단</button>
+      <button class="tab" data-v="act">실행</button>
+      <button class="tab" data-v="year">12개월</button>
+      <button class="tab" data-v="report">리포트</button>
+      <button class="tab" data-v="backup">저장·복원</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<div class="freebar"><div class="fb-t"><b>무료 체험판</b><span>고정비 3개까지 등록해 진단·실행·12개월 그래프·리포트까지 그대로 써볼 수 있습니다. 4번째 항목부터는 전체판(29,000원)에서 이어집니다.</span></div><a class="btn sm primary" href="https://litt.ly/agudwns779_/sale/8CrkJ81" target="_blank" rel="noopener">전체판 29,000원</a></div>
+
+<!-- ── 요약 ─────────────────────────────────────────── -->
+<section class="view on" id="v-summary">
+  <h1>이번 달, 어디로 돈이 나가는지<br>한 화면에 모았습니다</h1>
+  <p class="lead">항목을 등록하면 월·연 금액이 자동으로 환산되고, 진단에서 줄일 수 있는 곳과 할 일 순서가 나옵니다. 모두 내 기기에만 저장됩니다.</p>
+  <div class="grid g4" id="stats"></div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><h2>지금 할 일</h2><div class="help" style="margin:0">진단에서 뽑힌 것 중 절약액이 큰 순서입니다.</div></div>
+      <button class="btn sm" data-go="audit">진단 열기</button>
+    </div>
+    <div id="topActions" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>카테고리별 월 지출</h2>
+    <div id="cats" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ── 등록 ─────────────────────────────────────────── -->
+<section class="view" id="v-items">
+  <h1>고정비 등록</h1>
+  <p class="lead">카드·통장 자동결제 내역을 보며 하나씩 옮겨 적으면 됩니다. 금액은 '월' 또는 '연' 중 편한 쪽으로 넣으세요.</p>
+  <div class="card">
+    <h2 id="formTitle">항목 추가</h2>
+    <form id="frm" autocomplete="off">
+      <input type="hidden" id="fid">
+      <div class="grid g3" style="margin-top:10px">
+        <div><label class="f">이름</label><input type="text" id="fname" placeholder="예: 영상 구독, 휴대폰 요금" maxlength="40" required></div>
+        <div><label class="f">분류</label><select id="fcat"></select></div>
+        <div><label class="f">금액</label><input type="number" id="famt" placeholder="0" min="0" step="100" inputmode="numeric" required></div>
+        <div><label class="f">결제 주기</label><select id="fcycle"><option value="m">매월</option><option value="y">매년</option></select></div>
+        <div><label class="f">결제일 (선택)</label><input type="number" id="fday" min="1" max="31" placeholder="예: 15" inputmode="numeric"></div>
+        <div><label class="f">사용 빈도</label><select id="fusage">
+          <option value="high">자주 씀</option><option value="mid">가끔 씀</option><option value="low">거의 안 씀</option><option value="none">전혀 안 씀</option>
+        </select></div>
+        <div><label class="f">갱신·약정 종료일 (선택)</label><input type="date" id="fend"></div>
+        <div style="grid-column:span 2"><label class="f">메모 (선택)</label><input type="text" id="fmemo" placeholder="예: 가족 결합, 3개월 할인 종료" maxlength="60"></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" type="submit" id="fsubmit">등록</button>
+        <button class="btn ghost" type="button" id="fcancel" style="display:none">취소</button>
+        <button class="btn" type="button" id="fdemo">예시로 채워보기</button>
+      </div>
+      <div class="help">'예시로 채워보기'는 화면을 보기 위한 샘플입니다. 실제 금액을 넣을 때는 지우고 등록하세요. 무료 체험판은 <b>3개까지</b> 등록되고, 4번째를 넣으면 전체판 안내가 나옵니다.</div>
+    </form>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2>등록된 고정비 <span id="cnt" class="chip">0개</span></h2>
+      <div class="row"><button class="btn sm" id="btnCsv">표(CSV)로 저장</button></div>
+    </div>
+    <div class="list" id="itemList" style="margin-top:13px"></div>
+  </div>
+</section>
+
+<!-- ── 진단 ─────────────────────────────────────────── -->
+<section class="view" id="v-audit">
+  <h1>자동 진단</h1>
+  <p class="lead">입력한 값만으로 판정합니다. 확정할 수 없는 항목은 금액을 만들지 않고 '확인 필요'로만 표시합니다.</p>
+  <div class="grid g3" id="auditStats" style="margin-bottom:16px"></div>
+  <div class="list" id="auditList"></div>
+</section>
+
+<!-- ── 실행 ─────────────────────────────────────────── -->
+<section class="view" id="v-act">
+  <h1>실행</h1>
+  <p class="lead">절약액이 큰 순서로 정리했습니다. 문의 스크립트를 복사해 전화·채팅에 그대로 붙여 넣으세요.</p>
+  <div class="card">
+    <h2>우선순위</h2>
+    <div id="prio" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>점검 목록</h2>
+    <div class="help" style="margin:0 0 10px">분류별로 확인할 곳을 적어 두었습니다. 해당되는 것만 체크하세요.</div>
+    <div id="checklist"></div>
+  </div>
+</section>
+
+<!-- ── 12개월 ───────────────────────────────────────── -->
+<section class="view" id="v-year">
+  <h1>12개월 추적</h1>
+  <p class="lead">해지를 '이번 달부터 빠짐'으로 표시하면 그 달부터 줄어든 금액이 반영됩니다.</p>
+  <div class="grid g3" id="yearStats" style="margin-bottom:16px"></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2>월별 고정비</h2>
+      <div class="help" style="margin:0">막대는 그 달의 고정비 합계입니다.</div>
+    </div>
+    <div id="months" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ── 리포트 ───────────────────────────────────────── -->
+<section class="view" id="v-report">
+  <h1>인쇄 리포트</h1>
+  <p class="lead">이번 감사 결과를 한 장으로 정리합니다. 인쇄 창에서 'PDF로 저장'을 고르면 파일로 남습니다.</p>
+  <div class="card">
+    <div class="row"><button class="btn primary" id="btnPrint">리포트 열기·인쇄</button><button class="btn" id="btnPrintSave">PDF로 저장 안내</button></div>
+    <div class="help">브라우저 인쇄 창에서 대상를 'PDF로 저장'으로 바꾸면 됩니다. 표지·요약·진단·실행·12개월 표가 함께 나옵니다.</div>
+  </div>
+  <div class="card" id="reportPrev"></div>
+</section>
+
+<!-- ── 백업 ─────────────────────────────────────────── -->
+<section class="view" id="v-backup">
+  <h1>저장·복원</h1>
+  <p class="lead">입력한 내용은 이 브라우저에 자동 저장됩니다. 기기를 바꾸거나 브라우저를 지울 때는 아래 파일로 남겨 두세요.</p>
+  <div class="card">
+    <h3>파일로 저장</h3>
+    <p class="help">사람이 읽을 수 있는 .txt 파일로 저장합니다. 맨 아래 복원용 블록까지 함께 담깁니다.</p>
+    <div class="row"><button class="btn primary" id="btnExport">저장하기(파일)</button><button class="btn" id="btnCsv2">표(CSV)로 저장</button></div>
+  </div>
+  <div class="card">
+    <h3>파일에서 복원</h3>
+    <p class="help">위에서 저장한 .txt 파일을 그대로 올리면 됩니다.</p>
+    <div class="row"><input type="file" id="fileIn" accept=".txt,text/plain" style="max-width:340px"></div>
+  </div>
+  <div class="card">
+    <h3>전체 지우기</h3>
+    <p class="help">이 브라우저에 저장된 입력을 모두 지웁니다. 되돌릴 수 없습니다.</p>
+    <button class="btn danger" id="btnReset">모두 지우기</button>
+  </div>
+</section>
+
+<p class="note">무료 체험판은 고정비 3개까지 등록됩니다. 개수 제한 없이 쓰려면 <a href="https://litt.ly/agudwns779_/sale/8CrkJ81" target="_blank" rel="noopener">전체판(29,000원)</a>을 사용하세요.<br>이 도구는 사용자가 입력한 금액을 더하고 비교하는 계산 도구입니다. 상품·금융상품의 가입·해지·금리·세무 판단을 대신하지 않으며, 실제 조건은 각 사업자와 계약서로 확인하세요. 입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+</div>
+</main>
+
+<div id="print"></div>
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ── 데이터 ─────────────────────────────────────────── */
+const CATS={sub:['구독','sub'],tel:['통신','tel'],ins:['보험','ins'],loan:['대출','loan'],trans:['교통','trans'],home:['주거','home'],edu:['교육','edu'],etc:['기타','etc']};
+const EFF={sub:'쉬움',tel:'보통',ins:'어려움',loan:'어려움',trans:'보통',home:'보통',edu:'보통',etc:'보통'};
+const KEY='dk-fixedcost-v1';
+const FREE_MAX=3;
+const UPGRADE_URL='https://litt.ly/agudwns779_/sale/8CrkJ81';
+function showUpgrade(){
+  openModal(`<h2>무료 체험판은 고정비 3개까지입니다</h2>
+  <p class="help" style="margin-bottom:12px">3개까지는 등록·월·연 환산·자동 진단·12개월 그래프·인쇄 리포트까지 그대로 쓸 수 있습니다. 4번째 항목부터는 전체판에서 이어집니다.</p>
+  <div class="upglist"><div>· 고정비 개수 제한 없음 — 구독·통신·보험·대출·교통·주거·교육·기타 전부</div><div>· 같은 분류 중복·전혀 안 씀·갱신 임박·고액 자동 진단</div><div>· 절약액 순 실행 순서와 문의 문구, 12개월 추적, 인쇄 리포트</div></div>
+  <div class="upgprice">29,000원<small>1회 결제 · 추가 결제 없음</small></div>
+  <div class="row" style="margin-top:14px"><a class="btn primary" href="${UPGRADE_URL}" target="_blank" rel="noopener">전체판 받으러 가기</a><button class="btn ghost" data-close="1">체험 계속하기</button></div>
+  <div class="help" style="margin-top:10px">지금 등록한 3개는 그대로 남습니다. 전체판은 결제 후 HTML 파일 1개로 바로 받습니다.</div>`);
+}
+let S={items:[],cl:{},memo:{}};
+let seq=1;
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const mAmt=it=>it.cycle==='y'?it.amt/12:it.amt;
+const yAmt=it=>it.cycle==='y'?it.amt:it.amt*12;
+const ymOf=(o)=>{const [y,m]=o.split('-').map(Number);return y*12+(m-1)};
+const ymStr=(i)=>`${Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}`;
+const thisYM=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};
+const dday=it=>{ if(!it.end) return null; const t=new Date(it.end+'T00:00:00'); const n=new Date(); n.setHours(0,0,0,0); return Math.round((t-n)/86400000); };
+const isActive=(it,ym)=>!it.done||ym<it.done;
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
+function save(silent){try{localStorage.setItem(KEY,JSON.stringify(S));if(!silent)toast('저장했습니다')}catch(e){toast('저장 공간이 부족합니다')}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={items:o.items||[],cl:o.cl||{},memo:o.memo||{}};seq=Math.max(1,...S.items.map(i=>i.id+1))}}catch(e){}}
+
+/* ── 탭 ─────────────────────────────────────────────── */
+function go(v){
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo({top:0,behavior:'instant'});
+  if(v==='summary')renderSummary();
+  if(v==='audit')renderAudit();
+  if(v==='act')renderAct();
+  if(v==='year')renderYear();
+  if(v==='report')renderReport();
+  if(v==='items')renderItems();
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.v)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* ── 요약 ───────────────────────────────────────────── */
+function totals(){
+  const act=S.items.filter(i=>!i.done);
+  const m=act.reduce((a,i)=>a+mAmt(i),0);
+  const cand=diagnose().reduce((a,d)=>a+d.amount,0);
+  return {count:act.length,m,y:m*12,cand,candY:cand*12};
+}
+function renderSummary(){
+  const t=totals();
+  $('#stats').innerHTML=[
+    ['월 고정비',won(t.m)+'<span class="u">원</span>',''],
+    ['연 고정비',won(t.y)+'<span class="u">원</span>','small'],
+    ['줄일 수 있는 후보 (월)',won(t.cand)+'<span class="u">원</span>','green'],
+    ['후보 (연)',won(t.candY)+'<span class="u">원</span>','gold small']
+  ].map(([k,v,c])=>`<div class="stat ${c}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  const ds=diagnose().filter(d=>d.amount>0).sort((a,b)=>b.amount-a.amount).slice(0,3);
+  $('#topActions').innerHTML= ds.length?ds.map(d=>`<div class="prow"><div class="rank">!</div><div class="pt"><div class="nm">${esc(d.title)}</div><div class="help" style="margin:2px 0 0">${d.why}</div></div><div class="save">${d.amount?'+'+won(d.amount)+'원':''}</div><div></div><div class="ops"><button class="btn sm" data-script="${d.itemId||''}">문의 문구</button></div></div>`).join('')
+    :`<div class="empty">아직 진단할 항목이 없습니다.<br>‘고정비 등록’에서 3개만 넣어보면 바로 결과가 나옵니다.</div>`;
+
+  const by={};S.items.filter(i=>!i.done).forEach(i=>by[i.cat]=(by[i.cat]||0)+mAmt(i));
+  const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...arr.map(a=>a[1]));
+  $('#cats').innerHTML=arr.length?arr.map(([c,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${CATS[c][0]}</span><b>${won(v)}원</b></div>
+      <div class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></div>
+    </div>`).join(''):`<div class="empty">등록된 항목이 없습니다.</div>`;
+}
+
+/* ── 등록 ───────────────────────────────────────────── */
+$('#fcat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+function renderItems(){
+  const catCount={};S.items.filter(i=>!i.done).forEach(i=>catCount[i.cat]=(catCount[i.cat]||0)+1);
+  $('#cnt').textContent=S.items.length+'개 / 무료 '+FREE_MAX+'개';
+  $('#itemList').innerHTML=S.items.length?S.items.map(i=>`
+    <div class="item">
+      <div>
+        <div class="nm">${esc(i.name)} <span class="chip ${CATS[i.cat][1]}">${CATS[i.cat][0]}</span>${i.done?'<span class="chip ok">해지 반영</span>':''}</div>
+        <div class="sub">${i.cycle==='y'?'연 '+won(i.amt)+'원':'월 '+won(i.amt)+'원'}${i.day?' · '+i.day+'일':' '}${usageTxt(i.usage)}${i.end?' · 만료 '+i.end+'('+ddTxt(i)+')':''}${i.memo?' · '+esc(i.memo):''}</div>
+      </div>
+      <div class="amt">${won(mAmt(i))}원<small>월 환산</small></div>
+      <div class="ops">
+        ${catCount[i.cat]>1?`<button class="btn sm ${i.keep?'primary':'ghost'}" data-keep="${i.id}">${i.keep?'대표 ✓':'대표'}</button>`:''}
+        <button class="btn sm" data-edit="${i.id}">수정</button>
+        <button class="btn sm ${i.done?'':'ghost'}" data-done="${i.id}">${i.done?'되돌리기':'해지'}</button>
+        <button class="btn sm ghost" data-del="${i.id}">삭제</button>
+      </div>
+    </div>`).join(''):`<div class="empty">아직 없습니다.<br>구독·통신비부터 3개만 넣어 보세요.</div>`;
+}
+const usageTxt=u=>({high:' · 자주 씀',mid:' · 가끔 씀',low:' · 거의 안 씀',none:' · 전혀 안 씀'})[u]||'';
+function ddTxt(i){const d=dday(i);if(d===null)return'';return d<0?`${-d}일 지남`:d===0?'오늘':`${d}일 남음`}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#frm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=+$('#fid').value||0;
+  const it={id:id||seq++,name:$('#fname').value.trim(),cat:$('#fcat').value,amt:+$('#famt').value||0,cycle:$('#fcycle').value,
+    day:+$('#fday').value||null,usage:$('#fusage').value,end:$('#fend').value||null,memo:$('#fmemo').value.trim(),done:null};
+  if(!it.name||it.amt<=0){toast('이름과 금액을 입력하세요');return}
+  if(!id&&S.items.length>=FREE_MAX){showUpgrade();return}
+  if(id){const o=S.items.find(x=>x.id===id);Object.assign(o,it,{done:o.done})}else{S.items.push(it)}
+  save(true);resetForm();renderItems();renderSummary();toast(id?'수정했습니다':'등록했습니다');
+});
+function resetForm(){$('#fid').value='';$('#fname').value='';$('#famt').value='';$('#fday').value='';$('#fend').value='';$('#fmemo').value='';$('#fusage').value='high';$('#fcycle').value='m';$('#formTitle').textContent='항목 추가';$('#fsubmit').textContent='등록';$('#fcancel').style.display='none'}
+$('#fcancel').onclick=resetForm;
+
+$('#itemList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit){const i=S.items.find(x=>x.id==b.dataset.edit);
+    $('#fid').value=i.id;$('#fname').value=i.name;$('#fcat').value=i.cat;$('#famt').value=i.amt;$('#fcycle').value=i.cycle;$('#fday').value=i.day||'';$('#fusage').value=i.usage;$('#fend').value=i.end||'';$('#fmemo').value=i.memo||'';
+    $('#formTitle').textContent='항목 수정';$('#fsubmit').textContent='수정 저장';$('#fcancel').style.display='';window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.dataset.keep){const i=S.items.find(x=>x.id==b.dataset.keep);
+    S.items.filter(x=>x.cat===i.cat&&x!==i).forEach(x=>x.keep=false);i.keep=!i.keep;save(true);renderItems();renderSummary();toast('남길 항목으로 지정했습니다');}
+  if(b.dataset.done){const i=S.items.find(x=>x.id==b.dataset.done);
+    if(i.done){i.done=null;toast('해지를 되돌렸습니다')}
+    else{i.done=thisYM();toast('이번 달부터 빠지는 것으로 표시했습니다')}
+    save(true);renderItems();renderSummary();}
+  if(b.dataset.del){const i=S.items.find(x=>x.id==b.dataset.del);
+    if(confirm('"'+(i?i.name:'')+'" 항목을 삭제할까요?')){S.items=S.items.filter(x=>x.id!=b.dataset.del);save(true);renderItems();renderSummary();toast('삭제했습니다')}}
+});
+
+const DEMO=[['영상 스트리밍','sub',13500,'m','high',''],['음악 구독','sub',7900,'m','low',''],['휴대폰 요금','tel',66000,'m','high',''],['인터넷+TV','tel',38500,'m','high',''],['자동차 보험','ins',780000,'y','high',''],['헬스장','etc',89000,'m','none','3개월 끊어 이용'],['정기배송','etc',24900,'m','mid','']];
+$('#fdemo').onclick=()=>{const room=Math.max(0,FREE_MAX-S.items.length);if(!room){showUpgrade();return}const nx=ymStr(ymOf(thisYM())+1);const pick=[DEMO[0],DEMO[1],DEMO[5]].slice(0,room);pick.forEach((d,n)=>S.items.push({id:seq++,name:d[0],cat:d[1],amt:d[2],cycle:d[3],day:null,usage:d[4],end:n===1?nx:null,memo:d[5],done:d[0]==='정기배송'?nx:null}));save(true);renderItems();renderSummary();toast(room<DEMO.length?('무료 체험판은 3개까지 — 예시 '+room+'건을 넣었습니다'):('예시 '+room+'건을 넣었습니다'))};
+
+/* ── 진단 ───────────────────────────────────────────── */
+function diagnose(){
+  const out=[]; const counted=new Map();
+  const act=S.items.filter(i=>!i.done);
+  // 1) 같은 분류 중복
+  Object.keys(CATS).forEach(c=>{
+    const g=act.filter(i=>i.cat===c);
+    if(g.length>=2){
+      const keep=g.find(i=>i.keep)||g.slice().sort((a,b)=>({high:0,mid:1,low:2,none:3}[a.usage]-{high:0,mid:1,low:2,none:3}[b.usage])||mAmt(b)-mAmt(a))[0];
+      const others=g.filter(i=>i!==keep);
+      others.forEach(i=>counted.set(i.id,mAmt(i)));
+      const amt=others.reduce((a,i)=>a+mAmt(i),0);
+      out.push({type:'dup',title:`${CATS[c][0]} ${g.length}개가 겹칩니다`,itemId:keep.id,amount:amt,
+        why:`${g.map(i=>i.name).join(', ')} 중 <b>${esc(keep.name)}</b>만 남기면 월 ${won(amt)}원이 줄어듭니다. 다른 항목을 남기려면 등록 화면에서 ‘대표’를 누르세요.`,ids:others.map(i=>i.id)});
+    }
+  });
+  // 2) 전혀 안 씀 / 거의 안 씀
+  act.forEach(i=>{
+    if(i.usage==='none'){
+      if(counted.has(i.id))return;            // 중복 판정에서 이미 셈
+      counted.set(i.id,mAmt(i));
+      out.push({type:'none',title:`${i.name} — 전혀 안 씀`,itemId:i.id,amount:mAmt(i),why:`사용 빈도를 ‘전혀 안 씀’으로 적은 항목입니다. 해지하면 월 ${won(mAmt(i))}원, 연 ${won(yAmt(i))}원이 남습니다.`,ids:[i.id]});
+    } else if(i.usage==='low'){
+      out.push({type:'low',title:`${i.name} — 거의 안 씀`,itemId:i.id,amount:0,why:`줄일 수 있는지 확인이 필요합니다. 아래에 줄일 금액을 직접 적으면 후보 합계에 들어갑니다.`,ids:[i.id]});
+    }
+  });
+  // 3) 갱신·약정 종료 (금액은 만들지 않음)
+  act.forEach(i=>{const d=dday(i);
+    if(d!==null&&d<=30)out.push({type:'date',title:`${i.name} — ${d<0?`약정 종료 ${-d}일 지남`:`갱신 ${d}일 전`}`,itemId:i.id,amount:0,
+      why:d<0?`약정이 끝난 상태입니다. 지금 해지·변경하면 위약금이 없는지 확인할 시점입니다.`:`갱신일이 가깝습니다. 갱신 전에 조건을 확인하면 다음 결제를 피할 수 있습니다.`,ids:[i.id]});
+  });
+  // 4) 고액 (연 환산 기준, 금액은 만들지 않음)
+  act.filter(i=>yAmt(i)>=1200000).forEach(i=>{
+    out.push({type:'big',title:`${i.name} — 연 ${won(yAmt(i))}원`,itemId:i.id,amount:0,why:`연 환산 120만 원 이상인 큰 항목입니다. 금액 비중이 큰 곳부터 조건을 비교하세요.`,ids:[i.id]});
+  });
+  // 5) 직접 입력한 줄일 금액 (이미 센 항목은 제외)
+  act.forEach(i=>{const c=i.cut||0; if(c>0&&!counted.has(i.id))out.push({type:'cut',title:`${i.name} — 줄일 금액 ${won(c)}원`,itemId:i.id,amount:c,why:`직접 입력한 목표입니다. 변경 후 실제 청구액으로 다시 맞춰 보세요.`,ids:[i.id]})});
+  return out;
+}
+function renderAudit(){
+  const ds=diagnose();
+  const t=totals();
+  $('#auditStats').innerHTML=[
+    ['판정',ds.length+'건',''],['줄일 수 있는 후보 (월)',won(t.cand)+'<span class="u">원</span>','green'],
+    ['후보 비중',(t.m?Math.round(t.cand/t.m*100):0)+'<span class="u">%</span>','gold small']
+  ].map(([k,v,c])=>`<div class="stat ${c}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  if(!ds.length){$('#auditList').innerHTML=`<div class="card"><div class="empty">진단할 항목이 없습니다.<br>‘고정비 등록’에서 항목을 넣으면 여기에 판정이 쌓입니다.</div></div>`;return}
+  $('#auditList').innerHTML=ds.map(d=>{
+    const it=S.items.find(x=>x.id===d.itemId)||{};
+    return `<div class="audit ${d.amount>0?'hi':''}">
+      <div class="hd"><span class="chip ${d.amount>0?'warn':''}">${({dup:'중복',none:'미사용',low:'저사용',date:'일정',big:'고액',cut:'목표'})[d.type]}</span>
+        <span class="ttl">${esc(d.title)}</span>${d.amount>0?`<span class="chip ok">월 ${won(d.amount)}원</span>`:'<span class="chip">금액 미정</span>'}</div>
+      <div class="why">${d.why}</div>
+      <div class="foot">
+        ${d.type==='low'?`<input type="number" min="0" step="100" placeholder="줄일 금액(월)" value="${it.cut||''}" data-cut="${d.itemId}" style="max-width:170px;padding:8px 10px">`:''}
+        ${d.itemId?`<button class="btn sm" data-script="${d.itemId}">문의 문구</button>`:''}
+        ${d.itemId?`<button class="btn sm ghost" data-edit2="${d.itemId}">항목 열기</button>`:''}
+      </div></div>`;
+  }).join('');
+}
+$('#auditList').addEventListener('change',e=>{
+  const el=e.target.closest('[data-cut]');if(!el)return;
+  const i=S.items.find(x=>x.id==el.dataset.cut);if(!i)return;
+  i.cut=+el.value||0;save(true);renderAudit();renderSummary();
+});
+$('#auditList').addEventListener('click',e=>{const b=e.target.closest('[data-edit2]');if(b){go('items');const it=S.items.find(x=>x.id==b.dataset.edit2);if(it)shotEdit(it.id)}});
+function shotEdit(id){const i=S.items.find(x=>x.id==id);if(!i)return;
+  $('#fid').value=i.id;$('#fname').value=i.name;$('#fcat').value=i.cat;$('#famt').value=i.amt;$('#fcycle').value=i.cycle;$('#fday').value=i.day||'';$('#fusage').value=i.usage;$('#fend').value=i.end||'';$('#fmemo').value=i.memo||'';
+  $('#formTitle').textContent='항목 수정';$('#fsubmit').textContent='수정 저장';$('#fcancel').style.display='';}
+
+/* ── 실행 ───────────────────────────────────────────── */
+function renderAct(){
+  const ds=diagnose().filter(d=>d.amount>0).sort((a,b)=>b.amount-a.amount);
+  $('#prio').innerHTML=ds.length?ds.map((d,i)=>{
+    const it=S.items.find(x=>x.id===d.itemId)||{cat:'etc'};
+    return `<div class="prow"><div class="rank">${i+1}</div>
+      <div class="pt"><div class="nm">${esc(d.title)}</div><div class="help" style="margin:2px 0 0">${CATS[it.cat][0]} · 난이도 ${EFF[it.cat]}</div></div>
+      <div class="save">+${won(d.amount)}원<small> /월</small></div>
+      <div class="pops"><span class="chip">${EFF[it.cat]}</span></div>
+      <div class="ops"><button class="btn sm" data-script="${d.itemId}">문의 문구</button><button class="btn sm ghost" data-doneact="${d.itemId}">해지 처리</button></div></div>`;
+  }).join(''):`<div class="empty">줄일 후보가 아직 없습니다. 진단에서 ‘전혀 안 씀’ 항목이나 겹치는 항목을 먼저 확인하세요.</div>`;
+  renderChecklist();
+}
+$('#prio').addEventListener('click',e=>{const b=e.target.closest('[data-doneact]');if(!b)return;
+  const i=S.items.find(x=>x.id==b.dataset.doneact);if(!i)return;
+  i.done=thisYM();save(true);renderAct();renderSummary();toast('이번 달부터 빠지도록 표시했습니다')});
+
+const CL={sub:['구독',['카드·통장 자동결제 내역에서 매달 같은 금액이 빠지는 곳을 모두 적는다 — 확인처: 카드사 앱 이용내역','앱스토어·플레이스토어 구독 관리에서 휴대폰 결제 구독을 따로 확인한다 — 확인처: 스토어 구독 관리','정기배송을 신청한 쇼핑몰을 찾아 필요 여부를 정하고 중지한다 — 확인처: 쇼핑몰 마이페이지','클라우드 저장소 요금제가 쓰는 용량과 맞는지 확인한다 — 확인처: 저장소 설정']],
+  tel:['통신',['요금제보다 데이터·통화 사용량이 적으면 하향 상담을 요청한다 — 확인처: 통신사 앱 요금조회','인터넷·TV 부가 옵션 중 쓰지 않는 것을 확인해 해지를 요청한다 — 확인처: 통신사 고객센터','가족·결합 할인 적용 여부를 확인한다 — 확인처: 통신사 앱 결합상품','단말기 할부가 끝났는지 확인해 다음 청구서를 점검한다 — 확인처: 통신사 납부내역']],
+  ins:['보험',['가입한 보장 목록을 모아 중복 보장이 있는지 정리한다 — 확인처: 보험 통합조회','쓰지 않는 특약이 있는지 증권에서 확인하고 상담으로 정리한다 — 확인처: 보험사 앱 증권조회','보험료 납입 주기와 자동이체일을 확인한다 — 확인처: 보험사 앱 납입현황','보장 축소·해지는 손해 여부를 전문가에게 확인한 뒤 정한다 — 확인처: 상담사·전문가']],
+  loan:['대출',['대출 잔액·금리·상환방식을 한 곳에 적어 둔다 — 확인처: 금융사 앱 대출조회','금리 인하 요구 요건에 해당하는지 문의한다 — 확인처: 금융사 상담','중도상환수수료가 남아 있는지 확인해 상환 순서를 정한다 — 확인처: 대출 약정서','자동이체 계좌 잔액 부족으로 연체가 생기지 않게 날짜를 맞춘다 — 확인처: 금융사 앱']],
+  trans:['교통',['한 달 교통비를 결제내역에서 합산해 정기권과 비교한다 — 확인처: 교통카드 앱','카드 교통 할인 조건(실적·횟수)을 채우고 있는지 확인한다 — 확인처: 카드사 앱 실적','공유 이동수단 자동결제가 켜져 있는지 확인한다 — 확인처: 앱 결제설정','주차 정기권을 실제 이용일수와 비교한다 — 확인처: 주차 앱']],
+  home:['주거',['관리비 항목 중 지난달과 크게 달라진 것을 확인한다 — 확인처: 관리비 고지서','전기·가스 사용량을 앱에서 확인해 요금제(계시별)를 비교한다 — 확인처: 에너지 앱','정기 청소·방역 등 부가서비스 이용 여부를 확인한다 — 확인처: 관리사무소','주택 관련 보험·수수료 자동결제를 확인한다 — 확인처: 카드 내역']],
+  edu:['교육',['정기 결제 중인 학습 서비스의 실제 사용 여부를 확인한다 — 확인처: 앱 학습기록','형제·가족 중복 결제가 있는지 확인한다 — 확인처: 카드 내역','학원·교재 자동결제 일정과 환불 규정을 확인한다 — 확인처: 학원 안내문']],
+  etc:['기타',['연간 결제 항목(보험·멤버십·정기권)을 달력에 적어 갱신 전에 확인한다 — 확인처: 카드 연간 결제내역','1년 이상 쓰지 않은 유료 앱을 찾아 정리한다 — 확인처: 스토어 구매내역','현금으로 내는 정기 지출도 함께 적는다 — 확인처: 가계 기록']]};
+function renderChecklist(){
+  $('#checklist').innerHTML=Object.entries(CL).map(([k,[name,rows]])=>`
+    <div style="margin-bottom:14px"><div class="chip ${CATS[k][1]}" style="margin-bottom:6px">${name}</div>
+    ${rows.map((r,i)=>{const id=k+'-'+i;const done=!!S.cl[id];return `<label class="cl ${done?'done':''}"><input type="checkbox" data-cl="${id}" ${done?'checked':''}><span><span class="t">${esc(r.split(' — ')[0])}</span><span class="s">${esc(r.split(' — ')[1]||'')}</span></span></label>`}).join('')}
+    </div>`).join('');
+}
+$('#checklist').addEventListener('change',e=>{const c=e.target.closest('[data-cl]');if(!c)return;S.cl[c.dataset.cl]=c.checked;save(true);renderChecklist()});
+
+/* ── 문의 스크립트 ──────────────────────────────────── */
+const TPL={
+  sub:(n,a)=>`안녕하세요. ${n} 자동결제 해지를 문의드립니다.\n현재 매달 ${won(a)}원이 결제되고 있습니다.\n1) 해지 처리 가능한 시점\n2) 마지막 결제일과 남은 이용기간\n3) 위약금이나 남은 금액이 있는지\n위 세 가지를 확인해 주시면 감사하겠습니다.`,
+  tel:(n,a)=>`안녕하세요. ${n} 요금제 조정을 문의드립니다.\n현재 매달 ${won(a)}원 정도 나가고 있습니다.\n1) 지금 쓰는 사용량 기준으로 낮출 수 있는 요금제\n2) 약정이 남아 있는지, 남았다면 남은 기간\n3) 바꿀 때 생기는 비용\n위 내용을 안내해 주세요.`,
+  ins:(n,a)=>`안녕하세요. ${n} 보장 내용을 확인하려고 합니다.\n현재 연 ${won(a)}원 수준으로 납입하고 있습니다.\n1) 지금 보장 중 중복되거나 쓰지 않는 특약이 있는지\n2) 줄일 수 있는 항목과 그때 달라지는 보장\n3) 해지·감액 시 환급금과 불이익\n전문가 확인이 필요한 부분은 알려 주세요.`,
+  loan:(n,a)=>`안녕하세요. ${n} 상환 조건을 확인하려고 합니다.\n현재 매달 ${won(a)}원을 상환하고 있습니다.\n1) 적용 금리와 산정 기준\n2) 금리 인하 요구가 가능한지\n3) 중도상환수수료가 남아 있는지\n위 세 가지를 안내해 주세요.`,
+  trans:(n,a)=>`안녕하세요. ${n} 이용 조건을 확인하려고 합니다.\n매달 ${won(a)}원 정도 쓰고 있습니다.\n1) 정기권·할인 상품과 비교했을 때 유리한 선택\n2) 해지·변경 절차와 비용\n위 내용을 알려 주세요.`,
+  home:(n,a)=>`안녕하세요. ${n} 관련해서 확인 부탁드립니다.\n매달 ${won(a)}원이 나가고 있습니다.\n1) 이 금액의 산정 근거\n2) 줄일 수 있는 항목이 있는지\n위 두 가지를 안내해 주세요.`,
+  edu:(n,a)=>`안녕하세요. ${n} 결제 조건을 확인하려고 합니다.\n매달 ${won(a)}원을 결제하고 있습니다.\n1) 해지·중단 절차와 남은 기간\n2) 환불 기준\n위 내용을 알려 주세요.`,
+  etc:(n,a)=>`안녕하세요. ${n} 이용을 정리하려고 합니다.\n매달 ${won(a)}원이 결제되고 있습니다.\n1) 해지 절차 2) 마지막 결제일 3) 남은 금액이나 위약금 여부를 알려 주세요.`
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-script]');if(!b)return;
+  const i=S.items.find(x=>x.id==b.dataset.script);if(!i)return;
+  const txt=(TPL[i.cat]||TPL.etc)(i.name,yAmt(i)/12);
+  openModal(`<h2>${esc(i.name)} 문의 문구</h2><p class="help" style="margin-bottom:12px">전화·채팅 상담에 그대로 붙여 넣고, 필요 없는 줄은 지우세요.</p>
+    <div class="script" id="scriptTxt">${esc(txt)}</div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="btnCopy">복사</button><button class="btn ghost" data-close="1">닫기</button></div>`);
+  $('#btnCopy').onclick=()=>{const t=$('#scriptTxt').textContent;
+    navigator.clipboard?.writeText(t).then(()=>toast('복사했습니다')).catch(()=>{const r=document.createRange();r.selectNodeContents($('#scriptTxt'));getSelection().removeAllRanges();getSelection().addRange(r);toast('선택했습니다. Ctrl+C로 복사하세요')});};
+});
+function openModal(html){$('#modal').innerHTML='<button class="btn sm ghost close" data-close="1">닫기</button>'+html;$('#scrim').classList.add('on')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id==='scrim')$('#scrim').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#scrim').classList.remove('on')});
+
+/* ── 12개월 ─────────────────────────────────────────── */
+function monthSum(ym){const k=ymOf(ym);return S.items.filter(i=>i.amt>0&&isActive(i,ym)).reduce((a,i)=>a+mAmt(i),0)}
+function renderYear(){
+  const base=ymOf(thisYM());
+  const rows=[];for(let n=0;n<12;n++){const ym=ymStr(base+n);rows.push([ym,monthSum(ym)])}
+  const first=rows[0][1],last=rows[11][1],mx=Math.max(...rows.map(r=>r[1]),1);
+  $('#yearStats').innerHTML=[['이번 달',won(first)+'<span class="u">원</span>',''],['12개월 뒤',won(last)+'<span class="u">원</span>','green'],['12개월 합계',won(rows.reduce((a,r)=>a+r[1],0))+'<span class="u">원</span>','gold small']]
+    .map(([k,v,c])=>`<div class="stat ${c}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  $('#months').innerHTML=rows.map(([ym,v])=>`<div class="mrow"><div class="m">${ym.slice(2).replace('-','.')}</div>
+    <div class="bar"><i style="width:${Math.max(v?2:0,v/mx*100)}%"></i></div><div class="v">${won(v)}원</div></div>`).join('');
+}
+
+/* ── 리포트 ─────────────────────────────────────────── */
+function renderReport(){
+  const t=totals();const ds=diagnose().filter(d=>d.amount>0).sort((a,b)=>b.amount-a.amount);
+  const base=ymOf(thisYM());
+  const rows=[];for(let n=0;n<12;n++){const ym=ymStr(base+n);rows.push([ym,monthSum(ym)])}
+  $('#reportPrev').innerHTML=`<h2>미리보기</h2>
+    <div class="help" style="margin-bottom:12px">인쇄하면 아래 내용이 한 장으로 정리됩니다.</div>
+    <div class="p-card" style="border:1px solid var(--line);border-radius:12px;padding:14px">
+      <div style="font-size:17px;font-weight:700;margin-bottom:4px">고정비 감사 리포트</div>
+      <div class="help" style="margin-bottom:10px">작성일 ${new Date().toLocaleDateString('ko-KR')} · 데일리킷</div>
+      ${[['월 고정비',won(t.m)+'원'],['연 고정비',won(t.y)+'원'],['줄일 수 있는 후보(월)',won(t.cand)+'원'],['후보 비중',(t.m?Math.round(t.cand/t.m*100):0)+'%']]
+        .map(([k,v])=>`<div style="display:flex;justify-content:space-between;border-bottom:1px dotted #2b3546;padding:5px 0;font-size:13px"><span style="color:var(--muted)">${k}</span><b>${v}</b></div>`).join('')}
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">우선 실행 ${Math.min(5,ds.length)}건</div>
+      ${ds.slice(0,5).map((d,i)=>`<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span>${i+1}. ${esc(d.title)}</span><b style="color:var(--green)">+${won(d.amount)}원</b></div>`).join('')||'<div class="help">후보 없음</div>'}
+    </div>`;
+}
+$('#btnPrint').onclick=()=>{
+  const t=totals();const ds=diagnose().filter(d=>d.amount>0).sort((a,b)=>b.amount-a.amount);
+  const base=ymOf(thisYM());const rows=[];for(let n=0;n<12;n++){const ym=ymStr(base+n);rows.push([ym,monthSum(ym)])}
+  $('#print').innerHTML=`
+    <div class="p-title">고정비 감사 리포트</div>
+    <div class="p-sub">작성일 ${new Date().toLocaleDateString('ko-KR')} · 데일리킷 (DailyKit)</div>
+    <div class="p-card">
+      <div class="p-kv"><span>월 고정비 합계</span><b>${won(t.m)}원</b></div>
+      <div class="p-kv"><span>연 고정비 합계</span><b>${won(t.y)}원</b></div>
+      <div class="p-kv"><span>줄일 수 있는 후보(월)</span><b>${won(t.cand)}원</b></div>
+      <div class="p-kv"><span>후보 비중</span><b>${t.m?Math.round(t.cand/t.m*100):0}%</b></div>
+    </div>
+    <div class="p-card"><b>진단 결과</b>${diagnose().map(d=>`<div class="p-kv"><span>${esc(d.title)}</span><b>${d.amount?'월 '+won(d.amount)+'원':'확인 필요'}</b></div>`).join('')||'<div class="p-kv"><span>진단 항목 없음</span><b>-</b></div>'}</div>
+    <div class="p-card"><b>실행 우선순위</b>${ds.slice(0,7).map((d,i)=>`<div class="p-kv"><span>${i+1}. ${esc(d.title)}</span><b>+${won(d.amount)}원</b></div>`).join('')||'<div class="p-kv"><span>없음</span><b>-</b></div>'}</div>
+    <div class="p-card"><b>12개월 고정비</b>${rows.map(([ym,v])=>`<div class="p-kv"><span>${ym}</span><b>${won(v)}원</b></div>`).join('')}</div>
+    <div class="p-sub" style="margin-top:10px">이 리포트는 입력한 금액의 합계·비교이며, 금융상품·세무·법률 판단을 대신하지 않습니다.</div>`;
+  window.print();
+};
+$('#btnPrintSave').onclick=()=>openModal(`<h2>PDF로 저장</h2><p class="help">인쇄 창에서 프린터 대신 <b>‘PDF로 저장’</b>을 고르면 파일로 남습니다. 휴대폰에서는 공유 시트의 ‘인쇄’를 쓰면 됩니다.</p><div class="row" style="margin-top:12px"><button class="btn primary" data-close="1">알겠습니다</button></div>`);
+
+/* ── 저장·복원 ──────────────────────────────────────── */
+function dl(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function exportTxt(){
+  const t=totals();
+  let s='고정비 감사 기록 · 데일리킷\n저장일 '+new Date().toLocaleString('ko-KR')+'\n\n[요약]\n월 고정비: '+won(t.m)+'원\n연 고정비: '+won(t.y)+'원\n줄일 후보(월): '+won(t.cand)+'원\n\n[항목]\n';
+  S.items.forEach((i,n)=>{s+=`${n+1}. ${i.name} | ${CATS[i.cat][0]} | ${i.cycle==='y'?'연':'월'} ${won(i.amt)}원 | 사용 ${({high:'자주',mid:'가끔',low:'거의 안 씀',none:'안 씀'})[i.usage]}${i.end?' | 만료 '+i.end:''}${i.done?' | 해지 '+i.done:''}${i.memo?' | '+i.memo:''}\n`});
+  s+='\n[진단]\n';diagnose().forEach(d=>{s+=`- ${d.title}${d.amount?' ('+won(d.amount)+'원)':''}\n`});
+  s+='\n──── 복원용(지우지 마세요) ────\n'+JSON.stringify(S)+'\n';
+  dl('고정비감사_'+thisYM()+'.txt',s);
+  toast('파일로 저장했습니다');
+}
+$('#btnExport').onclick=exportTxt;
+function csv(){
+  let s='\uFEFF이름,분류,금액,주기,월환산,사용빈도,만료일,해지반영,메모\n';
+  S.items.forEach(i=>{s+=[i.name,CATS[i.cat][0],i.amt,i.cycle==='y'?'연':'월',Math.round(mAmt(i)),({high:'자주',mid:'가끔',low:'거의 안 씀',none:'안 씀'})[i.usage],i.end||'',i.done||'',(i.memo||'').replace(/,/g,' ')].join(',')+'\n'});
+  dl('고정비감사_'+thisYM()+'.csv',s,'text/csv;charset=utf-8');toast('표로 저장했습니다');
+}
+$('#btnCsv').onclick=csv;$('#btnCsv2').onclick=csv;
+$('#fileIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{
+    const txt=String(r.result);const m=txt.match(/──── 복원용\(지우지 마세요\) ────\s*(\{[\s\S]*\})\s*$/);
+    if(!m)throw 0;const o=JSON.parse(m[1]);
+    S={items:o.items||[],cl:o.cl||{},memo:o.memo||{}};seq=Math.max(1,...S.items.map(i=>i.id+1));
+    save(true);renderItems();renderSummary();renderYear();toast('복원했습니다');
+  }catch(err){toast('이 파일에서는 기록을 찾지 못했습니다')}};
+  r.readAsText(f);
+};
+$('#btnReset').onclick=()=>{if(confirm('저장된 입력을 모두 지울까요? 되돌릴 수 없습니다.')){S={items:[],cl:{},memo:{}};localStorage.removeItem(KEY);renderItems();renderSummary();renderYear();toast('지웠습니다')}};
+
+/* ── 사용 안내 / 초기화 ────────────────────────────── */
+$('#btnHelp').onclick=()=>openModal(`<h2>사용 안내</h2>
+  <p class="help" style="margin-bottom:12px">1회 구매로 계속 쓰는 도구입니다. 설치·로그인·서버 없음.</p>
+  <ol style="padding-left:18px;font-size:13.5px;line-height:1.9;color:#d5cfc1">
+    <li><b>고정비 등록</b> — 카드·통장 자동결제 내역을 보며 항목을 넣습니다. 결제 주기가 연이면 ‘매년’을 고르세요.</li>
+    <li><b>자동 진단</b> — 같은 분류 중복, ‘전혀 안 씀’, 갱신 임박, 고액 항목을 찾아 줍니다.</li>
+    <li><b>실행</b> — 절약액이 큰 순서대로 나옵니다. ‘문의 문구’를 복사해 전화·채팅에 붙여 넣으세요.</li>
+    <li><b>해지 처리</b> — 해지한 항목은 ‘해지’를 누르면 이번 달부터 빠지고 12개월 그래프에 반영됩니다.</li>
+    <li><b>리포트</b> — 인쇄 창에서 PDF로 저장하면 한 장 요약이 남습니다.</li>
+  </ol>
+  <div class="help" style="margin-top:12px">입력값은 이 브라우저에만 저장됩니다. 브라우저 기록을 지우면 함께 사라지니 ‘저장·복원’에서 파일로 남겨 두세요.</div>
+  <div class="row" style="margin-top:14px"><button class="btn primary" data-close="1">시작하기</button></div>`);
+$('#btnSave').onclick=()=>save();
+
+/* ── 시작 ───────────────────────────────────────────── */
+load();renderSummary();renderItems();renderYear();
+if(!S.items.length)setTimeout(()=>{if(!S.items.length&&!sessionStorage.getItem('dk-help')){sessionStorage.setItem('dk-help','1');$('#btnHelp').click()}},600);
+</script>
+<script>
+(function(){
+  var THEMES=[["dark","다크","#0B0E13"],["paper","화이트","#FFFFFF"],["mint","민트","#0FB98A"],["ivory","아이보리","#E3D8C2"]];
+  var KEY="dk-fixedcost-theme";
+  var sw=document.createElement("div");
+  sw.className="tsw"; sw.id="tsw";
+  sw.setAttribute("role","group"); sw.setAttribute("aria-label","화면 테마");
+  sw.innerHTML=THEMES.map(function(t){
+    return '<button type="button" data-theme-pick="'+t[0]+'" title="'+t[1]+' 테마" aria-label="'+t[1]+' 테마"><i style="--c:'+t[2]+'"></i><span class="lb">'+t[1]+"</span></button>";
+  }).join("");
+  var topact=document.querySelector(".topact");
+  if(topact) topact.insertBefore(sw, topact.firstChild);
+  function apply(t){
+    document.documentElement.setAttribute("data-theme",t);
+    try{localStorage.setItem(KEY,t)}catch(e){}
+    var bs=sw.querySelectorAll("[data-theme-pick]");
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-theme-pick")===t);
+  }
+  sw.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-theme-pick]"):null;
+    if(b) apply(b.getAttribute("data-theme-pick"));
+  });
+  apply(document.documentElement.getAttribute("data-theme")||"dark");
+})();
+
+</script>
+</body>
+</html>
