@@ -201,6 +201,13 @@ input:focus,select:focus{border-color:#4a5a72}
 
 /* footer note */
 .note{font-size:12px;color:var(--dim);line-height:1.7;margin-top:22px}
+.upsell-line{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);background:var(--panel2);color:var(--text);font-size:12.5px;line-height:1.4}
+.upsell-line b{font-weight:700;color:var(--gold2)}
+.upsell-line span{color:var(--muted)}
+.upsell-line a{color:var(--gold2);font-weight:800;text-decoration:none;white-space:nowrap}
+.upsell-line a:hover{text-decoration:underline}
+.upsell-line a::after{content:" →";font-weight:900}
+@media print{.upsell-line{display:none!important}}
 .banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:13px;border:1px solid #3a3320;background:linear-gradient(180deg,#1c1810,#141821);margin-bottom:16px}
 .banner .b-ic{color:var(--gold2);font-size:16px;line-height:1.2}
 .banner .b-tx{font-size:13px;color:#cfc8b8;line-height:1.6}
@@ -547,6 +554,10 @@ a.btn{text-decoration:none}
 </section>
 
 <p class="note">무료 체험판은 고정비 3개까지 등록됩니다. 개수 제한 없이 쓰려면 <a href="https://litt.ly/agudwns779_/sale/8CrkJ81" target="_blank" rel="noopener">전체판(29,000원)</a>을 사용하세요.<br>이 도구는 사용자가 입력한 금액을 더하고 비교하는 계산 도구입니다. 상품·금융상품의 가입·해지·금리·세무 판단을 대신하지 않으며, 실제 조건은 각 사업자와 계약서로 확인하세요. 입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+<div class="upsell-line" id="upsellLine" role="note" aria-label="고정비 감사 전체판 안내">
+  <b>고정비 감사 전체판</b><span>29,000원 · 고정비 개수 제한 없음</span>
+  <a href="https://litt.ly/agudwns779_/sale/8CrkJ81" target="_blank" rel="noopener">전체판 받기</a>
+</div>
 </div>
 </main>
 

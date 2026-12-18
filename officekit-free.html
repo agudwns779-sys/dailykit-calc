@@ -289,6 +289,20 @@ html:not([data-route="home"]) .pbar.foot{display:none}
   .pbar .pb-btn{height:28px;padding:0 10px;font-size:11px}
 }
 
+/* ---------- 1줄 업셀 CTA (하단) ---------- */
+.upsell-line{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin:14px 0 0;padding:10px 14px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);
+  background:var(--head-bg);color:var(--wood-ink);font-size:12px;line-height:1.4;
+}
+.upsell-line b{font-weight:700}
+.upsell-line .up-price{color:var(--wood-ink2)}
+.upsell-line a{color:var(--accent2);font-weight:800;text-decoration:none;white-space:nowrap}
+.upsell-line a:hover{text-decoration:underline}
+.upsell-line a::after{content:" →";font-weight:900}
+@media (max-width:560px){.upsell-line{padding:9px 10px;font-size:11.5px}}
+
 /* ---------- armory cabinet ---------- */
 .armory{max-width:1260px;margin:0 auto;padding:0 16px 44px;width:100%}
 .cabinet{
@@ -2289,6 +2303,11 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
         <span class="pb-ico" aria-hidden="true">◆</span>
         <p class="pb-t"><b>정식판에는 사용설명서 PDF와 구매자 인증코드판이 함께 들어 있습니다.</b> <span>무료 풀버전은 계속 무료로 쓰셔도 됩니다. 문의는 스토어 메시지로 주세요.</span></p>
         <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 + 사용설명서 받기</a>
+      </div>
+
+      <div class="upsell-line" id="upsellLine" role="note" aria-label="오피스킷 전체판 안내">
+        <b>오피스킷 v2.2 전체판</b><span class="up-price">19,000원 · 사용설명서 PDF 포함</span>
+        <a href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">전체판 받기</a>
       </div>
     </main>
 
