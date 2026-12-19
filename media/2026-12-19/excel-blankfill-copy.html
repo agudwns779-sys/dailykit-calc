@@ -1,9 +1,0 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>clipboard helper</title>
-<style>body{margin:0;background:#111;color:#eee;font-family:sans-serif}textarea{width:100vw;height:90vh;background:#1b1b1b;color:#9f9;font-size:13px;border:1px solid #444}#s{padding:8px 14px;font-size:16px}</style></head>
-<body><div id="s">loading…</div>
-<textarea id="t" spellcheck="false"></textarea>
-<script>
-fetch('https://raw.githubusercontent.com/agudwns779-sys/dailykit-calc/main/media/2026-12-19/excel-blankfill-blog.html?ts='+Date.now())
- .then(r=>r.text()).then(t=>{document.getElementById('t').value=t;document.getElementById('s').textContent='loaded '+t.length+' chars';})
- .catch(e=>{document.getElementById('s').textContent='ERR '+e;});
-</script></body></html>
