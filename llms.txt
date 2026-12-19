@@ -12,6 +12,7 @@
 - [10초 생활비 컷 계산기](https://agudwns779-sys.github.io/dailykit-calc/): 구독·통신·배달·커피에서 지금 줄일 수 있는 금액을 계산. 입력값은 기기에만 저장.
 - [2027 황금연휴 계산기](https://agudwns779-sys.github.io/dailykit-calc/annual-leave.html): 2027년 공휴일 24일 반영, 보유 연차로 가장 긴 연휴 조합 계산.
 - [오행·행운번호 체험기](https://agudwns779-sys.github.io/dailykit-calc/five-elements.html): 생년월일로 오행 밸런스와 참고 번호 한 세트를 브라우저에서 계산(오락·참고용).
+- [13월의 월급 영수증](https://agudwns779-sys.github.io/dailykit-calc/13th-paycheck/): 2026년 귀속 연말정산 예상 환급금·추가 납부와 놓친 공제 3가지를 계산하고 1080×1350 영수증 카드 PNG로 저장하는 무료 도구. 입력값은 기기에만 저장.
 - [소개](https://agudwns779-sys.github.io/dailykit-calc/about.html) · [개인정보처리방침](https://agudwns779-sys.github.io/dailykit-calc/privacy.html)
 
 ## 유료 상품 (가격은 2026-12-16 스토어 표시 기준, 변동될 수 있음)
