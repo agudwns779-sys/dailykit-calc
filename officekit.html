@@ -2975,10 +2975,25 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
             <div class="num" id="ckDigital" style="font-size:26px;letter-spacing:.02em">--:--:--</div>
             <div class="tiny" id="ckDate">—</div>
           </div>
-          <div class="panel">
-            <h2>세계시간 <span class="k">WORLD</span></h2>
-            <div class="list" id="ckWorld"></div>
-            <div class="tiny" id="ckDiff" style="margin-top:8px"></div>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div class="panel">
+              <h2>세계시간 <span class="k">WORLD</span></h2>
+              <div class="list" id="ckWorld"></div>
+              <div class="tiny" id="ckDiff" style="margin-top:8px"></div>
+            </div>
+            <div class="panel">
+              <h2>알람 리스트 <span class="k">ALARM</span></h2>
+              <div class="row" style="align-items:flex-end;gap:8px">
+                <div class="field" style="flex:0 0 130px"><label class="f" for="ckAlTime">시각</label><input type="time" id="ckAlTime" value="09:00"></div>
+                <div class="field" style="flex:1"><label class="f" for="ckAlLabel">메모 (선택)</label><input type="text" id="ckAlLabel" placeholder="예: 회의 · 약 복용 · 퇴근"></div>
+                <button type="button" class="btn ok" id="ckAlAdd">+ 추가</button>
+              </div>
+              <div class="list" id="ckAlarmList" style="margin-top:10px"></div>
+              <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px">
+                <span class="tiny">설정한 시각이 되면 알림창과 알림음이 울립니다.</span>
+                <button type="button" class="btn sm" id="ckAlTest">🔔 알림 테스트</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -8592,7 +8607,78 @@ function renderClock(){
   const now=new Date();
   const diff=(new Date(now.toLocaleString("en-US",{timeZone:"Europe/London"}))-new Date(now.toLocaleString("en-US",{timeZone:"Asia/Seoul"})))/3600000;
   $("#ckDiff").textContent=`서울 기준 런던 ${diff.toFixed(0)}시간 · 뉴욕 ${(diff-5).toFixed(0)}시간`;
+  bindClockAlarms();
+  renderClockAlarms();
 }
+
+let ckAlarms=S.get("wk.ckAlarms",[]);
+if(!Array.isArray(ckAlarms))ckAlarms=[];
+function saveClockAlarms(){S.set("wk.ckAlarms",ckAlarms);}
+function renderClockAlarms(){
+  const box=$("#ckAlarmList");
+  if(!box)return;
+  if(!ckAlarms.length){
+    box.innerHTML=`<div class="empty" style="padding:12px">등록된 알람이 없습니다. 위에서 시각을 고르고 추가해 보세요.</div>`;
+    return;
+  }
+  const sorted=[...ckAlarms].sort((a,b)=>a.time.localeCompare(b.time));
+  box.innerHTML=sorted.map(a=>`
+    <div class="li" data-aid="${a.id}" style="opacity:${a.on?1:0.55}">
+      <div class="t">
+        <b class="num" style="font-size:16px">${esc(a.time)}</b>
+        <small>${esc(a.label||"알람")}${a.firedDate===todayKey()?" · 오늘 울림 ✓":""}</small>
+      </div>
+      <div class="row" style="gap:6px;flex:0 0 auto">
+        <button type="button" class="btn sm ${a.on?"ok":""}" data-atog="${a.id}">${a.on?"ON":"OFF"}</button>
+        <button type="button" class="btn sm" data-adel="${a.id}" aria-label="삭제">×</button>
+      </div>
+    </div>`).join("");
+  $$("[data-atog]",box).forEach(b=>b.addEventListener("click",()=>{
+    const it=ckAlarms.find(x=>x.id===b.dataset.atog);
+    if(it){it.on=!it.on;if(it.on)it.firedDate="";saveClockAlarms();renderClockAlarms();toast(it.on?`${it.time} 알람 켜짐`:`${it.time} 알람 꺼짐`);}
+  }));
+  $$("[data-adel]",box).forEach(b=>b.addEventListener("click",()=>{
+    ckAlarms=ckAlarms.filter(x=>x.id!==b.dataset.adel);
+    saveClockAlarms();renderClockAlarms();toast("알람을 삭제했습니다");
+  }));
+}
+function bindClockAlarms(){
+  const add=$("#ckAlAdd");
+  if(add&&!add.dataset.bound){
+    add.dataset.bound="1";
+    add.addEventListener("click",()=>{
+      const t=($("#ckAlTime").value||"").trim();
+      if(!/^\d{2}:\d{2}$/.test(t)){toast("시각을 입력해 주세요");return;}
+      const lb=($("#ckAlLabel").value||"").trim()||"알람";
+      ckAlarms.push({id:"al_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),time:t,label:lb,on:true,firedDate:""});
+      saveClockAlarms();
+      $("#ckAlLabel").value="";
+      renderClockAlarms();
+      toast(`${t} 알람이 추가되었습니다`);
+    });
+  }
+  const tst=$("#ckAlTest");
+  if(tst&&!tst.dataset.bound){
+    tst.dataset.bound="1";
+    tst.addEventListener("click",()=>{
+      fireAlarm("🔔 알람 테스트","설정한 시각이 되면 이렇게 알림창과 소리가 울립니다.");
+    });
+  }
+}
+function checkClockAlarms(){
+  if(!ckAlarms.length)return;
+  const now=new Date(), hhmm=`${pad(now.getHours())}:${pad(now.getMinutes())}`, tk=todayKey();
+  let changed=false;
+  ckAlarms.forEach(a=>{
+    if(a.on&&a.time===hhmm&&a.firedDate!==tk){
+      a.firedDate=tk;changed=true;
+      fireAlarm(`⏰ 알람 · ${a.time}`,a.label||"설정한 알람 시각입니다.");
+    }
+  });
+  if(changed){saveClockAlarms();renderClockAlarms();}
+}
+if(!window._ckAlTimer){window._ckAlTimer=setInterval(checkClockAlarms,1000);}
+
 
 /* ---------------- 만세력 · 운세 ---------------- */
 const STEMS=["갑","을","병","정","무","기","경","신","임","계"];
