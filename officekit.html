@@ -2233,17 +2233,23 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
               <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
             </linearGradient>
           </defs>
+          <!-- 브라스 용두(크라운) -->
           <rect x="43.2" y="21.4" width="3.4" height="5.2" rx="1.2" fill="url(#hcBrass)" stroke="#5A3D0E" stroke-width="0.4"/>
+          <!-- 외곽 브러시드 황동 베젤 -->
           <circle cx="24" cy="24" r="21.5" fill="url(#hcBrass)" stroke="#4E350B" stroke-width="0.7"/>
           <circle cx="24" cy="24" r="18.8" fill="url(#hcInner)"/>
+          <!-- 샴페인 메탈 선버스트 다이얼 -->
           <circle cx="24" cy="24" r="16.8" fill="url(#hcDial)" stroke="#7E5B1C" stroke-width="0.7"/>
           <circle cx="24" cy="24" r="15.2" fill="none" stroke="#9C7A3B" stroke-opacity="0.45" stroke-width="0.45"/>
           <g id="hcTicks" stroke="#5A421B" stroke-width="0.7"></g>
+          <!-- 입체 메탈 바늘 -->
           <g id="ckH" transform="rotate(0 24 24)"><path d="M24 24 L22.1 25.8 L24 13.5 L25.9 25.8 Z" fill="#1F2E4D" stroke="#0F172A" stroke-width="0.25"/></g>
           <g id="ckM" transform="rotate(0 24 24)"><path d="M24 24 L22.5 25.6 L24 8.5 L25.5 25.6 Z" fill="#1F2E4D" stroke="#0F172A" stroke-width="0.25"/></g>
           <g id="ckS" transform="rotate(0 24 24)"><line x1="24" y1="28.5" x2="24" y2="8.2" stroke="#B83227" stroke-width="0.8" stroke-linecap="round"/></g>
+          <!-- 중앙 브라스 피니온 -->
           <circle cx="24" cy="24" r="2.0" fill="url(#hcBrass)" stroke="#5A3D0E" stroke-width="0.4"/>
           <circle cx="24" cy="24" r="0.7" fill="#3B2708"/>
+          <!-- 사파이어 글라스 빛 반사 -->
           <circle cx="24" cy="24" r="16.8" fill="url(#hcGlass)" pointer-events="none"/>
         </svg>
       </span>
@@ -2877,7 +2883,7 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
           <div class="panel kc-panel">
             <h2 style="justify-content:center">OFFICEKIT CLOCK <span class="k">LIVE</span></h2>
             <div class="kc-stage">
-              <svg viewBox="0 0 212 224" class="kc-watch" aria-label="브러시드 브라스 메탈 크로노미터 시계">
+              <svg viewBox="0 0 212 206" class="kc-watch" aria-label="브러시드 브라스 메탈 크로노미터 시계">
                 <defs>
                   <linearGradient id="kcCase" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
                     <stop offset="0%" stop-color="#FFF6D6"/>
@@ -2922,12 +2928,7 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
                     <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.2" flood-color="#000" flood-opacity=".35"/>
                   </filter>
                 </defs>
-                <!-- 상하 메탈 러그 (손목시계 케이스 연결부) -->
-                <g transform="translate(6,12)">
-                  <path d="M56 18 L66 -6 L78 -6 L82 14 Z" fill="url(#kcLug)" stroke="#4E350B" stroke-width="0.7"/>
-                  <path d="M144 18 L134 -6 L122 -6 L118 14 Z" fill="url(#kcLug)" stroke="#4E350B" stroke-width="0.7"/>
-                  <path d="M56 182 L66 206 L78 206 L82 186 Z" fill="url(#kcLug)" stroke="#4E350B" stroke-width="0.7"/>
-                  <path d="M144 182 L134 206 L122 206 L118 186 Z" fill="url(#kcLug)" stroke="#4E350B" stroke-width="0.7"/>
+                <g transform="translate(6,3)">
                   <!-- 톱니 홈이 파인 메탈 용두(크라운) -->
                   <rect x="188" y="90" width="11" height="20" rx="3.2" fill="url(#kcCase)" stroke="#4E350B" stroke-width="0.8"/>
                   <line x1="190" y1="93.5" x2="198" y2="93.5" stroke="#5A3E0F" stroke-width="0.7" opacity="0.65"/>
@@ -8679,7 +8680,6 @@ function checkClockAlarms(){
 }
 if(!window._ckAlTimer){window._ckAlTimer=setInterval(checkClockAlarms,1000);}
 
-
 /* ---------------- 만세력 · 운세 ---------------- */
 const STEMS=["갑","을","병","정","무","기","경","신","임","계"];
 const BRANCHES=["자","축","인","묘","진","사","오","미","신","유","술","해"];
@@ -11168,4 +11168,5 @@ function onRouteChange(id) {
 })();
 </script>
 
+</body>
 </html>
