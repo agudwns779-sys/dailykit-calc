@@ -1111,9 +1111,10 @@ html[data-theme="white"] .cell .glyph{filter:drop-shadow(0 2px 3px rgba(0,0,0,.2
 
 /* ── 헤더 라이브 브라스 시계 ── */
 .mini-clock{
-  width:38px;height:38px;flex:0 0 38px;padding:0;border-radius:50%;
+  width:40px;height:40px;flex:0 0 40px;padding:1px;border-radius:50%;
   display:grid;place-items:center;
-  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);
+  background:conic-gradient(from 35deg,#FFF0BE 0deg,#B8892E 65deg,#5A3E0E 135deg,#F2D37E 205deg,#8E651E 280deg,#FFF0BE 360deg);
+  box-shadow:0 0 0 1px rgba(40,26,6,.7),0 4px 10px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.55);
   transition:transform .2s var(--ease);
 }
 .mini-clock:hover{transform:scale(1.06)}
@@ -2203,15 +2204,47 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
       </div>
       <div class="titles"><b id="headTitle">오늘</b><span id="headSub">TODAY</span></div>
       <span class="mini-clock" id="hdrClock" title="현재 시각" aria-label="현재 시각">
-        <svg viewBox="0 0 48 52" aria-hidden="true">
-          <!-- 로즈골드 케이스 -->
-          <circle cx="24" cy="26" r="20" fill="url(#okRose)" stroke="#8A5A35" stroke-opacity=".55" stroke-width=".6"/>
-          <circle cx="24" cy="26" r="16.6" fill="url(#okIvory)" stroke="#C08D62" stroke-width=".7"/>
-          <g id="hcTicks" stroke="#8A7458" stroke-width=".6"></g>
-          <g id="ckH" transform="rotate(0 24 26)"><path d="M24 26 L22.2 27.6 L24 14.5 L25.8 27.6 Z" fill="#24407A"/></g>
-          <g id="ckM" transform="rotate(0 24 26)"><path d="M24 26 L22.5 27.4 L24 9 L25.5 27.4 Z" fill="#24407A"/></g>
-          <g id="ckS" transform="rotate(0 24 26)"><line x1="24" y1="30" x2="24" y2="8.6" stroke="#2E4E90" stroke-width=".7" stroke-linecap="round"/></g>
-          <circle cx="24" cy="26" r="1.5" fill="url(#okRose)" stroke="#8A5A35" stroke-width=".3"/>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="hcBrass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF2C6"/>
+              <stop offset="18%" stop-color="#DFB459"/>
+              <stop offset="36%" stop-color="#7A5618"/>
+              <stop offset="52%" stop-color="#F7DC94"/>
+              <stop offset="68%" stop-color="#9A6E22"/>
+              <stop offset="85%" stop-color="#E8C26E"/>
+              <stop offset="100%" stop-color="#6B4A14"/>
+            </linearGradient>
+            <linearGradient id="hcInner" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5E4110"/>
+              <stop offset="45%" stop-color="#D7AD52"/>
+              <stop offset="100%" stop-color="#FFF0BF"/>
+            </linearGradient>
+            <radialGradient id="hcDial" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#FFFDF5"/>
+              <stop offset="58%" stop-color="#F2E4C4"/>
+              <stop offset="88%" stop-color="#DEC898"/>
+              <stop offset="100%" stop-color="#C6A970"/>
+            </radialGradient>
+            <linearGradient id="hcGlass" x1="0" y1="0" x2="0.8" y2="0.9">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+              <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+              <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+            </linearGradient>
+          </defs>
+          <rect x="43.2" y="21.4" width="3.4" height="5.2" rx="1.2" fill="url(#hcBrass)" stroke="#5A3D0E" stroke-width="0.4"/>
+          <circle cx="24" cy="24" r="21.5" fill="url(#hcBrass)" stroke="#4E350B" stroke-width="0.7"/>
+          <circle cx="24" cy="24" r="18.8" fill="url(#hcInner)"/>
+          <circle cx="24" cy="24" r="16.8" fill="url(#hcDial)" stroke="#7E5B1C" stroke-width="0.7"/>
+          <circle cx="24" cy="24" r="15.2" fill="none" stroke="#9C7A3B" stroke-opacity="0.45" stroke-width="0.45"/>
+          <g id="hcTicks" stroke="#5A421B" stroke-width="0.7"></g>
+          <g id="ckH" transform="rotate(0 24 24)"><path d="M24 24 L22.1 25.8 L24 13.5 L25.9 25.8 Z" fill="#1F2E4D" stroke="#0F172A" stroke-width="0.25"/></g>
+          <g id="ckM" transform="rotate(0 24 24)"><path d="M24 24 L22.5 25.6 L24 8.5 L25.5 25.6 Z" fill="#1F2E4D" stroke="#0F172A" stroke-width="0.25"/></g>
+          <g id="ckS" transform="rotate(0 24 24)"><line x1="24" y1="28.5" x2="24" y2="8.2" stroke="#B83227" stroke-width="0.8" stroke-linecap="round"/></g>
+          <circle cx="24" cy="24" r="2.0" fill="url(#hcBrass)" stroke="#5A3D0E" stroke-width="0.4"/>
+          <circle cx="24" cy="24" r="0.7" fill="#3B2708"/>
+          <circle cx="24" cy="24" r="16.8" fill="url(#hcGlass)" pointer-events="none"/>
         </svg>
       </span>
       <span class="mini-clock-txt num" id="hdrClockTxt">--:--:--</span>
@@ -10237,7 +10270,7 @@ function clockInit(){
     let html="";
     for(let i=0;i<12;i++){
       const long=i%3===0;
-      html+=`<line x1="24" y1="${long?12.4:13.4}" x2="24" y2="${long?16.6:15.6}" transform="rotate(${i*30} 24 26)"/>`;
+      html+=`<line x1="24" y1="${long?9.2:10.4}" x2="24" y2="${long?13.2:12.4}" stroke-width="${long?1.2:0.65}" stroke="${long?"#4A3310":"#6E5429"}" transform="rotate(${i*30} 24 24)"/>`;
     }
     ticks.innerHTML=html;
   }
