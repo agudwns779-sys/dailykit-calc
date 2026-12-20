@@ -174,6 +174,22 @@ footer b{color:var(--cream-d);}
 .cta .more{display:block;text-align:center;margin-top:9px;font-size:11.5px;font-weight:700;
   color:var(--cream-d);text-decoration:none;border-top:1px solid var(--line);padding-top:9px;}
 
+/* ---- 처음이면 이거 ---- */
+.start{position:relative;overflow:hidden;background:linear-gradient(160deg,#231A21,#1F1A19 68%);
+  border:1px solid #4A3340;border-radius:16px;padding:12px 12px 11px;margin:6px 0 12px;}
+.start h2{font-size:13.5px;margin:0 0 2px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;}
+.start h2 span{font-size:10px;font-weight:800;color:var(--mint);background:rgba(143,224,181,.15);border-radius:6px;padding:2px 6px;letter-spacing:.02em;}
+.start .sh{font-size:11.5px;color:var(--cream-f);margin:0 0 9px;line-height:1.45;}
+.startgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.startcard{display:flex;flex-direction:column;gap:3px;min-width:0;background:var(--card2);border:1px solid var(--line);
+  border-radius:11px;padding:9px 9px 10px;text-decoration:none;color:var(--cream);}
+.startcard:active{background:#352C29;}
+.startcard .k{font-size:9.5px;font-weight:800;color:var(--coral);letter-spacing:.03em;}
+.startcard b{font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;}
+.startcard .d{font-size:10.5px;color:var(--cream-f);line-height:1.4;word-break:keep-all;}
+.startcard .go{margin-top:auto;padding-top:4px;font-size:10.5px;font-weight:800;color:var(--coral);}
+@media (min-width:820px){ .start{padding:15px 15px 14px;} .start h2{font-size:16px;} .startcard b{font-size:14.5px;} .startcard .d{font-size:12px;} .startcard .go{font-size:12px;} }
+
 /* ---- 사이트 공통 상단 바 ---- */
 .top{position:sticky;top:0;z-index:30;background:rgba(20,16,15,.93);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
@@ -307,7 +323,10 @@ footer b{color:var(--cream-d);}
     <a class="brand2" href="./"><i></i>데일리킷 <small>무료 툴</small></a>
     <nav class="nav2" aria-label="무료 도구">
       <a class="on" href="./" aria-current="page"><span class="lf">생활비 컷</span><span class="sf">생활비</span></a>
+      <a href="13th-paycheck/"><span class="lf">13월 영수증</span><span class="sf">13월</span></a>
       <a href="annual-leave.html"><span class="lf">2027 연차</span><span class="sf">연차</span></a>
+      <a href="fixed-audit-free.html"><span class="lf">고정비 체험</span><span class="sf">고정비</span></a>
+      <a href="officekit-free.html"><span class="lf">오피스킷 체험</span><span class="sf">오피스킷</span></a>
       <a href="five-elements.html"><span class="lf">오행 체험</span><span class="sf">오행</span></a>
       <a class="shop" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">스토어</a>
     </nav>
@@ -322,6 +341,31 @@ footer b{color:var(--cream-d);}
   </header>
 
   <main>
+    <section class="start" id="start">
+      <h2>처음이면 이거 <span>무료 · 설치 없음</span></h2>
+      <p class="sh">오늘 바로 쓸 수 있는 무료 도구 3개부터 골라 보세요.</p>
+      <div class="startgrid">
+        <a class="startcard" href="13th-paycheck/">
+          <span class="k">연말정산</span>
+          <b>13월의 월급 영수증</b>
+          <span class="d">3칸으로 예상 환급금·놓친 공제 3가지</span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="startcard" href="annual-leave.html">
+          <span class="k">2027 휴일</span>
+          <b>황금연휴 계산기</b>
+          <span class="d">연차 2일로 9일 쉬는 조합 찾기</span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="startcard" href="fixed-audit-free.html">
+          <span class="k">고정비</span>
+          <b>고정비 감사 체험판</b>
+          <span class="d">고정비 3개까지 새는 돈 점검</span>
+          <span class="go">열기 →</span>
+        </a>
+      </div>
+    </section>
+
     <section class="hero" aria-live="polite">
       <div class="hero-k">지금 당장 줄일 수 있는 돈</div>
       <div class="big"><span id="cutM">0</span><em>원</em><span class="per">/ 월</span></div>
@@ -442,19 +486,35 @@ footer b{color:var(--cream-d);}
       <h2>이 결과를 1년 장부로 남기고 싶다면</h2>
       <p>체크한 구독·통신·배달·카페를 엑셀 장부 3시트에 그대로 옮겨 12개월 추이로 봅니다. 매크로 없이 수식만 써서 폰 엑셀·구글 시트에서도 열립니다.</p>
       <div class="price"><b>7,900원</b><span>풀패키지 (계산기 + 체크리스트 PDF + 엑셀 장부 3시트)</span></div>
-      <a class="go" href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener">생활비 컷 패키지 받기 (3,900원부터)</a>
+      <a class="go" href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener">생활비 컷 패키지 받기 (7,900원)</a>
       <p class="fine">결제 즉시 자동 발송 · 다운로드 후 단순 변심 환불 불가 · 문의 agudwns779@gmail.com</p>
-      <a class="more" href="https://www.groble.im/products/mDw6rA" target="_blank" rel="noopener">구독·현금흐름 노션 템플릿 (12,900원) — 구독을 표로 정리하고 매달 현금흐름으로 잇기 →</a>
+      <a class="more" href="officekit/">오피스킷 v2.2 — 직장인 올인원 워크시트 (9,900원부터) →</a>
+      <a class="more" href="promokit/">PROMOKIT v1.1 — 전단·홍보카드 1분 제작기 (9,900원부터) →</a>
       <a class="more" href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">데일리킷 다른 자료 보기 (가계부·연차·세금 계산) →</a>
     </section>
 
     <section class="plan" id="tools">
-      <h2>데일리킷 무료 도구 3종</h2>
+      <h2>데일리킷 무료 도구 6종</h2>
       <p class="hint">모두 설치·회원가입 없이 바로 쓰고, 입력값은 기기 밖으로 나가지 않습니다.</p>
       <div class="toolset">
+        <a href="13th-paycheck/">
+          <span class="ic">🧾</span>
+          <span class="tx"><b>13월의 월급 영수증</b><span>2026년 귀속 예상 환급금 · 놓친 공제 3가지</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
         <a href="annual-leave.html">
           <span class="ic">🗓️</span>
           <span class="tx"><b>2027 황금연휴</b><span>연차 2일로 9일 쉬는 조합 찾기</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="fixed-audit-free.html">
+          <span class="ic">🧮</span>
+          <span class="tx"><b>고정비 감사 체험판</b><span>고정비 3개까지 새는 돈 점검</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="officekit-free.html">
+          <span class="ic">🧰</span>
+          <span class="tx"><b>오피스킷 v2.2 무료 풀버전</b><span>도구 34종 · 수식 52종 · 43개 화면 체험</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
         <a href="five-elements.html">
@@ -462,9 +522,31 @@ footer b{color:var(--cream-d);}
           <span class="tx"><b>오행 · 행운번호</b><span>생년월일로 보는 오행 밸런스</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
+        <a href="./">
+          <span class="ic">💸</span>
+          <span class="tx"><b>10초 생활비 컷</b><span>구독·통신·배달·커피에서 줄일 돈 찾기</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="plan" id="store">
+      <h2>데일리킷 정식판 · 스토어</h2>
+      <p class="hint">무료 도구로 답이 부족할 때만 보시면 됩니다. 티어별 가격과 구성은 각 페이지에서 확인할 수 있습니다.</p>
+      <div class="toolset">
+        <a href="officekit/">
+          <span class="ic">🧰</span>
+          <span class="tx"><b>오피스킷 v2.2 3단 티어</b><span>STARTER 9,900 · v2.2 19,000 · ULTIMATE 29,000원</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="promokit/">
+          <span class="ic">📣</span>
+          <span class="tx"><b>PROMOKIT v1.1 3단 티어</b><span>전단·홍보카드 1분 제작기 · 9,900원부터</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
         <a href="https://litt.ly/agudwns779_" target="_blank" rel="noopener">
           <span class="ic">🛍️</span>
-          <span class="tx"><b>데일리킷 스토어</b><span>가계부·연차·만세력·노션</span></span>
+          <span class="tx"><b>데일리킷 스토어</b><span>전체 상품 보기 (가계부·연차·만세력·노션)</span></span>
           <span class="ar" aria-hidden="true">→</span>
         </a>
       </div>
@@ -498,7 +580,12 @@ footer b{color:var(--cream-d);}
       <p style="margin:0 0 6px">이 페이지는 누구나 무료로 쓰는 웹 버전입니다. 같은 계산기의 파일 버전과 엑셀 장부는 <a href="https://litt.ly/agudwns779_/sale/q8AoBJ1" target="_blank" rel="noopener" style="color:var(--coral);font-weight:700">데일리킷 스토어</a>에 있습니다.</p>
       <p style="margin:0 0 6px;display:flex;gap:12px;flex-wrap:wrap">
         <a href="./" style="color:var(--cream-d);font-weight:700">생활비 컷</a>
+        <a href="13th-paycheck/" style="color:var(--cream-d);font-weight:700">13월의 월급 영수증</a>
         <a href="annual-leave.html" style="color:var(--cream-d);font-weight:700">2027 연차 계산기</a>
+        <a href="fixed-audit-free.html" style="color:var(--cream-d);font-weight:700">고정비 감사 체험판</a>
+        <a href="officekit-free.html" style="color:var(--cream-d);font-weight:700">오피스킷 체험판</a>
+        <a href="officekit/" style="color:var(--cream-d);font-weight:700">오피스킷 3단 티어</a>
+        <a href="promokit/" style="color:var(--cream-d);font-weight:700">PROMOKIT</a>
         <a href="five-elements.html" style="color:var(--cream-d);font-weight:700">오행 체험기</a>
         <a href="about.html" style="color:var(--cream-d);font-weight:700">소개</a>
         <a href="privacy.html" style="color:var(--cream-d);font-weight:700">개인정보처리방침</a>
