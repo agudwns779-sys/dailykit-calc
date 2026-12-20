@@ -8190,7 +8190,7 @@ function renderTax(){
   };
   paint();
   $("#txInput").addEventListener("input",paint);
-  $$("#txMode button").forEach(b=>b.addEventListener("click",()=>{txMode=b.dataset.tx;paint()}));
+  $$("#txMode button").forEach(b=>b.addEventListener("click",()=>{txMode=b.dataset.tx;$$("#txMode button").forEach(x=>x.classList.toggle("on",x.dataset.tx===txMode));paint()}));
   const mg=()=>{
     const cost=Number($("#mgCost").value||0), price=Number($("#mgPrice").value||0);
     const margin=price-cost, rate=price?margin/price*100:0, markup=cost?margin/cost*100:0;
@@ -8412,7 +8412,7 @@ function renderTextCount(){
   const t=$("#tcIn").value||"";
   const withSpace=[...t].length, noSpace=[...t.replace(/\s/g,"")].length;
   const words=t.trim()?t.trim().split(/\s+/).length:0, lines=t?t.split("\n").length:0;
-  const bytes=utf8=byteLen(t,false), bytesEuc=byteLen(t,true);
+  const bytes=byteLen(t,false), bytesEuc=byteLen(t,true);
   const sms=bytesEuc<=90?"SMS (90바이트 이내)":bytesEuc<=2000?"LMS (2,000바이트 이내)":"MMS · 분할 발송";
   $("#tcStats").innerHTML=[
     ["공백 포함",fmtNum(withSpace),"자",`UTF-8 ${fmtNum(bytes)}B`],
@@ -8932,7 +8932,8 @@ function renderBackup(){
 }
 function collectAll(){
   return{app:"officekit",version:2,exported:new Date().toISOString(),data:{
-    sch,notes,tasks,sheet,hr,stock,mets,focus:focusLog,top3,docs:docsData,mail:mailData,pay:payData,prefs,profile,phonebook:pbData}};
+    sch,notes,tasks,sheet,hr,stock,mets,focus:focusLog,top3,docs:docsData,mail:mailData,pay:payData,prefs,profile,phonebook:pbData,
+    int:{area:S.get("wk.int.area",null),wall:S.get("wk.int.wall",null),floor:S.get("wk.int.floor",null),quote:S.get("wk.int.quote",null),qvat:S.get("wk.int.quote.vat","add")}}};
 }
 $("#bkExport").addEventListener("click",()=>{
   const all=collectAll();
@@ -8958,6 +8959,8 @@ function readableLines(d){
   if(Array.isArray(d.notes)&&d.notes.length){add(`[기록] ${d.notes.length}건`,...d.notes.map(n=>`  · ${n.date||""} ${n.title||""}`))}
   if(Array.isArray(d.phonebook)&&d.phonebook.length){add(`[전화번호부] ${d.phonebook.length}곳`,...d.phonebook.map(p=>`  · ${p.company||""} ${p.name||""} ${p.phone||""}`))}
   if(Array.isArray(d.mets)&&d.mets.length){add(`[지표] ${d.mets.length}건`)}
+  if(d.int&&d.int.area){add("[인테리어 면적]",`  · 바닥 ${d.int.area.floor||0}㎡ · 벽 ${d.int.area.wall||0}㎡ · ${Math.round((d.int.area.py||0)*100)/100}평`)}
+  if(d.int&&Array.isArray(d.int.quote)&&d.int.quote.length){add(`[인테리어 견적] ${d.int.quote.length}개 항목`,...d.int.quote.map(r=>`  · ${r.name||""} ${r.qty||0}${r.unit||""} × ${won(r.price)}원`))}
   return L;
 }
 function parseSaved(text){
@@ -8990,6 +8993,11 @@ $("#bkFile").addEventListener("change",e=>{
         if(d.pay)S.set(KEY.pay,payData=d.pay);
         if(d.profile)S.set(KEY.profile,profile=d.profile);
         if(d.phonebook)S.set("wk.phonebook",pbData=d.phonebook);
+        if(d.int){
+          ["area","wall","floor","quote"].forEach(k=>{ if(d.int[k]!=null) S.set("wk.int."+k,d.int[k]); });
+          if(d.int.qvat!=null) S.set("wk.int.quote.vat",d.int.qvat);
+          try{ intAreaLoad(); intWallLoad(); intFloorLoad(); renderIntQuote(); }catch(e){}
+        }
         if(d.prefs){prefs=Object.assign(prefs,d.prefs);S.set(KEY.prefs,prefs);setTheme(prefs.theme,false)}
         toast("복원했습니다");go("home");
       },{ok:"덮어쓰기"});
@@ -10961,6 +10969,5 @@ function onRouteChange(id) {
   document.getElementById("lockCode2").addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("lockGo2").click(); });
 })();
 </script>
-
 
 </html>

@@ -1661,6 +1661,18 @@ html[data-route="home"] .nav-btn.home{opacity:.34}
 }
 .free-banner b{font-family:var(--mono);letter-spacing:.1em;color:var(--accent2)}
 .free-banner span{color:var(--wood-ink2)}
+/* ── 무료 → 정식판 비교 카드 (2026-12-20) ── */
+.free-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 10px}
+.fc-col{padding:11px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:color-mix(in srgb,var(--cell2) 88%,transparent);color:var(--cell-ink);font-size:11.5px;line-height:1.5;min-width:0}
+.fc-col.pro{border-color:color-mix(in srgb,var(--accent) 62%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--cell2) 90%,transparent))}
+.fc-col b{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;margin-bottom:6px}
+.fc-col b em{font-style:normal;font-weight:800;color:var(--glyph);font-family:var(--mono);font-size:11px;white-space:nowrap}
+.fc-col ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.fc-col li{position:relative;padding-left:13px}
+.fc-col li::before{content:"✓";position:absolute;left:0;color:var(--glyph);font-weight:800}
+.fc-col.pro li::before{content:"+"}
+.fc-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;width:100%;height:32px;border-radius:8px;text-decoration:none;font-weight:800;font-size:11.5px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#221704;border:1px solid color-mix(in srgb,#000 18%,transparent)}
+@media (max-width:620px){.free-compare{grid-template-columns:1fr;gap:8px}.fc-col{padding:10px 11px}}
 
 /* ── ② 인테리어 실무 ────────────────────────────────────────── */
 .istats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
@@ -2280,6 +2292,13 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
           </div>
         </div>
         <div class="free-banner" role="note"><b>DAILYKIT 무료 풀버전</b><span>결제·잠금 없이 전 도구 사용 — 인테리어 실무 4종 · 사격장 · 수식 52종 · 기록 저장/불러오기까지 그대로. 피드백은 언제든 환영합니다.</span></div>
+        <div class="free-compare" id="freeCompare" role="note" aria-label="무료 풀버전과 정식판 비교">
+          <div class="fc-col"><b>무료 풀버전 <em>지금 화면 · 0원</em></b>
+            <ul><li>43화면 · 34종 도구 전부</li><li>인테리어 실무 4종 · 수식 52종</li><li>기록 저장·불러오기 (이 브라우저)</li><li>결제·잠금·회원가입 없음</li></ul></div>
+          <div class="fc-col pro"><b>정식판 <em>19,000원</em></b>
+            <ul><li>구매자 인증코드 잠금판 HTML</li><li>사용설명서 PDF · 안내문 포함</li><li>오프라인 패키지 ZIP</li></ul>
+            <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 보기 19,000원 →</a></div>
+        </div>
         <div id="shelfTools" class="shelf-tools">
           <span class="cnt" id="shelfCnt">도구 선반</span>
           <button class="btn sm ghost" data-shall="open">전체 펼치기</button>
@@ -8250,7 +8269,7 @@ function renderTax(){
   };
   paint();
   $("#txInput").addEventListener("input",paint);
-  $$("#txMode button").forEach(b=>b.addEventListener("click",()=>{txMode=b.dataset.tx;paint()}));
+  $$("#txMode button").forEach(b=>b.addEventListener("click",()=>{txMode=b.dataset.tx;$$("#txMode button").forEach(x=>x.classList.toggle("on",x.dataset.tx===txMode));paint()}));
   const mg=()=>{
     const cost=Number($("#mgCost").value||0), price=Number($("#mgPrice").value||0);
     const margin=price-cost, rate=price?margin/price*100:0, markup=cost?margin/cost*100:0;
@@ -8472,7 +8491,7 @@ function renderTextCount(){
   const t=$("#tcIn").value||"";
   const withSpace=[...t].length, noSpace=[...t.replace(/\s/g,"")].length;
   const words=t.trim()?t.trim().split(/\s+/).length:0, lines=t?t.split("\n").length:0;
-  const bytes=utf8=byteLen(t,false), bytesEuc=byteLen(t,true);
+  const bytes=byteLen(t,false), bytesEuc=byteLen(t,true);
   const sms=bytesEuc<=90?"SMS (90바이트 이내)":bytesEuc<=2000?"LMS (2,000바이트 이내)":"MMS · 분할 발송";
   $("#tcStats").innerHTML=[
     ["공백 포함",fmtNum(withSpace),"자",`UTF-8 ${fmtNum(bytes)}B`],
@@ -8992,7 +9011,8 @@ function renderBackup(){
 }
 function collectAll(){
   return{app:"officekit",version:2,exported:new Date().toISOString(),data:{
-    sch,notes,tasks,sheet,hr,stock,mets,focus:focusLog,top3,docs:docsData,mail:mailData,pay:payData,prefs,profile,phonebook:pbData}};
+    sch,notes,tasks,sheet,hr,stock,mets,focus:focusLog,top3,docs:docsData,mail:mailData,pay:payData,prefs,profile,phonebook:pbData,
+    int:{area:S.get("wk.int.area",null),wall:S.get("wk.int.wall",null),floor:S.get("wk.int.floor",null),quote:S.get("wk.int.quote",null),qvat:S.get("wk.int.quote.vat","add")}}};
 }
 $("#bkExport").addEventListener("click",()=>{
   const all=collectAll();
@@ -9018,6 +9038,8 @@ function readableLines(d){
   if(Array.isArray(d.notes)&&d.notes.length){add(`[기록] ${d.notes.length}건`,...d.notes.map(n=>`  · ${n.date||""} ${n.title||""}`))}
   if(Array.isArray(d.phonebook)&&d.phonebook.length){add(`[전화번호부] ${d.phonebook.length}곳`,...d.phonebook.map(p=>`  · ${p.company||""} ${p.name||""} ${p.phone||""}`))}
   if(Array.isArray(d.mets)&&d.mets.length){add(`[지표] ${d.mets.length}건`)}
+  if(d.int&&d.int.area){add("[인테리어 면적]",`  · 바닥 ${d.int.area.floor||0}㎡ · 벽 ${d.int.area.wall||0}㎡ · ${Math.round((d.int.area.py||0)*100)/100}평`)}
+  if(d.int&&Array.isArray(d.int.quote)&&d.int.quote.length){add(`[인테리어 견적] ${d.int.quote.length}개 항목`,...d.int.quote.map(r=>`  · ${r.name||""} ${r.qty||0}${r.unit||""} × ${won(r.price)}원`))}
   return L;
 }
 function parseSaved(text){
@@ -9050,6 +9072,11 @@ $("#bkFile").addEventListener("change",e=>{
         if(d.pay)S.set(KEY.pay,payData=d.pay);
         if(d.profile)S.set(KEY.profile,profile=d.profile);
         if(d.phonebook)S.set("wk.phonebook",pbData=d.phonebook);
+        if(d.int){
+          ["area","wall","floor","quote"].forEach(k=>{ if(d.int[k]!=null) S.set("wk.int."+k,d.int[k]); });
+          if(d.int.qvat!=null) S.set("wk.int.quote.vat",d.int.qvat);
+          try{ intAreaLoad(); intWallLoad(); intFloorLoad(); renderIntQuote(); }catch(e){}
+        }
         if(d.prefs){prefs=Object.assign(prefs,d.prefs);S.set(KEY.prefs,prefs);setTheme(prefs.theme,false)}
         toast("복원했습니다");go("home");
       },{ok:"덮어쓰기"});
