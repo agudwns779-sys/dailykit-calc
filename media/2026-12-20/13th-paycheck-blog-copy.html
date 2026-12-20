@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>clipboard helper — 13th paycheck blog</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:sans-serif}textarea{width:100vw;height:80vh;background:#1b1b1b;color:#9f9;font-size:13px;border:1px solid #444}#s{padding:8px 14px;font-size:16px;display:flex;gap:12px;align-items:center}button{padding:10px 16px;font-size:16px;cursor:pointer}</style></head>
+<body><div id="s"><span id="st">loading…</span><button id="b" onclick="copyAll()">전체 선택 + 복사</button></div>
+<textarea id="t" spellcheck="false"></textarea>
+<script>
+fetch('https://raw.githubusercontent.com/agudwns779-sys/dailykit-calc/main/media/2026-12-20/13th-paycheck-blog-2026-12-20.html?ts='+Date.now())
+ .then(r=>r.text()).then(t=>{document.getElementById('t').value=t;document.getElementById('st').textContent='loaded '+t.length+' chars';})
+ .catch(e=>{document.getElementById('st').textContent='ERR '+e;});
+function copyAll(){var ta=document.getElementById('t');ta.focus();ta.select();var ok=document.execCommand('copy');document.getElementById('st').textContent+=' · copied '+ok;}
+</script></body></html>
