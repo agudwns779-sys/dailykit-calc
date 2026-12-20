@@ -273,7 +273,7 @@ html[data-theme="sage"] .cabinet::before{
 }
 html[data-theme="sage"] .cabinet::before{opacity:.22}
 .cornice{
-  position:relative;z-index:1;
+  position:relative;z-index:35;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   padding:4px 8px 12px;
   border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
@@ -770,7 +770,7 @@ html[data-theme="charcoal"] .tag.edu,html[data-theme="navy"] .tag.edu{color:#BBA
 .search-wrap input[type=search]::placeholder{color:var(--ink3)!important;opacity:1}
 .search-wrap{position:relative}
 .search-drop{
-  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:70;
   background:var(--panel);border:1px solid var(--line2);border-radius:10px;
   box-shadow:var(--shadow);padding:5px;max-height:56vh;overflow:auto;
 }
@@ -7093,18 +7093,26 @@ function navSync(){
   if(f){const can=navIdx<navStack.length-1;f.disabled=!can;f.classList.toggle("off",!can)}
   if(p)p.textContent=`${navIdx+1}/${navStack.length}`;
 }
+const navScroll={};
+const navStackScroll=[0];
 function navPush(id){
   if(navStack[navIdx]===id)return;
   navStack=navStack.slice(0,navIdx+1);
   navStack.push(id);
-  if(navStack.length>NAV_MAX)navStack=navStack.slice(navStack.length-NAV_MAX);
+  navStackScroll.length=navStack.length;
+  navStackScroll[navStack.length-1]=0;
+  if(navStack.length>NAV_MAX){const d=navStack.length-NAV_MAX;navStack=navStack.slice(d);navStackScroll.splice(0,d);}
   navIdx=navStack.length-1;
   navSync();
 }
 function navTo(idx,syncBrowser){
   if(idx<0||idx>=navStack.length)return;
+  const curY=window.scrollY||document.documentElement.scrollTop||0;
+  if(currentTool)navScroll[currentTool]=curY;
+  navStackScroll[navIdx]=curY;
   navIdx=idx;
-  go(navStack[idx],{push:false,fromHistory:true});
+  const sy=(typeof navStackScroll[idx]==="number")?navStackScroll[idx]:(navScroll[navStack[idx]]||0);
+  go(navStack[idx],{push:false,fromHistory:true,scrollY:sy});
   if(syncBrowser){try{history.replaceState({ok:navStack[idx],i:navIdx},"",navStack[idx]==="home"?"#":("#"+navStack[idx]))}catch(e){}}
 }
 function navBack(){
@@ -7114,6 +7122,11 @@ function navBack(){
 function navFwd(){ if(navIdx<navStack.length-1)navTo(navIdx+1,true); else toast("앞으로 갈 화면이 없습니다"); }
 function go(id,opt){
   opt=opt||{};
+  if(currentTool&&!opt.fromHistory){
+    const curY=window.scrollY||document.documentElement.scrollTop||0;
+    navScroll[currentTool]=curY;
+    navStackScroll[navIdx]=curY;
+  }
   currentTool=id;
   const home=(id==="home");
   document.documentElement.dataset.route=home?"home":"tool";
@@ -7129,7 +7142,9 @@ function go(id,opt){
   }else{
     renderView(id);
   }
-  window.scrollTo({top:0,behavior:"instant"});
+  const targetY=opt.fromHistory?(typeof opt.scrollY==="number"?opt.scrollY:(navScroll[id]||0)):0;
+  window.scrollTo({top:targetY,behavior:"instant"});
+  requestAnimationFrame(()=>window.scrollTo({top:targetY,behavior:"instant"}));
   if(!opt.fromHistory){navPush(id);}
   navSync();
   if(!opt.fromHistory){
@@ -9093,14 +9108,17 @@ function doSearch(q){
     return{it,score};
   }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,14);
   box.hidden=false;
-  box.innerHTML=hits.length?hits.map(({it},i)=>`<button class="sr-item" data-si="${i}">
+  box.innerHTML=hits.length?hits.map(({it},i)=>`<button type="button" class="sr-item" data-si="${i}">
       <span class="sr-type">${it.type}</span>
       <span class="sr-txt"><b>${esc(it.label)}</b><small>${esc(it.sub||"")}</small></span>
       <span class="sr-go">↵</span></button>`).join("")
     :`<div class="empty" style="padding:14px">'${esc(q)}' 결과가 없습니다.</div>`;
-  $$(".sr-item",box).forEach((b,i)=>b.addEventListener("click",()=>{
-    hits[i].it.act();box.hidden=true;$("#searchInput").value="";
-  }));
+  $$(".sr-item",box).forEach((b,i)=>{
+    b.addEventListener("mousedown",e=>e.preventDefault());
+    b.addEventListener("click",()=>{
+      hits[i].it.act();box.hidden=true;$("#searchInput").value="";
+    });
+  });
 }
 
 /* ---------------- boot ---------------- */
