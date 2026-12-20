@@ -2136,6 +2136,191 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
   .rg-fp-knife{width:100%}
   .rg-reticle{width:54px;height:54px;margin:-27px 0 0 -27px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   OFFICEKIT v2.2 — 신규 실무 4종 스타일 (app7)
+   ① 전자서명 · 직인 도장  ② 두 표 대조기
+   ③ 퇴직금 · 연차수당      ④ 팔레트 · CBM 적재
+   모든 색은 테마 토큰(--panel·--ink·--accent·--ok·--bad·--warn)만 써서
+   월넛 + 단색 4종 테마에서 대비가 유지되게 합니다.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── ① 전자서명 · 직인 도장 ─────────────────────────────────── */
+.sg-file{margin-top:0}
+.sg-stage-wrap{
+  margin-top:9px;padding:8px;border-radius:11px;
+  background:color-mix(in srgb,var(--ink) 5%,var(--panel2));
+  border:1px solid var(--line);
+}
+.sg-stage{
+  position:relative;width:100%;background:#FFFFFF;border-radius:6px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);touch-action:pan-y;
+}
+.sg-doc{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.sg-item{
+  position:absolute;border:1.5px dashed transparent;border-radius:4px;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;
+}
+.sg-item img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sg-item:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.sg-item.sel{
+  border-color:var(--accent);border-style:solid;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);
+  cursor:grabbing;
+}
+.sg-item.sel::after{
+  content:"";position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--panel);pointer-events:none;
+}
+.sg-sel{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:9px;padding:8px 10px;border-radius:10px;
+  background:color-mix(in srgb,var(--accent) 10%,var(--panel2));
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+}
+.sg-sel[hidden]{display:none}
+.sg-sel > b{font-size:12px;color:var(--ink);padding-bottom:7px;white-space:nowrap}
+.sg-mini{display:flex;flex-direction:column;gap:2px;font-size:10px;font-weight:600;color:var(--ink2);width:64px}
+.sg-mini.wide{flex:1;min-width:120px}
+.sg-mini input[type=number]{padding:5px 6px;font-size:12px}
+.sg-mini input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--accent);height:30px}
+.sg-pad-wrap{
+  background:var(--input);border:1.5px dashed var(--line2);border-radius:10px;overflow:hidden;
+}
+.sg-pad{
+  display:block;width:100%;height:auto;aspect-ratio:640/220;touch-action:none;cursor:crosshair;background:transparent;
+}
+.sg-stamp-row{display:flex;gap:11px;align-items:flex-start;margin-top:4px}
+.sg-stamp-prev{
+  width:168px;height:168px;flex:0 0 168px;border-radius:11px;overflow:hidden;
+  border:1px solid var(--line2);display:grid;place-items:center;
+  background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 7%,var(--panel)) 0% 25%,var(--panel) 0% 50%) 50% / 16px 16px;
+}
+.sg-stamp-prev canvas{display:block;width:100%;height:100%}
+.sg-stamp-side{flex:1;min-width:0}
+@media (max-width:560px){
+  .sg-stamp-row{flex-direction:column}
+  .sg-stamp-prev{width:138px;height:138px;flex:0 0 138px;align-self:center}
+  .sg-stamp-side{width:100%}
+}
+
+/* ── ② 두 표 대조기 ─────────────────────────────────────────── */
+.df-ta{
+  font-family:var(--mono);font-size:12px;line-height:1.6;min-height:168px;white-space:pre;overflow:auto;
+}
+.df-out{display:flex;flex-direction:column;gap:6px}
+.df-row{
+  display:grid;grid-template-columns:84px minmax(80px,170px) minmax(0,1fr);gap:9px;align-items:start;
+  padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);
+}
+.df-row.add{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--panel2))}
+.df-row.del{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel2))}
+.df-row.chg{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--panel2))}
+.df-row.same{opacity:.82}
+.df-badge{
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;
+  padding:3px 7px;border-radius:6px;white-space:nowrap;border:1px solid transparent;line-height:1.3;
+}
+.df-badge.add{color:var(--ok);background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 38%,transparent)}
+.df-badge.del{color:var(--bad);background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 38%,transparent)}
+.df-badge.chg{color:var(--warn);background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 38%,transparent)}
+.df-badge.same{color:var(--ink2);background:color-mix(in srgb,var(--ink3) 12%,transparent);border-color:var(--line2)}
+.df-key{
+  font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--ink);word-break:break-all;padding-top:2px;
+}
+.df-detail{font-size:12px;color:var(--ink2);line-height:1.65;min-width:0;display:flex;flex-direction:column;gap:3px}
+.df-line{display:flex;flex-wrap:wrap;gap:5px;align-items:baseline}
+.df-col{font-weight:700;color:var(--ink)}
+.df-old{color:var(--bad);text-decoration:line-through;font-family:var(--mono);word-break:break-all}
+.df-arrow{color:var(--ink3);font-weight:700}
+.df-new{color:var(--ok);font-weight:800;font-family:var(--mono);word-break:break-all}
+.df-kv{font-family:var(--mono);font-size:11.5px;color:var(--ink2);word-break:break-all}
+.df-kv b{color:var(--ink);font-weight:700}
+@media (max-width:560px){
+  .df-row{grid-template-columns:auto minmax(0,1fr);gap:5px 8px}
+  .df-key{grid-column:2;padding-top:1px}
+  .df-detail{grid-column:1/-1}
+}
+
+/* ── ④ 팔레트 · CBM 적재 ───────────────────────────────────── */
+.pl-canvas-wrap{
+  padding:6px;border-radius:11px;background:color-mix(in srgb,var(--ink) 4%,var(--panel2));
+  border:1px solid var(--line);
+}
+.pl-cv{display:block;width:100%;height:auto;border-radius:7px}
+.pl-legend{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:7px;font-size:11px;color:var(--ink2)}
+.pl-legend > span{display:inline-flex;align-items:center;white-space:nowrap}
+.pl-sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px}
+.pl-sw.a{background:var(--accent)}
+.pl-sw.b{background:var(--ok)}
+
+/* ── 서명 문서 인쇄 ─────────────────────────────────────────── */
+#printRoot{display:none}
+@media print{
+  #printRoot{display:block !important}
+  #printRoot img{display:block;width:100%;max-width:100%;height:auto}
+  @page{size:A4;margin:10mm}
+}
+
+/* ── 테마별 글씨 대비 보정 (월넛 + 단색 4종 공통 4.5:1 이상) ─────── */
+.panel h2 .k{color:var(--ink2);border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#view-esign .tiny,#view-tablediff .tiny,#view-severance .tiny,#view-pallet .tiny{color:var(--ink2)}
+#view-esign .file-drop .fd-btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#view-esign .file-drop .fd-name{color:var(--ink2)}
+#view-esign .file-drop:hover{border-color:var(--accent)}
+#view-esign .conv-out{color:var(--ink)}
+.df-row.add{background:color-mix(in srgb,var(--ok) 5%,var(--panel2));border-left-color:var(--ok)}
+.df-row.del{background:color-mix(in srgb,var(--bad) 5%,var(--panel2));border-left-color:var(--bad)}
+.df-row.chg{background:color-mix(in srgb,var(--warn) 6%,var(--panel2));border-left-color:var(--warn)}
+.df-row.same{opacity:1;background:color-mix(in srgb,var(--ink) 3%,var(--panel2))}
+.df-badge.add{color:color-mix(in srgb,var(--ok) 72%,var(--ink))}
+.df-badge.del{color:color-mix(in srgb,var(--bad) 72%,var(--ink))}
+.df-badge.chg{color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.df-new{color:color-mix(in srgb,var(--ok) 70%,var(--ink))}
+.df-old{color:color-mix(in srgb,var(--bad) 74%,var(--ink))}
+.df-arrow{color:var(--ink2)}
+.sv-break .ol.big{color:var(--ink);font-weight:700}
+.sv-break .ol.big b{color:var(--ink);font-weight:800}
+.df-h2{flex-wrap:wrap;row-gap:6px}
+@media (max-width:560px){
+  .df-h2{font-size:14px}
+  .df-h2 .sp{display:none}
+  .df-h2 .btn{flex:1 1 30%;min-width:0;padding:5px 6px;font-size:11px}
+}
+/* 월넛 테마: 밝은 패널 위 요약 카드 보조 글씨가 금색(wood-ink2)이라 흐리던 문제 보정 */
+html[data-theme="walnut"] .istat .lb,
+html[data-theme="walnut"] .istat .vl small,
+html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
+
+/* ── 무료 풀버전 상·하단 정식판 안내 바 + 비교 카드 (2026-12-21) ── */
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 12px 0;padding:9px 12px;border-radius:11px;
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  color:var(--ink);font-size:12px;line-height:1.5}
+.pbar.foot{margin:14px 12px 6px}
+.pbar .pb-ico{color:var(--accent);font-size:12px}
+.pbar .pb-t{flex:1;min-width:180px;margin:0}
+.pbar .pb-t b{color:var(--ink)}
+.pbar .pb-t span{color:var(--ink2)}
+.pb-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 13px;border-radius:8px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:11.5px;text-decoration:none;white-space:nowrap}
+.pb-btn:hover{background:var(--accent2)}
+.upsell-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 12px 0;padding:8px 12px;border-radius:10px;
+  border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--ink);font-size:11.5px;
+  background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.upsell-line b{color:var(--ink)}
+.upsell-line .up-price{color:var(--ink2);font-family:var(--mono);font-size:11px}
+.upsell-line a{margin-left:auto;padding:6px 11px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;text-decoration:none;white-space:nowrap}
+.free-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 10px}
+.fc-col{padding:11px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:color-mix(in srgb,var(--cell2) 88%,transparent);color:var(--cell-ink);font-size:11.5px;line-height:1.5;min-width:0}
+.fc-col.pro{border-color:color-mix(in srgb,var(--accent) 62%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--cell2) 90%,transparent))}
+.fc-col b{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;margin-bottom:6px}
+.fc-col b em{font-style:normal;font-weight:800;color:var(--glyph);font-family:var(--mono);font-size:11px;white-space:nowrap}
+.fc-col ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.fc-col li{position:relative;padding-left:13px}
+.fc-col li::before{content:"✓";position:absolute;left:0;color:var(--glyph);font-weight:800}
+.fc-col.pro li::before{content:"+"}
+.fc-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;width:100%;height:32px;border-radius:8px;text-decoration:none;font-weight:800;font-size:11.5px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-ink);border:1px solid color-mix(in srgb,#000 18%,transparent)}
+@media (max-width:620px){.free-compare{grid-template-columns:1fr;gap:8px}.fc-col{padding:10px 11px}}
 </style>
 <script>window.OK_FREE=false;window.OK_FREE_FULL=true;</script>
 
@@ -2281,10 +2466,10 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
             <span class="theme-name" id="themeName">월넛 & 브래스</span>
           </div>
         </div>
-        <div class="free-banner" role="note"><b>DAILYKIT 무료 풀버전</b><span>결제·잠금 없이 전 도구 사용 — 인테리어 실무 4종 · 사격장 · 수식 52종 · 기록 저장/불러오기까지 그대로. 피드백은 언제든 환영합니다.</span></div>
+        <div class="free-banner" role="note"><b>DAILYKIT 무료 풀버전</b><span>결제·잠금 없이 전 도구 사용 — 인테리어 실무 4종 · 전자서명·표 대조·퇴직금·팔레트 적재 4종 · 사격장 · 수식 52종 · 기록 저장/불러오기까지 그대로. 피드백은 언제든 환영합니다.</span></div>
         <div class="free-compare" id="freeCompare" role="note" aria-label="무료 풀버전과 정식판 비교">
           <div class="fc-col"><b>무료 풀버전 <em>지금 화면 · 0원</em></b>
-            <ul><li>43화면 · 34종 도구 전부</li><li>인테리어 실무 4종 · 수식 52종</li><li>기록 저장·불러오기 (이 브라우저)</li><li>결제·잠금·회원가입 없음</li></ul></div>
+            <ul><li>47화면 · 38종 도구 전부</li><li>인테리어 4종 · 신규 실무 4종 · 수식 52종</li><li>기록 저장·불러오기 (이 브라우저)</li><li>결제·잠금·회원가입 없음</li></ul></div>
           <div class="fc-col pro"><b>정식판 <em>19,000원</em></b>
             <ul><li>구매자 인증코드 잠금판 HTML</li><li>사용설명서 PDF · 안내문 포함</li><li>오프라인 패키지 ZIP</li></ul>
             <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 보기 19,000원 →</a></div>
@@ -4143,6 +4328,223 @@ margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0);border:0!impo
         </div>
         <div id="iqSheet" class="iq-sheet" aria-hidden="true"></div>
         <div class="print-only" id="iqPrintArea"></div>
+      </section>
+
+
+
+      <!-- ══════════ v2.2 신규 실무 4종 (app7) ══════════ -->
+
+      <!-- 1. 전자서명 · 직인 도장 -->
+      <section class="view" id="view-esign">
+        <div class="vhead"><div><h1>전자서명 · 직인 도장</h1><p>계약서·견적서 이미지 위에 자필 서명, 빨간 회사 직인, 오늘 날짜 도장을 올려 한 장의 PNG로 저장하거나 인쇄합니다. 이미지는 이 브라우저 밖으로 나가지 않습니다.</p></div><div class="sub">E-SIGN &amp; STAMP</div></div>
+        <div class="istats" id="sgStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>1 · 문서 <span class="k">DOCUMENT</span><span class="sp"></span><span class="tiny" id="sgDocName">기본 샘플 견적서</span></h2>
+            <div class="row" style="align-items:center">
+              <label class="file-drop sg-file" for="sgFile" style="flex:1;margin-top:0">
+                <span class="fd-btn">이미지 고르기</span>
+                <span class="fd-name">계약서 · 견적서 PNG / JPG</span>
+              </label>
+              <input type="file" id="sgFile" accept="image/png,image/jpeg,image/webp" class="vh">
+              <button class="btn" id="sgSample" style="flex:0 0 auto">샘플 견적서</button>
+            </div>
+            <div class="sg-stage-wrap">
+              <div class="sg-stage" id="sgStage" aria-label="문서 서명 배치 영역"></div>
+            </div>
+            <div class="sg-sel" id="sgSel" hidden>
+              <b id="sgSelName">선택</b>
+              <label class="sg-mini"><span>X %</span><input type="number" id="sgX" min="-20" max="120" step="1" inputmode="decimal"></label>
+              <label class="sg-mini"><span>Y %</span><input type="number" id="sgY" min="-20" max="120" step="1" inputmode="decimal"></label>
+              <label class="sg-mini wide"><span>크기</span><input type="range" id="sgSize" min="6" max="70" step="1"></label>
+              <button class="btn sm danger" id="sgDel">삭제</button>
+            </div>
+            <div class="chipbar" style="margin-top:9px">
+              <button class="btn primary" id="sgPng">PNG로 저장</button>
+              <button class="btn" id="sgPrint">인쇄 · PDF 저장</button>
+              <button class="btn ghost" id="sgClearAll">배치 비우기</button>
+            </div>
+            <p class="tiny" id="sgMsg" style="margin-top:7px">문서 위 도장을 끌어 위치를 옮기세요. 도장을 누르면 아래에서 크기와 X/Y 좌표를 정확히 맞출 수 있습니다.</p>
+          </div>
+          <div class="panel">
+            <h2>2 · 자필 서명 <span class="k">SIGNATURE</span></h2>
+            <div class="sg-pad-wrap"><canvas id="sgPad" class="sg-pad" width="640" height="220" aria-label="손글씨 서명 패드"></canvas></div>
+            <div class="chipbar" style="margin-top:8px;align-items:center">
+              <button class="btn" id="sgPadClear">지우기</button>
+              <button class="btn primary" id="sgPadUse">서명 찍기 →</button>
+              <span class="tiny" id="sgPadMsg">마우스나 손가락으로 서명하세요</span>
+            </div>
+            <div class="hr"></div>
+            <h2>3 · 회사 직인 만들기 <span class="k">STAMP</span></h2>
+            <div class="row">
+              <div class="field" style="flex:2"><label class="f" for="sgCo">회사명 · 상호</label><input type="text" id="sgCo" value="데일리킷" maxlength="18" autocomplete="off"></div>
+              <div class="field"><label class="f" for="sgShape">모양</label><select id="sgShape"><option value="circle" selected>원형</option><option value="square">사각</option></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="sgMid">가운데 문구</label><input type="text" id="sgMid" value="인" maxlength="4" autocomplete="off"></div>
+              <div class="field"><label class="f" for="sgBottom">아래 문구</label><input type="text" id="sgBottom" value="대표이사" maxlength="10" autocomplete="off"></div>
+            </div>
+            <div class="sg-stamp-row">
+              <div class="sg-stamp-prev"><canvas id="sgStampCv" width="360" height="360" aria-label="직인 미리보기"></canvas></div>
+              <div class="sg-stamp-side">
+                <div class="rows-out">
+                  <div class="ol"><span>도장 색</span><b>인주 빨강</b></div>
+                  <div class="ol"><span>배경</span><b>투명 PNG</b></div>
+                </div>
+                <button class="btn primary" id="sgStampUse" style="margin-top:8px;width:100%">직인 찍기 →</button>
+                <div class="hr"></div>
+                <h2 style="margin-bottom:6px">4 · 날짜 도장 <span class="k">DATE</span></h2>
+                <div class="field" style="margin-bottom:6px"><label class="f" for="sgDateColor">색</label>
+                  <select id="sgDateColor"><option value="#C8281E" selected>빨강</option><option value="#1D4ED8">파랑</option><option value="#1F2937">검정</option></select>
+                </div>
+                <div class="conv-out" id="sgDateOut">—</div>
+                <button class="btn" id="sgDateUse" style="width:100%;margin-top:7px">오늘 날짜 찍기 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 두 표 대조기 -->
+      <section class="view" id="view-tablediff">
+        <div class="vhead"><div><h1>두 표 대조기</h1><p>엑셀·구글시트에서 복사한 기존 표(A)와 최신 표(B)를 붙여넣으면 추가·삭제·변경된 행만 뽑아 색상 배지로 보여 줍니다. 바뀐 내용만 표·CSV로 바로 복사하세요.</p></div><div class="sub">TABLE DIFF</div></div>
+        <div class="istats" id="dfStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>A · 기존 표 <span class="k">BEFORE</span><span class="sp"></span><span class="tiny" id="dfACount">0행</span></h2>
+            <textarea id="dfA" class="df-ta" rows="9" spellcheck="false" placeholder="엑셀에서 복사한 기존 표를 붙여넣으세요. (Ctrl+V)"></textarea>
+          </div>
+          <div class="panel">
+            <h2>B · 최신 표 <span class="k">AFTER</span><span class="sp"></span><span class="tiny" id="dfBCount">0행</span></h2>
+            <textarea id="dfB" class="df-ta" rows="9" spellcheck="false" placeholder="최신 표를 붙여넣으세요. (Ctrl+V)"></textarea>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:11px">
+          <h2>대조 기준 <span class="k">MATCH KEY</span></h2>
+          <div class="row" style="align-items:flex-end">
+            <div class="field" style="flex:2;margin-bottom:0"><label class="f" for="dfKey">기준 키 (행을 짝지을 열)</label><select id="dfKey"><option value="-1">행 번호 기준 (순서대로)</option></select></div>
+            <div class="field" style="flex:0 0 auto;margin-bottom:0"><button class="btn primary" id="dfRun">대조하기</button></div>
+            <div class="field" style="flex:0 0 auto;margin-bottom:0"><button class="btn ghost" id="dfSample">샘플</button></div>
+            <div class="field" style="flex:0 0 auto;margin-bottom:0"><button class="btn danger" id="dfClear">비우기</button></div>
+          </div>
+          <div class="chipbar" style="margin-top:9px;align-items:center">
+            <label class="check"><input type="checkbox" id="dfHead" checked> 첫 줄은 제목(헤더)</label>
+            <span class="tiny" id="dfNote" style="margin-left:4px">키 열 값이 같은 행끼리 비교합니다. 키가 없으면 ‘추가’로 봅니다.</span>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:11px">
+          <h2 class="df-h2">대조 결과 <span class="k">RESULT</span><span class="sp"></span>
+            <button class="btn sm" id="dfCopyTab">변경분 표 복사</button>
+            <button class="btn sm" id="dfCopyCsv">변경분 CSV 복사</button>
+            <button class="btn sm ghost" id="dfDown">CSV 저장</button>
+          </h2>
+          <div class="chipbar" id="dfFilter" style="margin-bottom:9px"></div>
+          <div id="dfOut" class="df-out"></div>
+        </div>
+      </section>
+
+      <!-- 3. 퇴직금 · 연차수당 -->
+      <section class="view" id="view-severance">
+        <div class="vhead"><div><h1>퇴직금 · 연차수당</h1><p>입사일·퇴사일·최근 3개월 급여만 넣으면 근속일수, 1일 평균임금, 퇴직금 세전·실수령, 미사용 연차수당, 실업급여 예상액까지 한 번에 계산합니다.</p></div><div class="sub">SEVERANCE</div></div>
+        <div class="istats" id="svStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>재직 정보 <span class="k">EMPLOYMENT</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="svJoin">입사일</label><input type="date" id="svJoin" value="2019-03-04"></div>
+              <div class="field"><label class="f" for="svLeave">퇴사일 (마지막 근무일)</label><input type="date" id="svLeave"></div>
+            </div>
+            <h2 style="margin-top:6px">최근 3개월 급여 <span class="k">PAY</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="svM1">1개월 전 (세전)</label><input type="number" id="svM1" inputmode="numeric" value="3800000" step="10000" min="0"></div>
+              <div class="field"><label class="f" for="svM2">2개월 전 (세전)</label><input type="number" id="svM2" inputmode="numeric" value="3600000" step="10000" min="0"></div>
+              <div class="field"><label class="f" for="svM3">3개월 전 (세전)</label><input type="number" id="svM3" inputmode="numeric" value="3600000" step="10000" min="0"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="svBonus">연간 상여금 총액</label><input type="number" id="svBonus" inputmode="numeric" value="4000000" step="100000" min="0"></div>
+              <div class="field"><label class="f" for="svAl">미사용 연차 (일)</label><input type="number" id="svAl" inputmode="decimal" value="5" step="0.5" min="0"></div>
+            </div>
+            <p class="tiny">최근 3개월 급여는 기본급·수당을 포함한 세전 월 급여, 상여금은 최근 1년간 받은 총액을 넣으세요.</p>
+          </div>
+          <div class="panel">
+            <h2>실업급여 조건 <span class="k">JOB SEEKER</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="svAge">만 나이 (세)</label><input type="number" id="svAge" inputmode="numeric" value="40" min="15" max="70"></div>
+              <div class="field"><label class="f" for="svIns">고용보험 가입기간</label>
+                <select id="svIns">
+                  <option value="0">1년 미만</option>
+                  <option value="1" selected>1년 이상 ~ 3년 미만</option>
+                  <option value="2">3년 이상 ~ 5년 미만</option>
+                  <option value="3">5년 이상 ~ 10년 미만</option>
+                  <option value="4">10년 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="svCap">1일 상한액 (원)</label><input type="number" id="svCap" inputmode="numeric" value="66000" step="100" min="0"></div>
+              <div class="field"><label class="f" for="svFloor">1일 하한액 (원)</label><input type="number" id="svFloor" inputmode="numeric" value="66048" step="100" min="0"></div>
+            </div>
+            <p class="tiny">상한·하한액은 고용노동부 고시 기준으로 직접 고칠 수 있습니다.</p>
+            <div class="rows-out" id="svNote" style="margin-top:8px"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:11px">
+          <h2>계산 내역 <span class="k">BREAKDOWN</span></h2>
+          <div class="rows-out sv-break" id="svBreak"></div>
+          <div class="tiny" style="margin-top:9px;line-height:1.75">
+            · <b>퇴직금</b> = 1일 평균임금 × 30일 × (근속일수 ÷ 365). 계속 근로 1년 이상(365일)부터 지급됩니다.<br>
+            · <b>평균임금</b> = (퇴직일 전 3개월 급여 + 상여금 3개월분) ÷ 그 3개월의 달력일수. 상여금은 연간 총액 × 3/12로 넣었습니다.<br>
+            · <b>퇴직소득세</b> = 근속연수공제 → 환산급여 → 환산급여공제 → 기본세율(2026년 기준) 순으로 계산한 간이 추정치이며, 지방소득세 10%를 더했습니다.<br>
+            · <b>연차수당</b> = 1일 통상임금(최근 1개월 급여 ÷ 209 × 8시간) × 미사용 연차일수. 연차수당은 세금·4대보험을 떼지 않은 세전 금액입니다.<br>
+            · <b>실업급여</b> = 1일 구직급여일액(평균임금 60%, 상·하한 적용) × 지급일수(120~270일). 퇴직 전 18개월간 고용보험 180일 이상 가입 등 요건을 함께 확인하세요.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 팔레트 · CBM 적재 -->
+      <section class="view" id="view-pallet">
+        <div class="vhead"><div><h1>팔레트 · CBM 적재</h1><p>박스 규격과 수량, 팔레트·컨테이너 규격을 고르면 90도 회전까지 따져 한 단에 몇 박스가 들어가는지, 단수와 필요 대수, 총 CBM·중량을 계산하고 평면 배치도로 보여 줍니다.</p></div><div class="sub">PALLET LOAD</div></div>
+        <div class="istats" id="plStats"></div>
+        <div class="grid2" style="align-items:start;margin-top:11px">
+          <div class="panel">
+            <h2>박스 규격 <span class="k">BOX</span></h2>
+            <div class="row">
+              <div class="field"><label class="f" for="plL">가로 (mm)</label><input type="number" id="plL" inputmode="numeric" value="400" min="1" step="1"></div>
+              <div class="field"><label class="f" for="plW">세로 (mm)</label><input type="number" id="plW" inputmode="numeric" value="300" min="1" step="1"></div>
+              <div class="field"><label class="f" for="plH">높이 (mm)</label><input type="number" id="plH" inputmode="numeric" value="250" min="1" step="1"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="f" for="plKg">개당 무게 (kg)</label><input type="number" id="plKg" inputmode="decimal" value="8.5" step="0.1" min="0"></div>
+              <div class="field"><label class="f" for="plQty">총 수량 (박스)</label><input type="number" id="plQty" inputmode="numeric" value="480" min="1" step="1"></div>
+            </div>
+            <div class="hr"></div>
+            <h2>적재 기준 <span class="k">LOAD</span></h2>
+            <div class="row">
+              <div class="field" style="flex:2"><label class="f" for="plSpec">팔레트 · 컨테이너 규격</label>
+                <select id="plSpec">
+                  <option value="p1100" selected>팔레트 1100×1100 · T11형</option>
+                  <option value="p1200x1000">팔레트 1200×1000 · 국제 표준</option>
+                  <option value="p1200x800">팔레트 1200×800 · 유로 파렛트</option>
+                  <option value="c20">컨테이너 20ft 직적재 · 내부 5898×2352×2393</option>
+                  <option value="c40">컨테이너 40ft 직적재 · 내부 12032×2352×2393</option>
+                  <option value="c40hc">컨테이너 40ft HC 직적재 · 내부 12032×2352×2698</option>
+                </select>
+              </div>
+              <div class="field"><label class="f" for="plMaxH">적재 최대 높이 (mm)</label><input type="number" id="plMaxH" inputmode="numeric" value="1800" min="1" step="10"></div>
+            </div>
+            <p class="tiny" id="plHint"></p>
+          </div>
+          <div class="panel">
+            <h2>한 단 배치도 <span class="k">TOP VIEW</span><span class="sp"></span><span class="tiny" id="plViewCap"></span></h2>
+            <div class="pl-canvas-wrap"><canvas id="plCv" class="pl-cv" width="1000" height="720" aria-label="한 단 평면 적재 배치도"></canvas></div>
+            <div class="pl-legend">
+              <span><i class="pl-sw a"></i>정방향</span>
+              <span><i class="pl-sw b"></i>90° 회전</span>
+              <span class="tiny" id="plLegendTxt"></span>
+            </div>
+            <div class="rows-out" id="plNote" style="margin-top:8px"></div>
+          </div>
+        </div>
       </section>
 
 
@@ -6852,7 +7254,11 @@ const G={
   scan:'<path d="M6 12V6h6M26 12V6h-6M6 20v6h6M26 20v6h-6"/><circle cx="16" cy="16" r="5"/><path d="M20 20l4 4"/>',
   ledger:'<rect x="4" y="6" width="24" height="20" rx="2"/><path d="M4 12h24M9 18h6M9 22h3"/><path d="M22 17l2 2 3.5-3.5"/>',
   handover:'<path d="M4 6h9l4 4h9v16H4z"/><path d="M13 19h9M18 15l4 4-4 4"/>',
-  target:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2.4"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5"/>'
+  target:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2.4"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5"/>',
+  esign:'<path d="M4 25c4-7 7-9 11-4s6 6 12-4"/><circle cx="24" cy="9" r="4.5"/><path d="M24 6.5v5M21.5 9h5"/><path d="M4 29h24"/>',
+  tablediff:'<rect x="3" y="7" width="12" height="18" rx="1.6"/><rect x="17" y="7" width="12" height="18" rx="1.6"/><path d="M3 13h12M17 13h12M3 19h12M17 19h12M9 7v18M23 7v18"/>',
+  severance:'<path d="M5 27h22"/><path d="M13 8h11v19H13"/><path d="M4 17h12M12 13l4 4-4 4"/>',
+  pallet:'<rect x="10" y="5" width="12" height="8" rx="1"/><rect x="4" y="13" width="11" height="8" rx="1"/><rect x="17" y="13" width="11" height="8" rx="1"/><path d="M3 21h26M3 26h26M8 21v5M16 21v5M24 21v5"/>'
 };
 const icon=(id,plain)=>{
   const g=G[id]||G.today;
@@ -6923,15 +7329,19 @@ const TOOLS=[
   {id:"memo",cat:"util",nm:"비밀 메모",en:"GHOST NOTE",icon:"keys",meta:"시간 지나면 자동 삭제",keys:"비밀 메모 타이머 자동삭제 임시"},
   /* ── v2.1 실무 도구 10종 ── */
   {id:"tableconv",cat:"xls",nm:"표 → 카톡 · 메일",en:"TABLE PASTE",icon:"sheet",meta:"엑셀 표를 줄맞춤 · 마크다운 · HTML로",keys:"엑셀 표 변환 카톡 메일 노션 마크다운 html 줄맞춤 붙여넣기 복사"},
+  {id:"tablediff",cat:"xls",nm:"두 표 대조기",en:"TABLE DIFF",icon:"tablediff",meta:"추가 · 삭제 · 변경 행 자동 비교",keys:"두 표 비교 대조 엑셀 구글시트 시트 변경 추가 삭제 diff csv 붙여넣기 표 대조기"},
   {id:"receipt",cat:"money",nm:"지출결의서 합계",en:"EXPENSE",icon:"receipt",meta:"법인카드 · 공급가액 · 부가세 분리",keys:"지출결의서 법인카드 영수증 품의서 부가세 공급가액 합계 정산"},
   {id:"fxduty",cat:"money",nm:"환율 · 관부가세",en:"IMPORT DUTY",icon:"globe",meta:"해외 발주 · 직구 예상 총액",keys:"환율 달러 엔화 위안 유로 관세 부가세 직구 해외발주 수입 통관 관부가세 달러계산"},
   {id:"arledger",cat:"money",nm:"세금계산서 · 미수금",en:"A/R LEDGER",icon:"ledger",meta:"입금 D-Day · 연체 추적",keys:"세금계산서 미수금 입금 디데이 거래처 외상 수금 발행 연체 독촉"},
   {id:"overtime",cat:"hr",nm:"52시간 · 대체휴무",en:"OVERTIME",icon:"focus",meta:"연장 · 야간 · 휴일 정산",keys:"52시간 연장근로 야간 휴일근로 대체휴무 초과근로 주휴 출퇴근 정산"},
   {id:"handover",cat:"hr",nm:"인수인계서 1장",en:"HANDOVER",icon:"handover",meta:"OJT · 인쇄/PDF",keys:"인수인계 인수인계서 ojt 업무 이관 담당업무 인쇄 pdf 거래처 정기일정"},
+  {id:"severance",cat:"hr",nm:"퇴직금 · 연차수당",en:"SEVERANCE",icon:"severance",meta:"평균임금 · 실수령 · 실업급여",keys:"퇴직금 퇴직 연차수당 연차 미사용 평균임금 실수령 실업급여 구직급여 퇴사 퇴직소득세"},
   {id:"vendor",cat:"work",nm:"견적 3곳 비교",en:"BID SCORE",icon:"scale",meta:"가격 · 납기 · 품질 가중치 점수",keys:"견적 비교 업체 가중치 점수 의사결정 구매 발주 선정 입찰"},
   {id:"qrlabel",cat:"calc",nm:"출하 QR 라벨",en:"LABEL & QR",icon:"qr",meta:"체크리스트 · A4 라벨 인쇄",keys:"qr 라벨 출하 발송 체크리스트 바코드 인쇄 스티커 qr코드 생성"},
+  {id:"pallet",cat:"calc",nm:"팔레트 · CBM 적재",en:"PALLET LOAD",icon:"pallet",meta:"박스 적재 · 컨테이너 · 배치도",keys:"팔레트 파렛트 cbm 적재 컨테이너 20ft 40ft hc 박스 수량 배치도 출하 해상 물류 t11 유로"},
   {id:"pdfkit",cat:"doc",nm:"PDF · 이미지 압축",en:"PDF & IMAGE",icon:"pdf",meta:"로컬 처리 · 서버 전송 없음",keys:"pdf 합치기 병합 분할 자르기 페이지 추출 이미지 압축 용량 줄이기 사진 리사이즈"},
   {id:"contract",cat:"doc",nm:"계약서 위험 조항",en:"CLAUSE SCAN",icon:"scan",meta:"위약금 · 지체상금 · 자동연장",keys:"계약서 발주서 조항 위약금 지체상금 자동연장 해지 손해배상 리스크 검토 독소조항"},
+  {id:"esign",cat:"doc",nm:"전자서명 · 직인 도장",en:"E-SIGN & STAMP",icon:"esign",meta:"서명 패드 · 직인 · 날짜 도장",keys:"전자서명 서명 직인 도장 인감 날짜 도장 계약서 견적서 이미지 png 사인 sign stamp 명함"},
   {id:"range",cat:"util",nm:"요원 사격 표적",en:"TARGET RANGE",icon:"target",meta:"권총 · 칼로 스트레스 해소",keys:"사격 표적 게임 스트레스 해소 총 권총 칼 나이프 사격장 이스터에그 표적지 콤보"},
   /* ── v2.2 인테리어 실무 4종 ── */
   {id:"intarea",cat:"int",nm:"면적 · 평↔㎡ · 회베",en:"AREA",icon:"scale",meta:"가로×세로×천장고 · 창호 차감",keys:"인테리어 면적 평 제곱미터 ㎡ 헤베 회베 루베 천장고 벽면적 창호 문 차감 도배 페인트 바닥"},
@@ -6962,6 +7372,8 @@ const VIEWTITLE={today:["오늘의 데스크","TODAY"],cal:["일정 · 달력","
   arledger:["세금계산서 · 미수금","A/R LEDGER"],handover:["업무 인수인계서","HANDOVER"],
   intarea:["공간 면적 · 평↔㎡","AREA"],intwall:["도배 · 페인트 물량","WALL FINISH"],
   intfloor:["타일 · 강마루 · 장판","FLOORING"],intquote:["인테리어 견적서","ESTIMATE"],
+  esign:["전자서명 · 직인 도장","E-SIGN & STAMP"],tablediff:["두 표 대조기","TABLE DIFF"],
+  severance:["퇴직금 · 연차수당","SEVERANCE"],pallet:["팔레트 · CBM 적재","PALLET LOAD"],
   range:["요원 사격 표적","TARGET RANGE"]};
 
 /* ---------- cabinet render ---------- */
@@ -7007,6 +7419,10 @@ function cellMeta(id){
     if(id==="intwall")return typeof intWallShort==="function"?intWallShort():"롤 수 · 페인트 L";
     if(id==="intfloor")return typeof intFloorShort==="function"?intFloorShort():"박스/매수 + 할증";
     if(id==="intquote")return typeof intQuoteShort==="function"?intQuoteShort():"수량×단가 · 부가세";
+    if(id==="esign")return esignShort();
+    if(id==="tablediff")return tdShort();
+    if(id==="severance")return sevShort();
+    if(id==="pallet")return plShort();
   }catch(e){}
   return "";
 }
@@ -7303,7 +7719,8 @@ const RENDER={today:renderToday,cal:renderCal,board:renderBoard,sheet:renderShee
   clock:renderClock,fortune:renderFortune,quote:renderQuote,phonebook:renderPhonebook,mask:renderMask,memo:renderMemo,range:renderRange,
   fxduty:renderFxduty,tableconv:renderTableconv,receipt:renderReceipt,overtime:renderOvertime,vendor:renderVendor,
   qrlabel:renderQrlabel,pdfkit:renderPdfkit,contract:renderContract,arledger:renderArledger,handover:renderHandover,
-  intarea:renderIntArea,intwall:renderIntWall,intfloor:renderIntFloor,intquote:renderIntQuote};
+  intarea:renderIntArea,intwall:renderIntWall,intfloor:renderIntFloor,intquote:renderIntQuote,
+  esign:renderEsign,tablediff:renderTablediff,severance:renderSeverance,pallet:renderPallet};
 function renderView(id){ if(RENDER[id])RENDER[id](); }
 
 document.addEventListener("click",e=>{
@@ -8691,7 +9108,6 @@ function checkClockAlarms(){
   if(changed){saveClockAlarms();renderClockAlarms();}
 }
 if(!window._ckAlTimer){window._ckAlTimer=setInterval(checkClockAlarms,1000);}
-
 
 /* ---------------- 만세력 · 운세 ---------------- */
 const STEMS=["갑","을","병","정","무","기","경","신","임","계"];
@@ -11156,7 +11572,1107 @@ function intOnRoute(id) {
 function onRouteChange(id) {
   try { intOnRoute(id); } catch (e) { if (window.console) console.warn("[int]", e); }
 }
-</script>
 
+/* ══════════════════════════════════════════════════════════════════
+   OFFICEKIT v2.2 · 신규 실무 4종 (app7)
+   1) 전자서명 · 직인 도장 (esign)    2) 두 표 대조기 (tablediff)
+   3) 퇴직금 · 연차수당 (severance)    4) 팔레트 · CBM 적재 (pallet)
+   모든 처리는 이 브라우저 안에서만. 외부로 보내는 요청 없음.
+   ══════════════════════════════════════════════════════════════════ */
+"use strict";
+
+/* ---------- 공통 소형 도우미 (충돌 방지 접두사 xl) ---------- */
+function xlEl(id) { return document.getElementById(id); }
+function xlNum(id) {
+  const el = xlEl(id); if (!el) return 0;
+  const n = Number(String(el.value).replace(/[^0-9.\-]/g, ""));
+  return isFinite(n) ? n : 0;
+}
+function xlSet(id, v) { const el = xlEl(id); if (el) el.value = v; }
+function xlTxt(id, v) { const el = xlEl(id); if (el) el.textContent = v; }
+function xlStat(el, rows) {
+  if (!el) return;
+  el.innerHTML = rows.map(([lb, vl, unit, dt, acc]) => `<div class="istat ${acc ? "acc" : ""}">
+      <div class="lb">${lb}</div>
+      <div class="vl">${vl}${unit ? `<small>${unit}</small>` : ""}</div>
+      ${dt ? `<div class="dt">${dt}</div>` : ""}</div>`).join("");
+}
+function xlCss(name) {
+  try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888888"; }
+  catch (e) { return "#888888"; }
+}
+function xlRgba(col, a) {
+  col = String(col || "").trim();
+  let m = col.match(/^#([0-9a-f]{3})$/i);
+  if (m) { const h = m[1]; return `rgba(${parseInt(h[0] + h[0], 16)},${parseInt(h[1] + h[1], 16)},${parseInt(h[2] + h[2], 16)},${a})`; }
+  m = col.match(/^#([0-9a-f]{6})$/i);
+  if (m) { const h = m[1]; return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; }
+  m = col.match(/^rgba?\(([^)]+)\)$/i);
+  if (m) { const p = m[1].split(",").map(s => s.trim()); return `rgba(${p[0]},${p[1]},${p[2]},${a})`; }
+  return `rgba(128,128,128,${a})`;
+}
+function xlRR(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function xlSnap(src) {
+  const cv = document.createElement("canvas");
+  cv.width = src.width; cv.height = src.height;
+  cv.getContext("2d").drawImage(src, 0, 0);
+  return cv;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   1. 전자서명 · 직인 도장 (esign)
+   ══════════════════════════════════════════════════════════════════ */
+const SGV = { doc: null, docName: "", docData: "", items: [], sel: null, seq: 1, ready: false, pad: null };
+const SG_KIND = { sign: "서명", stamp: "직인", date: "날짜" };
+
+function esignShort() {
+  try {
+    return SGV.items && SGV.items.length ? `도장 ${SGV.items.length}개 배치 · PNG 저장` : "서명 · 직인 · 날짜 도장";
+  } catch (e) { return "서명 · 직인 · 날짜 도장"; }
+}
+function sgDateText() {
+  const d = new Date();
+  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+}
+
+/* 기본 샘플 견적서 (A4 비율 1000×1414, 가상의 회사·품목만 사용) */
+function sgSampleCanvas() {
+  const W = 1000, H = 1414;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  const F = "'Pretendard',-apple-system,'Malgun Gothic','Noto Sans KR',sans-serif";
+  c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "#D9D3C6"; c.lineWidth = 2; c.strokeRect(44, 44, W - 88, H - 88);
+
+  c.fillStyle = "#555555"; c.font = `500 23px ${F}`;
+  c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillText("문서번호  DK-Q-2026-1221", 78, 112);
+  c.textAlign = "right"; c.fillText("작성일  2026. 12. 21.", W - 78, 112);
+
+  c.fillStyle = "#111111"; c.textAlign = "center";
+  c.font = `800 62px ${F}`; c.fillText("견 적 서", W / 2, 206);
+  c.font = `600 20px ${F}`; c.fillStyle = "#777777"; c.fillText("Q U O T A T I O N", W / 2, 242);
+
+  c.textAlign = "left"; c.fillStyle = "#111111"; c.font = `700 29px ${F}`;
+  c.fillText("수신 : (주)한빛물류 대표님 귀하", 78, 316);
+  c.font = `400 23px ${F}`; c.fillStyle = "#444444";
+  c.fillText("아래와 같이 견적을 제출합니다.", 78, 354);
+
+  const tx = 78, ty = 400, tw = 844;
+  const cols = [64, 250, 210, 80, 120, 120];
+  const heads = ["No.", "품목", "규격", "수량", "단가 (원)", "금액 (원)"];
+  const aligns = ["center", "left", "left", "right", "right", "right"];
+  const rows = [
+    ["1", "A4 복사용지 75g", "박스 · 5,000매", "12", "28,000", "336,000"],
+    ["2", "정품 토너 카트리지", "흑백 · 대용량", "4", "95,000", "380,000"],
+    ["3", "사무용품 세트", "문구 일체", "20", "18,000", "360,000"],
+    ["4", "납품 · 설치비", "수도권", "1", "120,000", "120,000"]
+  ];
+  const cx0 = []; let acc = tx; cols.forEach(w => { cx0.push(acc); acc += w; });
+  c.fillStyle = "#F2EDE2"; c.fillRect(tx, ty, tw, 56);
+  c.strokeStyle = "#8F8879"; c.lineWidth = 1.6; c.strokeRect(tx, ty, tw, 56);
+  c.font = `700 21px ${F}`; c.fillStyle = "#222222";
+  heads.forEach((h, j) => {
+    c.textAlign = aligns[j];
+    const x = aligns[j] === "center" ? cx0[j] + cols[j] / 2 : aligns[j] === "right" ? cx0[j] + cols[j] - 14 : cx0[j] + 14;
+    c.fillText(h, x, ty + 36);
+  });
+  const rh = 58;
+  rows.forEach((r, i) => {
+    const y = ty + 56 + i * rh;
+    c.strokeStyle = "#CFC8B8"; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(tx, y + rh); c.lineTo(tx + tw, y + rh); c.stroke();
+    c.font = `500 21px ${F}`; c.fillStyle = "#191919";
+    r.forEach((v, j) => {
+      c.textAlign = aligns[j];
+      const x = aligns[j] === "center" ? cx0[j] + cols[j] / 2 : aligns[j] === "right" ? cx0[j] + cols[j] - 14 : cx0[j] + 14;
+      c.fillText(v, x, y + 37);
+    });
+  });
+  let vx = tx; c.strokeStyle = "#D6CFC0"; c.lineWidth = 1.2;
+  cols.forEach((w, j) => { vx += w; c.beginPath(); c.moveTo(vx, ty + 56); c.lineTo(vx, ty + 56 + rows.length * rh); c.stroke(); });
+
+  const tbY = ty + 56 + rows.length * rh + 26; // 합계 상자
+  const bx = tx + tw - 370, bw = 370, bh = 150;
+  c.strokeStyle = "#8F8879"; c.lineWidth = 1.6; c.strokeRect(bx, tbY, bw, bh);
+  c.beginPath(); c.moveTo(bx, tbY + 50); c.lineTo(bx + bw, tbY + 50); c.moveTo(bx, tbY + 100); c.lineTo(bx + bw, tbY + 100); c.stroke();
+  const totals = [["공급가액", "1,196,000"], ["부가세 (10%)", "119,600"], ["합 계", "1,315,600"]];
+  totals.forEach((t, i) => {
+    c.textAlign = "left"; c.font = `${i === 2 ? 800 : 500} 23px ${F}`; c.fillStyle = "#222222";
+    c.fillText(t[0], bx + 18, tbY + 34 + i * 50);
+    c.textAlign = "right"; c.fillStyle = i === 2 ? "#111111" : "#333333";
+    c.fillText(t[1], bx + bw - 16, tbY + 34 + i * 50);
+  });
+
+  const termY = tbY + bh + 58;
+  c.textAlign = "left"; c.font = `500 22px ${F}`; c.fillStyle = "#333333";
+  c.fillText("· 견적 유효기간 : 14일        · 결제 조건 : 납품 후 30일", 78, termY);
+  c.fillText("· 납기 : 발주 후 5영업일     · 운송비 : 포함 (수도권)", 78, termY + 38);
+  c.fillText("· 본 견적은 위 금액과 조건에 따라 유효합니다.", 78, termY + 76);
+
+  const sigY = 1070;
+  c.strokeStyle = "#B9B2A2"; c.lineWidth = 1.4;
+  c.beginPath(); c.moveTo(tx, sigY); c.lineTo(tx + tw, sigY); c.stroke();
+  c.font = `600 24px ${F}`; c.fillStyle = "#111111";
+  c.fillText("위 견적 내용을 확인하고 서명합니다.", 78, sigY + 56);
+  c.textAlign = "left"; c.fillText("서명", 78, sigY + 186);
+  c.strokeStyle = "#8F8879"; c.beginPath(); c.moveTo(150, sigY + 190); c.lineTo(470, sigY + 190); c.stroke();
+  c.font = `600 24px ${F}`; c.fillStyle = "#111111";
+  c.fillText("2026. 12. 21.", 78, sigY + 252);
+
+  c.font = `500 23px ${F}`; c.fillStyle = "#222222";
+  c.fillText("공급자   주식회사 데일리킷", 560, sigY + 60);
+  c.fillText("대표이사   홍길동", 560, sigY + 102);
+  c.fillText("사업자번호   123-45-67890", 560, sigY + 144);
+  c.fillStyle = "#666666"; c.font = `400 20px ${F}`;
+  c.fillText("주소  서울특별시 강남구 테헤란로 00", 560, sigY + 186);
+  c.fillText("전화  02-000-0000", 560, sigY + 220);
+  return cv;
+}
+
+function sgSetDoc(src, name) {
+  const nw = src.width || src.naturalWidth, nh = src.height || src.naturalHeight;
+  if (!nw || !nh) return;
+  const sc = Math.min(1, 2000 / nw);
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(nw * sc)); cv.height = Math.max(1, Math.round(nh * sc));
+  cv.getContext("2d").drawImage(src, 0, 0, cv.width, cv.height);
+  SGV.doc = cv; SGV.docName = name || "문서"; SGV.docData = cv.toDataURL("image/png");
+  SGV.items = []; SGV.sel = null;
+  sgRenderDoc();
+}
+function sgSetSample() {
+  const cv = sgSampleCanvas();
+  SGV.doc = cv; SGV.docName = "기본 샘플 견적서"; SGV.docData = cv.toDataURL("image/png");
+  SGV.items = []; SGV.sel = null;
+  sgRenderDoc();
+}
+function sgRenderDoc() {
+  const stage = xlEl("sgStage"); if (!stage || !SGV.doc) return;
+  stage.innerHTML = `<img class="sg-doc" id="sgDocImg" alt="서명할 문서" draggable="false" src="${SGV.docData}">` +
+    SGV.items.map(it => `<div class="sg-item ${SGV.sel === it.id ? "sel" : ""}" data-sgid="${it.id}"><img src="${it.data}" alt="${esc(it.label)}" draggable="false"></div>`).join("");
+  stage.querySelectorAll(".sg-item").forEach(el => {
+    const id = Number(el.dataset.sgid);
+    el.addEventListener("pointerdown", e => sgDragStart(e, id));
+  });
+  sgLayout(); sgStats();
+}
+function sgLayout() {
+  const stage = xlEl("sgStage"); if (!stage || !SGV.doc) return;
+  const W = SGV.doc.width, H = SGV.doc.height;
+  stage.querySelectorAll(".sg-item").forEach(el => {
+    const it = SGV.items.find(x => x.id === Number(el.dataset.sgid)); if (!it) return;
+    el.classList.toggle("sel", SGV.sel === it.id);
+    el.style.left = (it.x / W * 100) + "%";
+    el.style.top = (it.y / H * 100) + "%";
+    el.style.width = (it.w / W * 100) + "%";
+  });
+  const sel = xlEl("sgSel"), it = SGV.items.find(x => x.id === SGV.sel);
+  if (sel) sel.hidden = !it;
+  if (it) {
+    const h = it.w * (it.src.height / it.src.width);
+    xlTxt("sgSelName", SG_KIND[it.kind] || "요소");
+    xlSet("sgX", String(Math.round(it.x / W * 100)));
+    xlSet("sgY", String(Math.round(it.y / H * 100)));
+    xlSet("sgSize", String(Math.round(it.w / W * 100)));
+    const sm = xlEl("sgMsg");
+    if (sm) sm.textContent = `${it.label} 선택됨 · 크기 ${Math.round(it.w)}×${Math.round(h)}px · 문서 위에서 끌어 이동하세요.`;
+  } else {
+    const sm = xlEl("sgMsg");
+    if (sm) sm.textContent = "문서 위 도장을 끌어 위치를 옮기세요. 도장을 누르면 아래에서 크기와 X/Y 좌표를 정확히 맞출 수 있습니다.";
+  }
+}
+function sgStats() {
+  const sign = SGV.items.filter(x => x.kind === "sign").length;
+  const stamp = SGV.items.filter(x => x.kind === "stamp").length;
+  const date = SGV.items.filter(x => x.kind === "date").length;
+  xlStat(xlEl("sgStats"), [
+    ["문서", SGV.doc ? `${SGV.doc.width}×${SGV.doc.height}` : "—", "px", SGV.docName || "문서를 고르세요"],
+    ["배치 요소", String(SGV.items.length), "개", `서명 ${sign} · 직인 ${stamp} · 날짜 ${date}`, true],
+    ["오늘 날짜", sgDateText(), "", "날짜 도장 기본값"],
+    ["저장", "PNG · 인쇄", "", "투명 배경 도장 그대로"]
+  ]);
+}
+let sgDrag = null;
+function sgDragStart(e, id) {
+  e.preventDefault();
+  const it = SGV.items.find(x => x.id === id); if (!it) return;
+  const stage = xlEl("sgStage"); if (!stage) return;
+  SGV.sel = id; sgLayout();
+  const el = e.currentTarget;
+  const scale = (SGV.doc ? SGV.doc.width : 1000) / stage.getBoundingClientRect().width;
+  sgDrag = { id, el, sx: e.clientX, sy: e.clientY, ox: it.x, oy: it.y, scale, pid: e.pointerId };
+  try { el.setPointerCapture(e.pointerId); } catch (er) { }
+  el.addEventListener("pointermove", sgDragMove);
+  el.addEventListener("pointerup", sgDragEnd);
+  el.addEventListener("pointercancel", sgDragEnd);
+}
+function sgDragMove(e) {
+  if (!sgDrag) return;
+  const it = SGV.items.find(x => x.id === sgDrag.id); if (!it || !SGV.doc) return;
+  const W = SGV.doc.width, H = SGV.doc.height, w = it.w, h = w * (it.src.height / it.src.width);
+  it.x = clamp(sgDrag.ox + (e.clientX - sgDrag.sx) * sgDrag.scale, -w * 0.5, W - w * 0.5);
+  it.y = clamp(sgDrag.oy + (e.clientY - sgDrag.sy) * sgDrag.scale, -h * 0.5, H - h * 0.5);
+  const el = sgDrag.el;
+  el.style.left = (it.x / W * 100) + "%"; el.style.top = (it.y / H * 100) + "%";
+  xlSet("sgX", String(Math.round(it.x / W * 100)));
+  xlSet("sgY", String(Math.round(it.y / H * 100)));
+}
+function sgDragEnd() {
+  if (!sgDrag) return;
+  const el = sgDrag.el;
+  el.removeEventListener("pointermove", sgDragMove);
+  el.removeEventListener("pointerup", sgDragEnd);
+  el.removeEventListener("pointercancel", sgDragEnd);
+  sgDrag = null; sgLayout();
+}
+function sgAddItem(kind, srcCanvas, label, wFrac, xFrac, yFrac) {
+  if (!SGV.doc) sgSetSample();
+  const W = SGV.doc.width, H = SGV.doc.height;
+  const src = xlSnap(srcCanvas);
+  const w = W * wFrac;
+  const h = w * (src.height / src.width);
+  const n = SGV.items.length;
+  const it = {
+    id: SGV.seq++, kind, src, data: src.toDataURL("image/png"), label,
+    w, x: W * xFrac + (n % 4) * 16, y: H * yFrac + (n % 4) * 16
+  };
+  it.x = clamp(it.x, -w * 0.5, W - w * 0.5);
+  it.y = clamp(it.y, -h * 0.5, H - h * 0.5);
+  SGV.items.push(it); SGV.sel = it.id;
+  sgRenderDoc();
+  toast(`${label}을(를) 문서에 올렸습니다`);
+}
+
+/* 서명 패드 */
+function sgPadInit() {
+  const cv = xlEl("sgPad"); if (!cv || cv.dataset.sgb) return; cv.dataset.sgb = "1";
+  const ctx = cv.getContext("2d");
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#14213D"; ctx.lineWidth = 3.6;
+  const P = { ctx, drawing: false, last: null, ink: false }; SGV.pad = P;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (er) { }
+    const p = pos(e);
+    P.drawing = true; P.last = p; P.ink = true;
+    ctx.fillStyle = "#14213D"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2); ctx.fill();
+    xlTxt("sgPadMsg", "서명 중…");
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!P.drawing) return;
+    const p = pos(e), l = P.last;
+    ctx.beginPath(); ctx.moveTo(l.x, l.y); ctx.quadraticCurveTo(l.x, l.y, (l.x + p.x) / 2, (l.y + p.y) / 2); ctx.stroke();
+    P.last = p;
+  });
+  const end = () => { if (P.drawing) { P.drawing = false; xlTxt("sgPadMsg", "서명 완료 · ‘서명 찍기’를 누르세요"); } };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  xlTxt("sgPadMsg", "마우스나 손가락으로 서명하세요");
+}
+function sgPadClear() {
+  const cv = xlEl("sgPad"); if (!cv) return;
+  const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
+  if (SGV.pad) SGV.pad.ink = false;
+  xlTxt("sgPadMsg", "지웠습니다 · 다시 서명하세요");
+}
+function sgPadTrim() {
+  const cv = xlEl("sgPad"); if (!cv) return null;
+  const ctx = cv.getContext("2d");
+  const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  let minX = cv.width, minY = cv.height, maxX = -1, maxY = -1;
+  for (let y = 0; y < cv.height; y++) {
+    for (let x = 0; x < cv.width; x++) {
+      if (d[(y * cv.width + x) * 4 + 3] > 16) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  const pd = 10;
+  minX = Math.max(0, minX - pd); minY = Math.max(0, minY - pd);
+  maxX = Math.min(cv.width - 1, maxX + pd); maxY = Math.min(cv.height - 1, maxY + pd);
+  const out = document.createElement("canvas");
+  out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+  out.getContext("2d").drawImage(cv, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
+
+/* 직인 그리기 */
+function sgStar(ctx, cx, cy, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 ? r * 0.45 : r;
+    const a = -Math.PI / 2 + i * Math.PI / 5;
+    const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fill();
+}
+function sgArcText(ctx, text, cx, cy, r, center, top, baseFs, weight) {
+  const chars = [...String(text || "")]; if (!chars.length) return;
+  let fs = baseFs;
+  const font = () => `${weight} ${fs}px 'Pretendard','Malgun Gothic','Noto Sans KR',sans-serif`;
+  const stepOf = () => { ctx.font = font(); const w = ctx.measureText("가").width; return (w + 2) / r; };
+  let step = stepOf(); let total = step * (chars.length - 1);
+  const maxSpan = top ? Math.PI * 1.08 : Math.PI * 0.84;
+  while (total > maxSpan && fs > 14) { fs -= 2; step = stepOf(); total = step * (chars.length - 1); }
+  ctx.font = font(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  chars.forEach((ch, i) => {
+    const off = (i - (chars.length - 1) / 2) * step;
+    const a = top ? center + off : center - off;
+    ctx.save();
+    ctx.translate(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    ctx.rotate(top ? a + Math.PI / 2 : a - Math.PI / 2);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  });
+}
+function sgStampDraw() {
+  const cv = xlEl("sgStampCv"); if (!cv) return null;
+  const ctx = cv.getContext("2d"); const S = 360;
+  ctx.clearRect(0, 0, S, S);
+  const co = (xlEl("sgCo") ? xlEl("sgCo").value : "").trim() || "데일리킷";
+  const mid = (xlEl("sgMid") ? xlEl("sgMid").value : "").trim();
+  const bot = (xlEl("sgBottom") ? xlEl("sgBottom").value : "").trim();
+  const shape = xlEl("sgShape") ? xlEl("sgShape").value : "circle";
+  const RED = "#C8281E", F = "'Pretendard','Malgun Gothic','Noto Sans KR',sans-serif";
+  ctx.save();
+  ctx.strokeStyle = RED; ctx.fillStyle = RED; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (shape === "square") {
+    xlRR(ctx, 26, 26, 308, 308, 20); ctx.lineWidth = 11; ctx.stroke();
+    xlRR(ctx, 42, 42, 276, 276, 12); ctx.lineWidth = 2.6; ctx.stroke();
+    let fs = 46; ctx.font = `800 ${fs}px ${F}`;
+    while (ctx.measureText(co).width > 246 && fs > 18) { fs -= 2; ctx.font = `800 ${fs}px ${F}`; }
+    ctx.fillText(co, 180, 112);
+    if (mid) { ctx.font = `900 62px ${F}`; ctx.fillText(mid, 180, 196); } else sgStar(ctx, 180, 196, 26);
+    if (bot) { ctx.font = `700 31px ${F}`; ctx.fillText(bot, 180, 278); }
+  } else {
+    ctx.beginPath(); ctx.arc(180, 180, 162, 0, Math.PI * 2); ctx.lineWidth = 11; ctx.stroke();
+    ctx.beginPath(); ctx.arc(180, 180, 146, 0, Math.PI * 2); ctx.lineWidth = 2.6; ctx.stroke();
+    sgArcText(ctx, co, 180, 180, 114, -Math.PI / 2, true, 44, 800);
+    if (bot) sgArcText(ctx, bot, 180, 180, 117, Math.PI / 2, false, 32, 700);
+    if (mid) { ctx.font = `900 66px ${F}`; ctx.fillText(mid, 180, 188); } else sgStar(ctx, 180, 186, 30);
+  }
+  ctx.restore();
+  return cv;
+}
+function sgDateCanvas() {
+  const color = xlEl("sgDateColor") ? xlEl("sgDateColor").value : "#C8281E";
+  const txt = sgDateText();
+  const cv = document.createElement("canvas"); cv.width = 440; cv.height = 112;
+  const c = cv.getContext("2d");
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 3.4;
+  xlRR(c, 6, 14, 428, 84, 10); c.stroke();
+  c.font = "800 54px 'JetBrains Mono','Pretendard','Malgun Gothic',monospace";
+  c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText(txt, 220, 58);
+  return cv;
+}
+function sgDateOut() {
+  const cv = xlEl("sgDateColor"); const el = xlEl("sgDateOut");
+  if (el && cv) {
+    el.textContent = sgDateText();
+    el.style.color = "var(--ink)";
+    el.style.borderLeft = "5px solid " + cv.value;
+  }
+}
+function sgComposite() {
+  const W = SGV.doc.width, H = SGV.doc.height;
+  const sc = Math.min(1, 2400 / W);
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(W * sc); cv.height = Math.round(H * sc);
+  const c = cv.getContext("2d");
+  c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, cv.width, cv.height);
+  c.drawImage(SGV.doc, 0, 0, cv.width, cv.height);
+  SGV.items.forEach(it => {
+    const h = it.w * (it.src.height / it.src.width);
+    c.drawImage(it.src, it.x * sc, it.y * sc, it.w * sc, h * sc);
+  });
+  return cv;
+}
+function sgSaveCfg() {
+  S.set("wk.esign", {
+    co: xlEl("sgCo") ? xlEl("sgCo").value : "", mid: xlEl("sgMid") ? xlEl("sgMid").value : "",
+    bottom: xlEl("sgBottom") ? xlEl("sgBottom").value : "", shape: xlEl("sgShape") ? xlEl("sgShape").value : "circle",
+    dateColor: xlEl("sgDateColor") ? xlEl("sgDateColor").value : "#C8281E"
+  });
+}
+function esignInit() {
+  if (SGV.ready) return; SGV.ready = true;
+  sgPadInit();
+  const s = S.get("wk.esign", null) || {};
+  if (s.co != null) xlSet("sgCo", s.co);
+  if (s.mid != null) xlSet("sgMid", s.mid);
+  if (s.bottom != null) xlSet("sgBottom", s.bottom);
+  if (s.shape) xlSet("sgShape", s.shape);
+  if (s.dateColor) xlSet("sgDateColor", s.dateColor);
+  ["sgCo", "sgMid", "sgBottom", "sgShape", "sgDateColor"].forEach(id => {
+    const el = xlEl(id); if (!el) return;
+    const h = () => { sgStampDraw(); sgDateOut(); sgSaveCfg(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+  const file = xlEl("sgFile");
+  if (file) file.addEventListener("change", () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => { sgSetDoc(img, f.name); URL.revokeObjectURL(url); toast("문서를 불러왔습니다 — 배치는 새로 시작합니다"); };
+    img.onerror = () => { URL.revokeObjectURL(url); toast("이미지를 열지 못했습니다. PNG/JPG 파일인지 확인하세요"); };
+    img.src = url;
+    file.value = "";
+  });
+  const on = (id, fn) => { const el = xlEl(id); if (el) el.addEventListener("click", fn); };
+  on("sgSample", () => { sgSetSample(); toast("기본 샘플 견적서로 바꿨습니다"); });
+  on("sgPadClear", sgPadClear);
+  on("sgPadUse", () => {
+    const c = sgPadTrim();
+    if (!c) { toast("서명 패드에 먼저 서명하세요"); return; }
+    sgAddItem("sign", c, "자필 서명", 0.30, 0.15, 0.84);
+  });
+  on("sgStampUse", () => {
+    const c = sgStampDraw(); if (!c) return;
+    sgAddItem("stamp", c, "회사 직인", 0.20, 0.66, 0.745);
+  });
+  on("sgDateUse", () => {
+    sgAddItem("date", sgDateCanvas(), "날짜 도장", 0.20, 0.70, 0.055);
+    sgDateOut();
+  });
+  on("sgDel", () => {
+    SGV.items = SGV.items.filter(x => x.id !== SGV.sel); SGV.sel = null; sgRenderDoc();
+  });
+  on("sgClearAll", () => {
+    if (!SGV.items.length) { toast("문서 위에 올린 도장이 없습니다"); return; }
+    ask("문서 위에 올린 도장을 모두 지웁니다.", () => { SGV.items = []; SGV.sel = null; sgRenderDoc(); }, { danger: true, ok: "모두 지우기" });
+  });
+  const selUpd = () => {
+    const it = SGV.items.find(x => x.id === SGV.sel); if (!it || !SGV.doc) return;
+    const W = SGV.doc.width, H = SGV.doc.height;
+    const xp = Number(xlEl("sgX").value), yp = Number(xlEl("sgY").value), sp = Number(xlEl("sgSize").value);
+    if (isFinite(xp)) it.x = clamp(W * xp / 100, -it.w * 0.5, W - it.w * 0.5);
+    if (isFinite(yp)) { const h = it.w * (it.src.height / it.src.width); it.y = clamp(H * yp / 100, -h * 0.5, H - h * 0.5); }
+    if (isFinite(sp) && sp > 0) { it.w = W * sp / 100; const h = it.w * (it.src.height / it.src.width); it.y = clamp(it.y, -h * 0.5, H - h * 0.5); it.x = clamp(it.x, -it.w * 0.5, W - it.w * 0.5); }
+    sgLayout();
+  };
+  ["sgX", "sgY", "sgSize"].forEach(id => { const el = xlEl(id); if (el) { el.addEventListener("input", selUpd); el.addEventListener("change", selUpd); } });
+  on("sgPng", () => {
+    if (!SGV.doc) return;
+    const cv = sgComposite();
+    cv.toBlob(b => {
+      if (!b) { toast("PNG 생성에 실패했습니다"); return; }
+      dlBlob(`서명문서-${todayKey()}.png`, b); toast("PNG로 저장했습니다");
+    }, "image/png");
+  });
+  on("sgPrint", () => {
+    if (!SGV.doc) return;
+    const url = sgComposite().toDataURL("image/png");
+    let root = document.getElementById("printRoot");
+    if (!root) { root = document.createElement("div"); root.id = "printRoot"; document.body.appendChild(root); }
+    root.innerHTML = `<img src="${url}" alt="서명 완료 문서">`;
+    setTimeout(() => {
+      try { window.print(); } catch (e) { toast("이 브라우저에서는 인쇄를 열 수 없습니다 — PNG로 저장하세요"); }
+    }, 90);
+  });
+  sgStampDraw(); sgDateOut();
+}
+function renderEsign() {
+  esignInit();
+  if (!SGV.doc) sgSetSample();
+  sgRenderDoc(); sgDateOut();
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2. 두 표 대조기 (tablediff)
+   ══════════════════════════════════════════════════════════════════ */
+const TDF = { filter: "all", res: null, ready: false };
+const TDF_SAMPLE_A = "품목\t규격\t수량\t단가\t비고\nA4 복사용지\t박스 5,000매\t10\t28000\t\n토너 카트리지\t흑백 대용량\t4\t95000\t정품\n사무용품 세트\t문구 일체\t20\t18000\t\n파일 바인더\tA4 20매\t30\t4500\t추가요청\n납품·설치비\t수도권\t1\t120000\t\n테이프\t48mm 6롤\t15\t3200\t";
+const TDF_SAMPLE_B = "품목\t규격\t수량\t단가\t비고\nA4 복사용지\t박스 5,000매\t12\t28000\t증량\n토너 카트리지\t흑백 대용량\t4\t95000\t정품\n사무용품 세트\t문구 일체\t20\t19000\t단가 인상\n납품·설치비\t수도권\t1\t120000\t\n테이프\t48mm 6롤\t15\t3200\t\n라벨지\tA4 100매\t8\t6500\t신규";
+
+function tdShort() {
+  try {
+    const a = xlEl("dfA"), b = xlEl("dfB");
+    if (!a || !b || !a.value.trim() || !b.value.trim()) return "추가 · 삭제 · 변경 행 비교";
+    const r = tdCalc();
+    if (!r || (!r.countAdd && !r.countDel && !r.countChg)) return "차이 없음 · 두 표 동일";
+    return `+${r.countAdd} −${r.countDel} ~${r.countChg} · 변경 ${r.countAdd + r.countDel + r.countChg}건`;
+  } catch (e) { return ""; }
+}
+function tdCsvLine(line) {
+  const out = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else {
+      if (ch === '"') q = true;
+      else if (ch === ",") { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+  }
+  out.push(cur); return out;
+}
+function tdParse(text) {
+  const lines = String(text || "").replace(/\r\n?/g, "\n").replace(/\u00a0/g, " ").split("\n").filter(l => l.trim() !== "");
+  if (!lines.length) return [];
+  const hasTab = lines.some(l => l.includes("\t"));
+  return lines.map(l => {
+    let cells;
+    if (hasTab) cells = l.split("\t");
+    else if (l.includes(",")) cells = tdCsvLine(l);
+    else cells = l.split(/\s{2,}|\u3000/);
+    return cells.map(c => String(c).trim().replace(/^"(.*)"$/, "$1").replace(/""/g, '"'));
+  });
+}
+function tdCalc() {
+  const A = tdParse(xlEl("dfA") ? xlEl("dfA").value : "");
+  const B = tdParse(xlEl("dfB") ? xlEl("dfB").value : "");
+  const hasHead = xlEl("dfHead") ? xlEl("dfHead").checked : true;
+  const headRow = hasHead ? ((B[0] && B[0].length ? B[0] : (A[0] || []))) : [];
+  const rowsA = hasHead ? A.slice(1) : A;
+  const rowsB = hasHead ? B.slice(1) : B;
+  let nCols = 0;
+  [A, B].forEach(rows => rows.forEach(r => { if (r.length > nCols) nCols = r.length; }));
+  const keySel = xlEl("dfKey");
+  let keyCol = keySel ? Number(keySel.value) : -1;
+  if (!isFinite(keyCol) || keyCol === null) keyCol = -1;
+  if (keyCol >= nCols) keyCol = nCols - 1;
+  const colName = i => { const h = (headRow[i] || "").trim(); return h || `열 ${i + 1}`; };
+  const keyOf = (row, idx) => keyCol < 0 ? `#${idx + 1}` : (String(row[keyCol] == null ? "" : row[keyCol]).trim() || "(빈 키)");
+  const qA = new Map();
+  rowsA.forEach((row, idx) => {
+    const k = keyOf(row, idx);
+    if (!qA.has(k)) qA.set(k, []);
+    qA.get(k).push({ row, idx });
+  });
+  const entries = [];
+  let countAdd = 0, countDel = 0, countChg = 0, countSame = 0;
+  rowsB.forEach((row, idx) => {
+    const key = keyOf(row, idx);
+    const q = qA.get(key);
+    if (q && q.length) {
+      const m = q.shift();
+      const w = Math.max(row.length, m.row.length, nCols);
+      const changes = [];
+      for (let i = 0; i < w; i++) {
+        const a = String(m.row[i] == null ? "" : m.row[i]).trim(), b = String(row[i] == null ? "" : row[i]).trim();
+        if (a !== b) changes.push({ col: i, name: colName(i), from: a, to: b });
+      }
+      if (changes.length) { entries.push({ kind: "chg", key, a: m.row, b: row, changes, ia: m.idx, ib: idx }); countChg++; }
+      else { entries.push({ kind: "same", key, a: m.row, b: row, changes: [], ia: m.idx, ib: idx }); countSame++; }
+    } else {
+      entries.push({ kind: "add", key, a: null, b: row, changes: [], ib: idx }); countAdd++;
+    }
+  });
+  qA.forEach((q, key) => q.forEach(m => { entries.push({ kind: "del", key, a: m.row, b: null, changes: [], ia: m.idx }); countDel++; }));
+  return { entries, countAdd, countDel, countChg, countSame, nCols, hasHead, keyCol, headRow, colName, nA: rowsA.length, nB: rowsB.length, rawA: A.length, rawB: B.length };
+}
+function tdPopulateKey(want) {
+  const sel = xlEl("dfKey"); if (!sel) return;
+  const A = tdParse(xlEl("dfA") ? xlEl("dfA").value : ""), B = tdParse(xlEl("dfB") ? xlEl("dfB").value : "");
+  const hasHead = xlEl("dfHead") ? xlEl("dfHead").checked : true;
+  let nCols = 0;
+  [A, B].forEach(rows => rows.forEach(r => { if (r.length > nCols) nCols = r.length; }));
+  const head = hasHead ? ((B[0] && B[0].length ? B[0] : (A[0] || []))) : [];
+  let html = `<option value="-1">행 번호 기준 (순서대로)</option>`;
+  for (let i = 0; i < nCols; i++) {
+    const nm = String(head[i] || "").trim();
+    html += `<option value="${i}">${i + 1}열${nm ? " · " + esc(nm) : ""}</option>`;
+  }
+  sel.innerHTML = html;
+  const saved = S.get("wk.tablediff", null) || {};
+  let v = (want !== undefined && want !== null) ? String(want) : (saved.key !== undefined && saved.key !== null ? String(saved.key) : "0");
+  if (![...sel.options].some(o => o.value === v)) v = nCols > 0 ? "0" : "-1";
+  sel.value = v;
+}
+function tdRowHtml(e, r) {
+  const badge = (k, t) => `<span class="df-badge ${k}">${t}</span>`;
+  if (e.kind === "same") {
+    const vals = (e.b || []).map((v, i) => `<span><b>${esc(r.colName(i))}</b> ${esc(v)}</span>`).join(" · ");
+    return `<div class="df-row same">${badge("same", "＝ 동일")}<b class="df-key">${esc(e.key)}</b><div class="df-detail"><span class="df-kv">${vals || "(빈 행)"}</span></div></div>`;
+  }
+  if (e.kind === "chg") {
+    const lines = e.changes.map(c => `<div class="df-line"><span class="df-col">${esc(c.name)}</span>
+      <span class="df-old">${esc(c.from === "" ? "(빈 값)" : c.from)}</span><span class="df-arrow">→</span>
+      <span class="df-new">${esc(c.to === "" ? "(빈 값)" : c.to)}</span></div>`).join("");
+    return `<div class="df-row chg">${badge("chg", "~ 변경")}<b class="df-key">${esc(e.key)}</b><div class="df-detail">${lines}</div></div>`;
+  }
+  if (e.kind === "add") {
+    const vals = (e.b || []).map((v, i) => `<span><b>${esc(r.colName(i))}</b> ${esc(v === "" ? "—" : v)}</span>`).join(" · ");
+    return `<div class="df-row add">${badge("add", "＋ 추가")}<b class="df-key">${esc(e.key)}</b><div class="df-detail"><span class="df-kv">${vals || "(빈 행)"}</span></div></div>`;
+  }
+  const vals = (e.a || []).map((v, i) => `<span><b>${esc(r.colName(i))}</b> ${esc(v === "" ? "—" : v)}</span>`).join(" · ");
+  return `<div class="df-row del">${badge("del", "− 삭제")}<b class="df-key">${esc(e.key)}</b><div class="df-detail"><span class="df-kv">${vals || "(빈 행)"}</span></div></div>`;
+}
+function tdRender(r) {
+  TDF.res = r;
+  xlTxt("dfACount", `${r.rawA}행${r.hasHead && r.rawA ? ` · 내용 ${r.nA}행` : ""}`);
+  xlTxt("dfBCount", `${r.rawB}행${r.hasHead && r.rawB ? ` · 내용 ${r.nB}행` : ""}`);
+  xlStat(xlEl("dfStats"), [
+    ["추가 ＋", String(r.countAdd), "건", "B에만 있는 행", r.countAdd > 0],
+    ["삭제 −", String(r.countDel), "건", "A에만 있는 행"],
+    ["변경 ~", String(r.countChg), "건", "같은 키 · 값이 바뀐 행"],
+    ["동일 ＝", String(r.countSame), "건", "차이 없는 행"]
+  ]);
+  const totals = r.countAdd + r.countDel + r.countChg;
+  const defs = [["all", `전체 변경 ${totals}`], ["add", `＋ 추가 ${r.countAdd}`], ["del", `− 삭제 ${r.countDel}`], ["chg", `~ 변경 ${r.countChg}`], ["same", `＝ 동일 ${r.countSame}`]];
+  const fb = xlEl("dfFilter");
+  if (fb) {
+    fb.innerHTML = defs.map(([k, lb]) => `<button class="chip ${TDF.filter === k ? "on" : ""}" data-dff="${k}">${lb}</button>`).join("");
+    fb.querySelectorAll("[data-dff]").forEach(b => b.addEventListener("click", () => { TDF.filter = b.dataset.dff; tdRender(r); }));
+  }
+  const box = xlEl("dfOut"); if (!box) return;
+  if (!r.rawA && !r.rawB) {
+    box.innerHTML = `<div class="empty">A표(기존)와 B표(최신)를 붙여넣으면 바로 대조합니다. <button class="btn sm ghost" id="dfSample2">샘플 넣어 보기</button></div>`;
+    const s2 = xlEl("dfSample2"); if (s2) s2.addEventListener("click", tdSample);
+    return;
+  }
+  if (!r.nA && !r.nB) { box.innerHTML = `<div class="empty">표 내용이 없습니다. 첫 줄 제목만 있거나 빈 표입니다.</div>`; return; }
+  let list;
+  if (TDF.filter === "all") list = r.entries.filter(e => e.kind !== "same");
+  else list = r.entries.filter(e => e.kind === TDF.filter);
+  if (!list.length) {
+    box.innerHTML = `<div class="empty">${TDF.filter === "all" ? "두 표에 차이가 없습니다. 완전히 동일합니다." : "이 구분에 해당하는 행이 없습니다."}</div>`;
+    return;
+  }
+  box.innerHTML = list.map(e => tdRowHtml(e, r)).join("");
+}
+function tdRun() { tdRender(tdCalc()); }
+function tdSave() {
+  const key = xlEl("dfKey") ? xlEl("dfKey").value : "-1";
+  S.set("wk.tablediff", { a: xlEl("dfA") ? xlEl("dfA").value : "", b: xlEl("dfB") ? xlEl("dfB").value : "", head: xlEl("dfHead") ? xlEl("dfHead").checked : true, key });
+}
+function tdSample() {
+  if (xlEl("dfA")) xlEl("dfA").value = TDF_SAMPLE_A;
+  if (xlEl("dfB")) xlEl("dfB").value = TDF_SAMPLE_B;
+  if (xlEl("dfHead")) xlEl("dfHead").checked = true;
+  tdPopulateKey("0"); TDF.filter = "all";
+  const sel = xlEl("dfKey"); if (sel) sel.value = "0";
+  tdSave(); tdRun(); toast("샘플 두 표를 넣었습니다");
+}
+function tdDiffLines() {
+  const r = TDF.res || tdCalc(); const L = [];
+  r.entries.forEach(e => {
+    if (e.kind === "chg") e.changes.forEach(c => L.push(["변경", e.key, c.name, c.from, c.to]));
+    else if (e.kind === "add") (e.b || []).forEach((v, i) => { if (v !== "") L.push(["추가", e.key, r.colName(i), "", v]); });
+    else if (e.kind === "del") (e.a || []).forEach((v, i) => { if (v !== "") L.push(["삭제", e.key, r.colName(i), v, ""]); });
+  });
+  return L;
+}
+function tdTsv() {
+  const L = tdDiffLines();
+  if (!L.length) return "";
+  const clean = s => String(s == null ? "" : s).replace(/[\t\r\n]+/g, " ");
+  return [["구분", "키", "컬럼", "이전값", "새값"].join("\t"), ...L.map(r => r.map(clean).join("\t"))].join("\r\n");
+}
+function tdCsv() {
+  const L = tdDiffLines();
+  const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  return [["구분", "키", "컬럼", "이전값", "새값"], ...L].map(r => r.map(q).join(",")).join("\r\n");
+}
+function tablediffInit() {
+  if (TDF.ready) return; TDF.ready = true;
+  const saved = S.get("wk.tablediff", null) || {};
+  if (saved.a != null && xlEl("dfA")) xlEl("dfA").value = saved.a;
+  if (saved.b != null && xlEl("dfB")) xlEl("dfB").value = saved.b;
+  if (saved.head != null && xlEl("dfHead")) xlEl("dfHead").checked = !!saved.head;
+  tdPopulateKey(saved.key);
+  const refresh = () => { const cur = xlEl("dfKey") ? xlEl("dfKey").value : undefined; tdPopulateKey(cur); tdSave(); tdRun(); };
+  const a = xlEl("dfA"), b = xlEl("dfB"), h = xlEl("dfHead"), k = xlEl("dfKey");
+  if (a) a.addEventListener("input", refresh);
+  if (b) b.addEventListener("input", refresh);
+  if (h) h.addEventListener("change", refresh);
+  if (k) k.addEventListener("change", () => { tdSave(); tdRun(); });
+  const on = (id, fn) => { const el = xlEl(id); if (el) el.addEventListener("click", fn); };
+  on("dfRun", () => { tdSave(); tdRun(); toast("다시 대조했습니다"); });
+  on("dfSample", tdSample);
+  on("dfClear", () => ask("A표와 B표 입력을 모두 비웁니다.", () => {
+    if (xlEl("dfA")) xlEl("dfA").value = ""; if (xlEl("dfB")) xlEl("dfB").value = "";
+    TDF.filter = "all"; tdPopulateKey("0"); tdSave(); tdRun();
+  }, { danger: true, ok: "비우기" }));
+  on("dfCopyTab", () => { const t = tdTsv(); if (!t) { toast("복사할 변경분이 없습니다"); return; } copyText(t); });
+  on("dfCopyCsv", () => { const t = tdCsv(); if (!t) { toast("복사할 변경분이 없습니다"); return; } copyText(t); });
+  on("dfDown", () => {
+    const t = tdCsv(); if (!L0(t)) { toast("저장할 변경분이 없습니다"); return; }
+    dl(`표-대조-${todayKey()}.csv`, "\ufeff" + t, "text/csv;charset=utf-8"); toast("CSV로 저장했습니다");
+  });
+  function L0(t) { return tdDiffLines().length > 0; }
+}
+function renderTablediff() { tablediffInit(); tdPopulateKey(xlEl("dfKey") ? xlEl("dfKey").value : undefined); tdRun(); }
+
+/* ══════════════════════════════════════════════════════════════════
+   3. 퇴직금 · 연차수당 (severance)
+   ══════════════════════════════════════════════════════════════════ */
+const SV_READY = { v: false };
+const SV_IDS = ["svJoin", "svLeave", "svM1", "svM2", "svM3", "svBonus", "svAl", "svAge", "svIns", "svCap", "svFloor"];
+function svDateDiff(a, b) { return Math.round((b - a) / 86400000); }
+function svAddDays(d, n) { const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function svAddMonths(d, delta) {
+  const y = d.getFullYear(), m = d.getMonth() + delta, day = d.getDate();
+  const first = new Date(y, m, 1);
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  first.setDate(Math.min(day, last));
+  return first;
+}
+function svCalc() {
+  const joinS = xlEl("svJoin") ? xlEl("svJoin").value : "", leaveS = xlEl("svLeave") ? xlEl("svLeave").value : "";
+  if (!joinS || !leaveS) return { valid: false };
+  const join = parseYmd(joinS), leave = parseYmd(leaveS);
+  if (isNaN(join.getTime()) || isNaN(leave.getTime()) || leave < join) return { valid: false, badOrder: true };
+  const m1 = xlNum("svM1"), m2 = xlNum("svM2"), m3 = xlNum("svM3"), bonusY = xlNum("svBonus"), al = xlNum("svAl"), age = xlNum("svAge");
+  const insEl = xlEl("svIns"); const ins = insEl ? Number(insEl.value) || 0 : 0;
+  const cap = xlNum("svCap"), floor = xlNum("svFloor");
+  const serviceDays = svDateDiff(join, leave) + 1;
+  const yearsExact = serviceDays / 365;
+  const start = svAddDays(svAddMonths(leave, -3), 1), end = svAddDays(leave, -1);
+  const periodDays = Math.max(1, svDateDiff(start, end) + 1);
+  const wage3 = m1 + m2 + m3;
+  const bonus3 = bonusY * 3 / 12;
+  const totalWage = wage3 + bonus3;
+  const avgDaily = totalWage / periodDays;
+  const eligible = serviceDays >= 365;
+  const sev = eligible ? Math.floor(avgDaily * 30 * (serviceDays / 365)) : 0;
+  let tax = 0, local = 0, yrs = 0, ded = 0, conv = 0, convDed = 0, convBase = 0, convTax = 0;
+  if (sev > 0) {
+    yrs = Math.max(1, Math.floor(serviceDays / 365));
+    ded = yrs <= 5 ? 1000000 * yrs : yrs <= 10 ? 5000000 + 2000000 * (yrs - 5) : yrs <= 20 ? 15000000 + 2500000 * (yrs - 10) : 40000000 + 3000000 * (yrs - 20);
+    conv = Math.max(0, sev - ded) * 12 / yrs;
+    convDed = conv <= 8000000 ? conv : conv <= 70000000 ? 8000000 + (conv - 8000000) * 0.6
+      : conv <= 100000000 ? 44000000 + (conv - 70000000) * 0.55
+        : conv <= 300000000 ? 60500000 + (conv - 100000000) * 0.45
+          : 150500000 + (conv - 300000000) * 0.35;
+    convBase = Math.max(0, conv - convDed);
+    convTax = Math.max(0, taxBracket(convBase));
+    tax = Math.floor(convTax * yrs / 12);
+    local = Math.floor(tax * 0.1);
+  }
+  const net = sev - tax - local;
+  const dailyOrd = m1 > 0 ? m1 / 209 * 8 : 0;
+  const alPay = Math.round(dailyOrd * al);
+  const tbl = age >= 50 ? [120, 180, 210, 240, 270] : [120, 150, 180, 210, 240];
+  const jDays = tbl[Math.max(0, Math.min(4, ins))] || 120;
+  const rawDaily = avgDaily * 0.6;
+  const hiBound = cap > 0 ? cap : rawDaily;
+  const loBound = floor > 0 ? floor : 0;
+  const jDaily = Math.max(loBound, Math.min(hiBound, rawDaily));
+  const jTotal = Math.round(jDaily * jDays);
+  const bound = rawDaily < loBound ? "하한액 적용" : (rawDaily > hiBound ? (loBound > hiBound ? "하한액 적용 (하한이 상한보다 높음)" : "상한액 적용") : "평균임금 60% 그대로");
+  return {
+    valid: true, join, leave, serviceDays, yearsExact, start, end, periodDays, wage3, bonus3, totalWage, avgDaily,
+    eligible, sev, tax, local, net, yrs, ded, conv, convDed, convBase, convTax, dailyOrd, al, alPay,
+    jDays, rawDaily, jDaily, jTotal, bound, age, ins, cap, floor
+  };
+}
+function sevShort() {
+  try {
+    const r = svCalc();
+    if (!r || !r.valid) return "평균임금 · 실수령 · 실업급여";
+    if (!r.eligible) return `근속 ${r.serviceDays}일 · 1년 미만`;
+    return `세전 ${won(r.sev)}원 · 근속 ${Math.floor(r.serviceDays / 365)}년`;
+  } catch (e) { return "평균임금 · 실수령 · 실업급여"; }
+}
+function sevSave() {
+  const o = {}; SV_IDS.forEach(id => { const el = xlEl(id); if (el) o[id] = el.value; });
+  S.set("wk.sev", o);
+}
+function severanceInit() {
+  if (SV_READY.v) return; SV_READY.v = true;
+  if (xlEl("svLeave") && !xlEl("svLeave").value) xlEl("svLeave").value = todayKey();
+  const s = S.get("wk.sev", null);
+  if (s) SV_IDS.forEach(id => { if (s[id] !== undefined && s[id] !== "") xlSet(id, s[id]); });
+  if (xlEl("svLeave") && !xlEl("svLeave").value) xlEl("svLeave").value = todayKey();
+  SV_IDS.forEach(id => {
+    const el = xlEl(id); if (!el || el.dataset.svb) return; el.dataset.svb = "1";
+    const h = () => { sevSave(); renderSeverance(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+}
+function renderSeverance() {
+  severanceInit();
+  const r = svCalc();
+  if (!r || !r.valid) {
+    xlStat(xlEl("svStats"), [
+      ["퇴직금 (세전)", "—", "원", r && r.badOrder ? "퇴사일이 입사일보다 앞에 있습니다" : "입사일·퇴사일을 넣으세요", true],
+      ["예상 실수령", "—", "원", "퇴직소득세·지방소득세 차감 후"],
+      ["미사용 연차수당", "—", "원", "1일 통상임금 × 미사용 연차"],
+      ["실업급여 예상", "—", "원", "1일 구직급여일액 × 지급일수"]
+    ]);
+    xlTxt("svBreak", "입사일과 퇴사일을 먼저 입력하세요.");
+    const br0 = xlEl("svBreak"); if (br0) br0.innerHTML = `<div class="tiny">입사일과 퇴사일을 먼저 입력하세요.</div>`;
+    return;
+  }
+  xlStat(xlEl("svStats"), [
+    ["퇴직금 (세전)", r.eligible ? won(r.sev) : "0", "원", r.eligible ? `1일 평균임금 ${won(r.avgDaily)}원 · 근속 ${r.serviceDays}일(${r.yearsExact.toFixed(2)}년)` : "계속 근로 1년 미만은 퇴직금 지급 대상이 아닙니다", true],
+    ["예상 실수령", won(Math.max(0, r.net)), "원", `퇴직소득세 ${won(r.tax)}원 + 지방소득세 ${won(r.local)}원`],
+    ["미사용 연차수당", won(r.alPay), "원", `1일 통상임금 ${won(r.dailyOrd)}원 × ${fmtNum(r.al)}일`],
+    ["실업급여 예상", won(r.jTotal), "원", `1일 ${won(r.jDaily)}원 × ${r.jDays}일 (${r.age >= 50 ? "50세 이상" : "50세 미만"} 구간)`]
+  ]);
+  const insLabel = ["1년 미만", "1년 이상 ~ 3년 미만", "3년 이상 ~ 5년 미만", "5년 이상 ~ 10년 미만", "10년 이상"][Math.max(0, Math.min(4, r.ins))] || "";
+  const fmtD = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const rows = [
+    ["근속일수", `${fmtNum(r.serviceDays)}일 (${r.yearsExact.toFixed(2)}년 · 초일 포함)`],
+    ["평균임금 산정기간", `${fmtD(r.start)} ~ ${fmtD(r.end)} · ${fmtNum(r.periodDays)}일`],
+    ["최근 3개월 급여 합계", `${won(r.wage3)}원`],
+    ["상여금 3개월분", `${won(r.bonus3)}원 (연간 ${won(r.bonus3 * 4)}원 × 3/12)`],
+    ["1일 평균임금", `${won(r.avgDaily)}원 = (${won(r.wage3)} + ${won(r.bonus3)}) ÷ ${fmtNum(r.periodDays)}일`],
+    ["퇴직금 (세전)", r.eligible ? `${won(r.sev)}원 = ${won(r.avgDaily)} × 30 × ${fmtNum(r.serviceDays)}/365` : "1년 미만 — 0원"],
+    ["퇴직소득 근속연수공제", `${won(r.ded)}원 (근속연수 ${r.yrs}년)`],
+    ["환산급여", `${won(r.conv)}원 → 공제 ${won(r.convDed)}원`],
+    ["퇴직소득 과세표준 (환산)", `${won(r.convBase)}원`],
+    ["퇴직소득세", `${won(r.tax)}원`],
+    ["지방소득세 (10%)", `${won(r.local)}원`],
+    ["예상 실수령 퇴직금", `${won(Math.max(0, r.net))}원`],
+    ["1일 통상임금", `${won(r.dailyOrd)}원 (최근 1개월 급여 ÷ 209 × 8시간)`],
+    ["미사용 연차수당", `${won(r.alPay)}원 = ${won(r.dailyOrd)} × ${fmtNum(r.al)}일`],
+    ["1일 구직급여일액", `${won(r.jDaily)}원 (평균임금 60% = ${won(r.rawDaily)}원 · ${r.bound})`],
+    ["실업급여 지급일수", `${r.jDays}일 (만 ${r.age}세 · 가입기간 ${insLabel})`],
+    ["실업급여 예상 총액", `${won(r.jTotal)}원`]
+  ];
+  const br = xlEl("svBreak");
+  if (br) br.innerHTML = rows.map(([k, v], i) => `<div class="ol ${i === 5 || i === 11 || i === 16 ? "big" : ""}"><span>${k}</span><b>${v}</b></div>`).join("");
+  const nt = xlEl("svNote");
+  if (nt) nt.innerHTML = `
+    <div class="ol"><span>퇴직금 지급 요건</span><b>${r.eligible ? "충족 · 계속 근로 1년 이상" : "미충족 · 1년 미만"}</b></div>
+    <div class="ol"><span>실업급여 구간</span><b>만 ${r.age}세 · ${r.age >= 50 ? "50세 이상(장애인 포함)" : "50세 미만"} · ${insLabel} → ${r.jDays}일</b></div>
+    <div class="ol"><span>1일 구직급여일액</span><b>${won(r.jDaily)}원 · ${r.bound}</b></div>
+    <div class="ol"><span>퇴직금 예상액</span><b>${r.eligible ? won(r.sev) + "원" : "0원"}</b></div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4. 팔레트 · CBM 적재 (pallet)
+   ══════════════════════════════════════════════════════════════════ */
+const PL_SPECS = {
+  p1100: { type: "pallet", nm: "팔레트 1100×1100 T11형", L: 1100, W: 1100, maxH: 1800 },
+  p1200x1000: { type: "pallet", nm: "팔레트 1200×1000", L: 1200, W: 1000, maxH: 1800 },
+  p1200x800: { type: "pallet", nm: "팔레트 1200×800 유로", L: 1200, W: 800, maxH: 1800 },
+  c20: { type: "cont", nm: "20ft 컨테이너", L: 5898, W: 2352, H: 2393, maxH: 2293 },
+  c40: { type: "cont", nm: "40ft 컨테이너", L: 12032, W: 2352, H: 2393, maxH: 2293 },
+  c40hc: { type: "cont", nm: "40ft HC 컨테이너", L: 12032, W: 2352, H: 2698, maxH: 2598 }
+};
+const PLT = { ready: false, last: null, watched: false };
+const PL_IDS = ["plL", "plW", "plH", "plKg", "plQty", "plSpec", "plMaxH"];
+
+function plFit(floorL, floorW, bl, bw) {
+  if (!(floorL > 0 && floorW > 0 && bl > 0 && bw > 0)) return { count: 0, rects: [], label: "—", nN: 0, nR: 0 };
+  const N = { w: bl, h: bw, rot: false }, R = { w: bw, h: bl, rot: bl !== bw };
+  const cands = [];
+  const tile = (x0, y0, W, H, b) => {
+    const c = Math.max(0, Math.floor(W / b.w)), r = Math.max(0, Math.floor(H / b.h)), rs = [];
+    for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) rs.push({ x: x0 + j * b.w, y: y0 + i * b.h, w: b.w, h: b.h, rot: b.rot });
+    return { rs, c, r, uw: c * b.w, uh: r * b.h };
+  };
+  const push = (rs, label) => { if (rs.length) cands.push({ count: rs.length, rects: rs, label }); };
+  push(tile(0, 0, floorL, floorW, N).rs, "정방향 전체");
+  push(tile(0, 0, floorL, floorW, R).rs, "90° 회전 전체");
+  for (const [main, alt, mn, an] of [[N, R, "정방향", "회전"], [R, N, "회전", "정방향"]]) {
+    const g = tile(0, 0, floorL, floorW, main);
+    if (!g.rs.length) continue;
+    const sw = floorL - g.uw, sh = floorW - g.uh;
+    if (sw > 0) push([...g.rs, ...tile(g.uw, 0, sw, floorW, alt).rs], `${mn} 격자 + 오른쪽 ${an} 띠`);
+    if (sh > 0) push([...g.rs, ...tile(0, g.uh, g.uw, sh, alt).rs], `${mn} 격자 + 위쪽 ${an} 띠`);
+  }
+  for (const [main, alt, mn] of [[N, R, "정방향"], [R, N, "회전"]]) {
+    const rows = Math.floor((floorW - alt.h) / main.h);
+    if (rows > 0) {
+      const cols = Math.floor(floorL / main.w), rs = [];
+      for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) rs.push({ x: j * main.w, y: i * main.h, w: main.w, h: main.h, rot: main.rot });
+      rs.push(...tile(0, rows * main.h, floorL, floorW - rows * main.h, alt).rs);
+      push(rs, `${mn} 본체 + 위쪽 ${alt.rot ? "회전" : "정방향"} 띠`);
+    }
+    const cols2 = Math.floor((floorL - alt.w) / main.w);
+    if (cols2 > 0) {
+      const rws = Math.floor(floorW / main.h), rs = [];
+      for (let i = 0; i < rws; i++) for (let j = 0; j < cols2; j++) rs.push({ x: j * main.w, y: i * main.h, w: main.w, h: main.h, rot: main.rot });
+      rs.push(...tile(cols2 * main.w, 0, floorL - cols2 * main.w, floorW, alt).rs);
+      push(rs, `${mn} 본체 + 오른쪽 ${alt.rot ? "회전" : "정방향"} 띠`);
+    }
+  }
+  for (let cn = 1; cn <= Math.floor(floorL / bl); cn++) {
+    const rest = floorL - cn * bl; if (rest < Math.min(bw, bl)) continue;
+    const rcols = Math.floor(rest / bw); if (!rcols) continue;
+    const rs = [], rowsN = Math.floor(floorW / bw), rowsR = Math.floor(floorW / bl);
+    for (let i = 0; i < rowsN; i++) for (let j = 0; j < cn; j++) rs.push({ x: j * bl, y: i * bw, w: bl, h: bw, rot: N.rot });
+    for (let k = 0; k < rcols; k++) for (let i = 0; i < rowsR; i++) rs.push({ x: cn * bl + k * bw, y: i * bl, w: bw, h: bl, rot: R.rot });
+    push(rs, `혼합 열 ${cn}열 정방향 + ${rcols}열 회전`);
+  }
+  for (let rn = 1; rn <= Math.floor(floorW / bw); rn++) {
+    const rest = floorW - rn * bw; if (rest < Math.min(bl, bw)) continue;
+    const rrows = Math.floor(rest / bl); if (!rrows) continue;
+    const rs = [], colsN = Math.floor(floorL / bl), colsR = Math.floor(floorL / bw);
+    for (let i = 0; i < rn; i++) for (let j = 0; j < colsN; j++) rs.push({ x: j * bl, y: i * bw, w: bl, h: bw, rot: N.rot });
+    for (let k = 0; k < rrows; k++) for (let j = 0; j < colsR; j++) rs.push({ x: j * bw, y: rn * bw + k * bl, w: bw, h: bl, rot: R.rot });
+    push(rs, `혼합 행 ${rn}행 정방향 + ${rrows}행 회전`);
+  }
+  cands.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ko"));
+  const best = cands[0] || { count: 0, rects: [], label: "—" };
+  const nR = best.rects.filter(r => r.rot).length;
+  return { count: best.count, rects: best.rects, label: best.label, nN: best.count - nR, nR };
+}
+function plCalc() {
+  const bl = xlNum("plL"), bw = xlNum("plW"), bh = xlNum("plH"), kg = xlNum("plKg"), qty = xlNum("plQty");
+  const specKey = xlEl("plSpec") ? xlEl("plSpec").value : "p1100";
+  const spec = PL_SPECS[specKey] || PL_SPECS.p1100;
+  const maxH = xlNum("plMaxH");
+  const fit = plFit(spec.L, spec.W, bl, bw);
+  const layers = bh > 0 ? Math.max(0, Math.floor(maxH / bh)) : 0;
+  const perLayer = fit.count, perUnit = perLayer * layers;
+  const units = (perUnit > 0 && qty > 0) ? Math.ceil(qty / perUnit) : 0;
+  const boxCbm = bl * bw * bh / 1e9, totalCbm = boxCbm * qty, totalKg = kg * qty;
+  const loadH = layers * bh;
+  let cont = null;
+  if (spec.type === "pallet") {
+    const floor40 = plFit(12032, 2352, spec.L, spec.W).count;
+    const floor20 = plFit(5898, 2352, spec.L, spec.W).count;
+    cont = {
+      per40: floor40, n40: floor40 > 0 ? Math.ceil(units / floor40) : 0,
+      per20: floor20, n20: floor20 > 0 ? Math.ceil(units / floor20) : 0
+    };
+  }
+  return { bl, bw, bh, kg, qty, spec, specKey, maxH, fit, layers, perLayer, perUnit, units, boxCbm, totalCbm, totalKg, loadH, cont, floorL: spec.L, floorW: spec.W };
+}
+function plShort() {
+  try {
+    const r = plCalc();
+    if (!r || !r.perUnit) return "단당 박스 · 배치도";
+    return `단당 ${fmtNum(r.perUnit)}박스 · ${fmtNum(r.units)}대 필요`;
+  } catch (e) { return "단당 박스 · 배치도"; }
+}
+function plHintText(spec) {
+  if (spec.type === "pallet") return `T11 표준 팔레트는 1100×1100 · 높이 140mm 기준입니다. 적재 최대 높이는 바닥부터 박스 상단까지 여유를 뺀 값(기본 1800mm)이며 지게차·차량 높이에 맞춰 바꾸세요.`;
+  return `컨테이너 내부 치수 기준 직적재입니다. 20ft 5898×2352×2393 · 40ft 12032×2352×2393 · 40ft HC 12032×2352×2698. 최대 높이는 내부 높이에서 약 100mm 여유를 뺀 값입니다.`;
+}
+function plDraw() {
+  const cv = xlEl("plCv"); if (!cv || !PLT.last) return;
+  const r = PLT.last, W = cv.width, H = cv.height, ctx = cv.getContext("2d");
+  const accent = xlCss("--accent"), ok = xlCss("--ok"), ink2 = xlCss("--ink2"), ink = xlCss("--ink"),
+    line2 = xlCss("--line2"), panel2 = xlCss("--panel2");
+  ctx.clearRect(0, 0, W, H);
+  const padL = 112, padR = 96, padT = 112, padB = 122;
+  const fl = r.floorL, fw = r.floorW;
+  if (!(fl > 0 && fw > 0)) return;
+  const s = Math.min((W - padL - padR) / fl, (H - padT - padB) / fw);
+  const fwPx = fl * s, fhPx = fw * s;
+  const ox = padL + (W - padL - padR - fwPx) / 2, oy = padT + (H - padT - padB - fhPx) / 2;
+  ctx.fillStyle = xlRgba(panel2, 1); ctx.strokeStyle = line2; ctx.lineWidth = 3;
+  xlRR(ctx, ox, oy, fwPx, fhPx, 10); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = xlRgba(ink2, 0.5); ctx.lineWidth = 2;
+  const inset = r.spec.type === "pallet" ? Math.min(fwPx, fhPx) * 0.085 : 7;
+  ctx.beginPath(); ctx.rect(ox + inset, oy + inset, fwPx - inset * 2, fhPx - inset * 2); ctx.stroke();
+  ctx.restore();
+  const gap = Math.min(3, Math.max(1.2, s * 3));
+  r.fit.rects.forEach(b => {
+    const x = ox + b.x * s, y = oy + b.y * s, w = b.w * s, h = b.h * s;
+    const col = b.rot ? ok : accent;
+    ctx.fillStyle = xlRgba(col, 0.42); ctx.strokeStyle = col; ctx.lineWidth = 2.4;
+    xlRR(ctx, x + gap, y + gap, Math.max(1, w - gap * 2), Math.max(1, h - gap * 2), 4); ctx.fill(); ctx.stroke();
+    if (b.rot && w - gap * 2 > 46 && h - gap * 2 > 30) {
+      ctx.fillStyle = ink; ctx.font = "700 19px 'Pretendard',-apple-system,'Malgun Gothic',sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("90°", x + w / 2, y + h / 2);
+    }
+  });
+  ctx.fillStyle = ink2; ctx.font = "700 26px 'Pretendard',-apple-system,'Malgun Gothic',sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.fillText(`${fmtNum(fl)} mm`, ox + fwPx / 2, oy + fhPx + 22);
+  ctx.save(); ctx.translate(ox - 36, oy + fhPx / 2); ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillText(`${fmtNum(fw)} mm`, 0, 0); ctx.restore();
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillStyle = ink; ctx.font = "800 30px 'Pretendard',-apple-system,'Malgun Gothic',sans-serif";
+  ctx.fillText(`한 단 ${fmtNum(r.perLayer)}박스 · ${fmtNum(r.layers)}단 = 단당 ${fmtNum(r.perUnit)}박스`, 26, 40);
+  ctx.fillStyle = ink2; ctx.font = "600 23px 'Pretendard',-apple-system,'Malgun Gothic',sans-serif";
+  ctx.fillText(r.fit.label + (r.fit.nR ? ` (정방향 ${r.fit.nN} + 90° 회전 ${r.fit.nR})` : ""), 26, 80);
+}
+function plSave() {
+  const o = {}; PL_IDS.forEach(id => { const el = xlEl(id); if (el) o[id] = el.value; });
+  S.set("wk.pallet", o);
+}
+function palletInit() {
+  if (PLT.ready) return; PLT.ready = true;
+  const s = S.get("wk.pallet", null);
+  if (s) PL_IDS.forEach(id => { if (s[id] !== undefined && s[id] !== "") xlSet(id, s[id]); });
+  PL_IDS.forEach(id => {
+    const el = xlEl(id); if (!el || el.dataset.plb) return; el.dataset.plb = "1";
+    if (id === "plSpec") {
+      el.addEventListener("change", () => {
+        const sp = PL_SPECS[el.value];
+        if (sp) xlSet("plMaxH", sp.maxH);
+        plSave(); renderPallet();
+      });
+    } else {
+      const h = () => { plSave(); renderPallet(); };
+      el.addEventListener("input", h); el.addEventListener("change", h);
+    }
+  });
+  if (!PLT.watched) {
+    PLT.watched = true;
+    try {
+      const mo = new MutationObserver(() => { try { if (currentTool === "pallet") plDraw(); } catch (e) { } });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    } catch (e) { }
+  }
+}
+function renderPallet() {
+  palletInit();
+  const r = plCalc(); PLT.last = r;
+  xlStat(xlEl("plStats"), [
+    ["단당 적재", r.perUnit ? fmtNum(r.perUnit) : "—", "박스", `한 단 ${r.perLayer}박스 × ${r.layers}단 (${r.spec.type === "pallet" ? "팔레트 1대" : "컨테이너 1대"})`, true],
+    ["적재 단수", r.layers ? fmtNum(r.layers) : "—", "단", `층당 ${r.perLayer}박스 · 적재 높이 ${fmtNum(r.loadH)}mm`],
+    [r.spec.type === "pallet" ? "필요 팔레트" : "필요 컨테이너", r.units ? fmtNum(r.units) : "—", "대", `총 ${fmtNum(r.qty)}박스 ÷ 단당 ${fmtNum(r.perUnit)}박스 (올림)`],
+    ["총 CBM · 총 중량", fmtNum(Math.round(r.totalCbm * 100) / 100), "㎥", `총 중량 ${fmtNum(Math.round(r.totalKg * 10) / 10)} kg · 박스당 ${fmtNum(Math.round(r.boxCbm * 10000) / 10000)}㎥`]
+  ]);
+  xlTxt("plViewCap", r.perLayer ? `한 단 ${r.perLayer}박스 · ${r.fit.label}` : "—");
+  xlTxt("plHint", plHintText(r.spec));
+  const note = [];
+  note.push(`<div class="ol"><span>바닥 규격</span><b>${fmtNum(r.spec.L)} × ${fmtNum(r.spec.W)} mm (${fmtNum(Math.round(r.spec.L * r.spec.W / 10000) / 100)}㎡)</b></div>`);
+  note.push(`<div class="ol"><span>한 단 최적 배치</span><b>${r.fit.label} · ${r.perLayer}박스</b></div>`);
+  note.push(`<div class="ol"><span>한 단 구성</span><b>정방향 ${r.fit.nN}개${r.fit.nR ? ` + 90° 회전 ${r.fit.nR}개` : ""}</b></div>`);
+  note.push(`<div class="ol"><span>적재 높이</span><b>${r.layers}단 × ${fmtNum(r.bh)}mm = ${fmtNum(r.loadH)}mm (최대 ${fmtNum(r.maxH)}mm)</b></div>`);
+  if (r.spec.type === "pallet" && r.cont) {
+    note.push(`<div class="ol"><span>40ft HC 컨테이너</span><b>팔레트 ${r.cont.per40}대 적입 → ${r.cont.n40}대 필요 (1단 기준)</b></div>`);
+    note.push(`<div class="ol"><span>20ft 컨테이너</span><b>팔레트 ${r.cont.per20}대 적입 → ${r.cont.n20}대 필요 (1단 기준)</b></div>`);
+  } else if (r.spec.type === "cont") {
+    const vol = r.spec.L * r.spec.W * r.spec.H / 1e9;
+    const use = vol > 0 ? r.perUnit * r.boxCbm / vol * 100 : 0;
+    const lastQ = r.units > 0 ? r.qty - (r.units - 1) * r.perUnit : 0;
+    note.push(`<div class="ol"><span>컨테이너 내부 용적</span><b>${fmtNum(Math.round(vol * 100) / 100)}㎥ · 적재율 ${fmtNum(Math.round(use * 10) / 10)}%</b></div>`);
+    note.push(`<div class="ol"><span>한 대 적재 가능</span><b>${fmtNum(r.perUnit)}박스 · 마지막 대 ${fmtNum(lastQ)}박스</b></div>`);
+  }
+  const nt = xlEl("plNote"); if (nt) nt.innerHTML = note.join("");
+  plDraw();
+}
+
+/* ---------- 라우터 훅: app6(onRouteChange)을 감싸서 신규 화면을 이어 붙인다 ---------- */
+(function () {
+  if (window.__xlRouteHooked) return;
+  window.__xlRouteHooked = true;
+  const prev = (typeof onRouteChange === "function") ? onRouteChange : null;
+  onRouteChange = function (id) {
+    try { if (prev) prev(id); } catch (e) { }
+    try {
+      if (id === "esign") renderEsign();
+      else if (id === "tablediff") renderTablediff();
+      else if (id === "severance") renderSeverance();
+      else if (id === "pallet") renderPallet();
+    } catch (e) { if (window.console) console.warn("[officekit7]", e); }
+  };
+})();
+
+/* 해시(#esign 등)로 바로 열린 경우: app4의 boot()가 이 파일의 상수 초기화보다 먼저 돌 수 있어 한 번 더 그립니다 */
+(function () {
+  try {
+    if (typeof currentTool !== "undefined" && ["esign", "tablediff", "severance", "pallet"].indexOf(currentTool) >= 0) {
+      if (typeof renderView === "function") renderView(currentTool);
+    }
+  } catch (e) { if (window.console) console.warn("[officekit7]", e); }
+})();
+</script>
 
 </html>
