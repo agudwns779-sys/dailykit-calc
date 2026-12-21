@@ -2311,6 +2311,12 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
 .upsell-line a{margin-left:auto;padding:6px 11px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
   font-weight:800;text-decoration:none;white-space:nowrap}
 .free-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 10px}
+.free-tier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:9px 0 4px}
+.free-tier .ft-head{grid-column:1/-1;display:block;font-size:11.5px;line-height:1.55;color:var(--wood-ink2);padding:2px 2px 0}
+.free-tier .ft-head b{color:var(--wood-ink);font-size:12.5px;margin-right:6px}
+.free-tier .ft-head span b{color:var(--wood-ink);font-size:11.5px;margin:0}
+.ft-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:9.5px;font-weight:800;font-style:normal;vertical-align:middle;letter-spacing:.02em}
+@media (max-width:760px){.free-tier{grid-template-columns:1fr;gap:8px}}
 .fc-col{padding:11px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:color-mix(in srgb,var(--cell2) 88%,transparent);color:var(--cell-ink);font-size:11.5px;line-height:1.5;min-width:0}
 .fc-col.pro{border-color:color-mix(in srgb,var(--accent) 62%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--cell2) 90%,transparent))}
 .fc-col b{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;margin-bottom:6px}
@@ -2443,7 +2449,7 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
     <div class="pbar top" id="buyBarTop" aria-label="정식판 안내">
       <span class="pb-ico" aria-hidden="true">◆</span>
       <p class="pb-t"><b>이 화면은 무료 풀버전입니다.</b> <span>인증코드 잠금판(47화면 · 38종, 전체 44종)과 사용설명서 PDF는 29,000원 정식판에 들어 있습니다.</span></p>
-      <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 구매 29,000원</a>
+      <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-top" target="_blank" rel="noopener">정식판 구매 29,000원</a>
     </div>
 
     <main class="armory" id="armory">
@@ -2467,12 +2473,17 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
           </div>
         </div>
         <div class="free-banner" role="note"><b>DAILYKIT 무료 풀버전</b><span>결제·잠금 없이 전 도구 사용 — 인테리어 실무 4종 · 전자서명·표 대조·퇴직금·팔레트 적재 4종 · 사격장 · 수식 52종 · 기록 저장/불러오기까지 그대로. 피드백은 언제든 환영합니다.</span></div>
-        <div class="free-compare" id="freeCompare" role="note" aria-label="무료 풀버전과 정식판 비교">
-          <div class="fc-col"><b>무료 풀버전 <em>지금 화면 · 0원</em></b>
-            <ul><li>47화면 · 38종(전체 44종) 도구 전부</li><li>인테리어 4종 · 신규 실무 4종 · 수식 52종</li><li>기록 저장·불러오기 (이 브라우저)</li><li>결제·잠금·회원가입 없음</li></ul></div>
-          <div class="fc-col pro"><b>정식판 <em>29,000원</em></b>
-            <ul><li>구매자 인증코드 잠금판 HTML</li><li>사용설명서 PDF · 안내문 포함</li><li>오프라인 패키지 ZIP</li></ul>
-            <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 보기 29,000원 →</a></div>
+        <div class="free-tier" id="freeCompare" role="note" aria-label="오피스킷 정식판 3단 비교">
+          <div class="ft-head"><b>왜 정식판인가요?</b><span>지금 화면(무료 풀버전)은 0원 그대로 쓰셔도 됩니다. 정식판은 <b>구매자 인증코드 잠금판 HTML · 사용설명서 PDF · 오프라인 ZIP 패키지</b>로 받습니다 — 1회 결제, 설치·구독 없음.</span></div>
+          <div class="fc-col"><b><span>STARTER</span><em>12,900원</em></b>
+            <ul><li>입문 도구 21종 · 24화면</li><li>앱 HTML KR/EN · 사용설명서 1쪽</li><li>처음 써 보는 분</li></ul>
+            <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/0XIhTwR?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-starter" target="_blank" rel="noopener">STARTER 12,900원 →</a></div>
+          <div class="fc-col pro"><b><span>v2.2<i class="ft-badge">추천</i></span><em>29,000원</em></b>
+            <ul><li>전체 44종 · 47화면 (선반 38종+대표 4종)</li><li>인테리어 실무 4종 · 신규 실무 4종 (전자서명·표 대조·퇴직금·팔레트) 포함</li><li>잠금판 HTML + 사용설명서 PDF + ZIP</li></ul>
+            <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-v22" target="_blank" rel="noopener">v2.2 29,000원 →</a></div>
+          <div class="fc-col"><b><span>ULTIMATE</span><em>39,000원</em></b>
+            <ul><li>v2.2 전체 44종 · 47화면 포함</li><li>+ 심화 활용 플레이북 9쪽</li><li>+ 체크리스트 10종 · 프리셋 팩</li></ul>
+            <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/5QVmtPV?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-ultimate" target="_blank" rel="noopener">ULTIMATE 39,000원 →</a></div>
         </div>
         <div id="shelfTools" class="shelf-tools">
           <span class="cnt" id="shelfCnt">도구 선반</span>
@@ -2496,12 +2507,12 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
       <div class="pbar foot" id="buyBarFoot" aria-label="정식판 안내">
         <span class="pb-ico" aria-hidden="true">◆</span>
         <p class="pb-t"><b>정식판(47화면 · 38종, 전체 44종)에는 사용설명서 PDF와 구매자 인증코드판이 함께 들어 있습니다.</b> <span>무료 풀버전은 계속 무료로 쓰셔도 됩니다. 문의는 스토어 메시지로 주세요.</span></p>
-        <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">정식판 + 사용설명서 받기</a>
+        <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-bottom" target="_blank" rel="noopener">정식판 + 사용설명서 받기</a>
       </div>
 
       <div class="upsell-line" id="upsellLine" role="note" aria-label="오피스킷 전체판 안내">
         <b>오피스킷 v2.2 전체판</b><span class="up-price">29,000원 · 사용설명서 PDF 포함</span>
-        <a href="https://litt.ly/agudwns779_/sale/cz7HiuE" target="_blank" rel="noopener">전체판 받기</a>
+        <a href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-upsell" target="_blank" rel="noopener">전체판 받기</a>
       </div>
     </main>
 
