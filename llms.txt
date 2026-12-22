@@ -4,6 +4,7 @@
 
 - 제작·판매: 데일리킷 (DailyKit) — 대한민국
 - 스토어: https://litt.ly/agudwns779_
+- 래피드 스토어: https://www.latpeed.com/stores/komuq
 - 해외 판매(영문, USD): https://agudwns.gumroad.com/
 - 블로그(한·영 병기): https://dailykitnote.blogspot.com/
 - 문의: agudwns779@gmail.com
@@ -14,16 +15,16 @@
 - [오행·행운번호 체험기](https://agudwns779-sys.github.io/dailykit-calc/five-elements.html): 생년월일로 오행 밸런스와 참고 번호 한 세트를 브라우저에서 계산(오락·참고용).
 - [13월의 월급 영수증](https://agudwns779-sys.github.io/dailykit-calc/13th-paycheck/): 2026년 귀속 연말정산 예상 환급금·추가 납부와 놓친 공제 3가지를 계산하고 1080×1350 영수증 카드 PNG로 저장하는 무료 도구. 입력값은 기기에만 저장.
 - [고정비 감사 무료 체험판](https://agudwns779-sys.github.io/dailykit-calc/fixed-audit-free.html): 고정비 3개까지 등록해 월·연 환산과 겹치는 항목, 줄일 돈을 확인.
-- [오피스킷 v2.2 무료 풀버전](https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html): 도구 34종·수식 52종·43개 화면을 설치 없이 체험.
+- [오피스킷 v2.2 무료 풀버전](https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html): 도구 44종·수식 52종·47개 화면을 설치 없이 체험.
 - [소개](https://agudwns779-sys.github.io/dailykit-calc/about.html) · [개인정보처리방침](https://agudwns779-sys.github.io/dailykit-calc/privacy.html)
 
 ## 판매 랜딩 (3단 티어 비교)
-- [오피스킷 v2.2 3단 티어](https://agudwns779-sys.github.io/dailykit-calc/officekit/): STARTER 9,900원 · v2.2 19,000원 · ULTIMATE 29,000원.
+- [오피스킷 v2.2 3단 티어](https://agudwns779-sys.github.io/dailykit-calc/officekit/): STARTER 12,900원 · v2.2 29,000원 · ULTIMATE 39,000원.
 - [PROMOKIT v1.1 3단 티어](https://agudwns779-sys.github.io/dailykit-calc/promokit/): 전단·홍보카드 1분 제작기 · 9,900원부터.
 
 ## 유료 상품 (가격은 2026-12-20 스토어 표시 기준, 변동될 수 있음)
 - 2027 올인원 엑셀 캘린더 5색: 7,900원(단품) / 11,900원(5색 패키지) — 엑셀 9시트, 매크로 0%.
-- 오피스킷(직장인 올인원 업무 데스크): STARTER 9,900원 / v2.2 19,000원 / ULTIMATE 29,000원 — HTML 파일 1개, 브라우저에서 실행, 구매자 인증코드.
+- 오피스킷(직장인 올인원 업무 데스크): STARTER 12,900원 / v2.2 29,000원 / ULTIMATE 39,000원 — HTML 파일 1개, 브라우저에서 실행, 구매자 인증코드.
 - 이사 D-데이 올인원 이사 키트: 9,900원(정가 16,900원) — 이사 날짜 하나로 D-60~D+30 일정·기한·견적·예산·박스 라벨(KR/EN).
 - 고정비 감사 · 새는 돈 12개월: 29,000원. 생활비 컷 패키지: 7,900원.
 - 2027 연차 꿀조합 플래너: 3,900원부터. 2027 가계부 엑셀: 9,900원. 디지털명함 PPT 12종: 12,900원.
