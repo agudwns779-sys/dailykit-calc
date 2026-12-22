@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DailyKit blog paste helper (temp)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:20px auto;padding:0 12px}button{display:block;width:100%;margin:8px 0;padding:14px;font-size:16px;font-weight:700;cursor:pointer}textarea{display:none}</style>
+<h2>DailyKit 블로그 붙여넣기용 (임시 · 발행 후 삭제)</h2>
+<p>버튼 → Blogger 글 HTML 보기에서 Ctrl+A → Ctrl+V → 업데이트/게시.</p>
+<button onclick="cp('move')">복사: 이사 D-데이 (7841244655966935222)</button>
+<button onclick="cp('13th')">복사: 13월의 월급 영수증 (4893793082583438179)</button>
+<button onclick="cp('officekit')">복사: 오피스킷 v2.2 (3301757372437985583)</button>
+<button onclick="cp('annual')">복사: 2027 황금연휴 (7058589847750855261)</button>
+<textarea id="ta"></textarea>
+<pre id="status">ready</pre>
+<script>
+const DATA = {};
+async function load(){
+  const files = {move:'move-dday.html', '13th':'13th-paycheck.html', officekit:'officekit-v22.html', annual:'annual-leave.html'};
+  for (const [k,f] of Object.entries(files)) {
+    const r = await fetch(f); DATA[k] = await r.text();
+  }
+  document.getElementById('status').textContent = 'loaded: ' + Object.entries(DATA).map(([k,v])=>k+':'+v.length).join(', ');
+}
+async function cp(k){
+  const ta = document.getElementById('ta');
+  ta.value = DATA[k] || '';
+  ta.style.display='block'; ta.select();
+  let ok=false; try { ok = document.execCommand('copy'); } catch(e){}
+  if (navigator.clipboard) { try { await navigator.clipboard.writeText(DATA[k]); ok=true; } catch(e){} }
+  document.getElementById('status').textContent = k + ' copied len=' + ta.value.length + ' ok=' + ok;
+}
+load();
+</script>
