@@ -31,6 +31,7 @@ POSTS.forEach(function(p, idx){
     ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
     var ok = document.execCommand('copy');
     statusEl.textContent = (ok ? 'COPIED ' : 'COPY FAILED ') + p.pid + ' ' + ta.value.length;
+    ta.value = '';
   });
   row.appendChild(btn); row.appendChild(meta); list.appendChild(row);
 });
