@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17100B">
-<title>데일리킷 오피스킷 v2.2 · 무료 풀버전</title>
-<meta name="description" content="오피스킷 v2.2 무료 풀버전 — 도구 44종·수식 52종·47개 화면과 인테리어 실무 4종을 설치·회원가입 없이 브라우저에서 그대로 써 보는 무료 HTML. 입력값은 기기에만 저장됩니다.">
+<title>오피스킷 v2.2 무료 체험판 — 대표 6종 무료 (전체 44종·47화면)</title>
+<meta name="description" content="오피스킷 v2.2 무료 체험판 — 급여 계산기(실수령·퇴직금)·부가세·마진·문서 빌더·수식 치트키 52종·인사카드·연차·자동계산 시트 대표 6종을 설치·회원가입 없이 브라우저에서 무료로. 나머지 38종(인테리어 실무 4종 등)은 정식판에 있습니다. 입력값은 기기에만 저장됩니다.">
 <link rel="canonical" href="https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리킷 (DailyKit)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="오피스킷 v2.2 무료 풀버전 — 도구 44종·47개 화면">
-<meta property="og:description" content="결제·잠금 없이 도구 44종·수식 52종·47개 화면을 브라우저에서 그대로. 설치·회원가입 없음, 입력값은 기기에만 저장.">
+<meta property="og:title" content="오피스킷 v2.2 무료 체험판 — 대표 6종 무료">
+<meta property="og:description" content="급여 계산기·부가세·마진·문서 빌더·수식 치트키·인사카드·연차·자동계산 시트 6종을 설치 없이 브라우저에서 무료 체험. 전체 44종·47화면은 정식판 v2.2.">
 <meta property="og:url" content="https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html">
 <meta property="og:image" content="https://agudwns779-sys.github.io/dailykit-calc/media/og/og-officekit.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오피스킷 v2.2 무료 풀버전 — 도구 44종">
-<meta name="twitter:description" content="44종·47화면·수식 52종을 설치 없이 브라우저에서 그대로 써 보는 무료 풀버전.">
+<meta name="twitter:title" content="오피스킷 v2.2 무료 체험판 — 대표 6종 무료">
+<meta name="twitter:description" content="급여·부가세·문서·수식·연차·시트 6종 무료 체험. 전체 44종·47화면은 정식판 v2.2.">
 <meta name="twitter:image" content="https://agudwns779-sys.github.io/dailykit-calc/media/og/og-officekit.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오피스킷 v2.2 무료 풀버전","url":"https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"도구 44종·수식 52종·47개 화면을 설치 없이 체험하는 오피스킷 v2.2 무료 풀버전"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오피스킷 v2.2 무료 체험판","url":"https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"대표 6종(급여 계산기·부가세·마진·문서 빌더·수식 치트키·인사카드·연차·자동계산 시트)을 무료로 체험하는 오피스킷 v2.2 체험판. 전체 44종·47화면은 정식판."}</script>
 <style>/* ============================================================
    OFFICEKIT v2 · DAILYKIT ARMORY
    5 color themes · walnut cabinet language
@@ -2341,6 +2341,39 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
 .fc-col.pro li::before{content:"+"}
 .fc-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;width:100%;height:32px;border-radius:8px;text-decoration:none;font-weight:800;font-size:11.5px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-ink);border:1px solid color-mix(in srgb,#000 18%,transparent)}
 @media (max-width:620px){.free-compare{grid-template-columns:1fr;gap:8px}.fc-col{padding:10px 11px}}
+
+/* ── 무료 체험판 잠금 UI (2026-12-26): 대표 6종 개방 · 38종 잠금 ── */
+.cell.locked{filter:saturate(.5);opacity:.84}
+.cell.locked .glyph{opacity:.4;filter:grayscale(.7)}
+.cell.locked .nm{color:var(--cell-ink2)}
+.cell.locked:hover{opacity:1;border-color:color-mix(in srgb,var(--accent) 62%,transparent)}
+.lock-badge{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;
+  padding:2px 5px;border-radius:4px;background:color-mix(in srgb,#000 20%,transparent);color:var(--cell-ink2);
+  border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);white-space:nowrap;opacity:.95}
+.rail a.rnav.locked{opacity:.62}
+.rail a.rnav.locked .lk{margin-left:auto;font-size:10px;opacity:.75}
+.lk-hint{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink2);margin-left:2px}
+.lk-hint em{font-style:normal}
+.lock-modal .dlg{max-width:420px}
+.lm-top{display:flex;align-items:center;gap:10px}
+.lm-ico{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;font-size:18px;
+  background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.lm-top b{font-family:var(--font-head);font-size:16px;color:var(--ink)}
+.lm-top small{display:block;font-size:10px;letter-spacing:.14em;color:var(--ink2);font-family:var(--mono)}
+.lock-modal h3{margin:12px 0 4px;font-size:15px;color:var(--ink)}
+.lock-modal p{margin:0 0 8px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.lock-modal ul{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:3px;font-size:11.5px;line-height:1.5;color:var(--ink)}
+.lock-modal li::before{content:"✦ ";color:var(--accent)}
+.lock-modal .lm-price{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
+.lock-modal .lm-price b{font-family:var(--mono);font-size:18px;color:var(--accent)}
+.lock-modal .lm-cta{display:flex;flex-direction:column;gap:6px}
+.lock-modal .lm-btn{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;border:0;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px;text-decoration:none}
+.lock-modal .lm-btn:hover{background:var(--accent2)}
+.lock-modal .lm-btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line2);height:34px;font-size:12px;font-weight:600}
+.lock-modal .lm-note{font-size:10.5px;line-height:1.5;color:var(--ink2);margin-top:8px}
+.lock-modal .btns{margin-top:8px}
+@media (max-width:620px){.lock-modal .dlg{padding:14px}}
 </style>
 <script>window.OK_FREE=false;window.OK_FREE_FULL=true;</script>
 
@@ -2379,7 +2412,7 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
   <aside class="rail" id="rail">
     <div class="rail-brand">
       <span class="mono-mark">OK</span>
-      <div><b>DAILYKIT</b><span>officekit v2.2 free</span></div>
+      <div><b>DAILYKIT</b><span>officekit v2.2 trial</span></div>
     </div>
     <nav id="railNav"></nav>
     <div class="rfoot">
@@ -2462,7 +2495,7 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
 
     <div class="pbar top" id="buyBarTop" aria-label="정식판 안내">
       <span class="pb-ico" aria-hidden="true">◆</span>
-      <p class="pb-t"><b>이 화면은 무료 풀버전입니다.</b> <span>인증코드 잠금판(47화면 · 38종, 전체 44종)과 사용설명서 PDF는 29,000원 정식판에 들어 있습니다.</span></p>
+      <p class="pb-t"><b>오피스킷 v2.2 무료 체험판입니다.</b> <span>대표 6종(급여 계산기 · 부가세·마진 · 문서 빌더 · 수식 치트키 · 인사카드·연차 · 자동계산 시트)만 무료로 열려 있고, 나머지 38종은 29,000원 정식판에 들어 있습니다.</span></p>
       <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-top" target="_blank" rel="noopener">정식판 구매 29,000원</a>
     </div>
 
@@ -2470,8 +2503,8 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
       <section class="cabinet" id="cabinet" aria-label="오피스 아머리 캐비닛">        <div class="cornice">
           <div class="brand-block">
             <span class="k">DAILYKIT</span>
-            <span class="o">OfficeKit v2.2 · Free Full</span>
-            <span class="s">무료 풀버전 · 지인 공유용</span>
+            <span class="o">OfficeKit v2.2 · Free Trial</span>
+            <span class="s">무료 체험판 · 대표 6종 개방</span>
           </div>
           <div class="spacer"></div>
           <div class="search-wrap" style="position:relative;flex:1;min-width:180px;max-width:420px">
@@ -2486,14 +2519,14 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
             <span class="theme-name" id="themeName">월넛 & 브래스</span>
           </div>
         </div>
-        <div class="free-banner" role="note"><b>DAILYKIT 무료 풀버전</b><span>결제·잠금 없이 전 도구 사용 — 인테리어 실무 4종 · 전자서명·표 대조·퇴직금·팔레트 적재 4종 · 사격장 · 수식 52종 · 기록 저장/불러오기까지 그대로. 피드백은 언제든 환영합니다. <a href="./">무료 도구 전체</a> · <a href="./13th-paycheck/">13월의 월급 영수증</a> · <a href="./fixed-audit-free.html">고정비 감사 체험판</a> · <a href="./officekit/">정식판 3단 비교</a></span></div>
+        <div class="free-banner" role="note"><b>DAILYKIT 무료 체험판</b><span>대표 6종을 결제·가입 없이 그대로 써 보세요 — 급여 계산기(실수령·퇴직금) · 부가세·마진 · 문서 빌더 · 수식 치트키 52종 · 인사카드·연차 · 자동계산 시트. 🔒 표시된 나머지 38종(인테리어 실무 4종 · 전자서명 · 표 대조 · 퇴직금 · 팔레트 적재 · 사격장 등)은 29,000원 정식판에서 열립니다. 기록 저장/불러오기는 무료입니다. <a href="./">무료 도구 전체</a> · <a href="./13th-paycheck/">13월의 월급 영수증</a> · <a href="./fixed-audit-free.html">고정비 감사 체험판</a> · <a href="./officekit/">정식판 3단 비교</a></span></div>
         <div class="free-tier" id="freeCompare" role="note" aria-label="오피스킷 정식판 3단 비교">
-          <div class="ft-head"><b>왜 정식판인가요?</b><span>지금 화면(무료 풀버전)은 0원 그대로 쓰셔도 됩니다. 정식판은 <b>구매자 인증코드 잠금판 HTML · 사용설명서 PDF · 오프라인 ZIP 패키지</b>로 받습니다 — 1회 결제, 설치·구독 없음.</span></div>
+          <div class="ft-head"><b>왜 정식판인가요?</b><span>지금 화면(무료 체험판)은 대표 6종만 열려 있습니다. 정식판은 <b>잠긴 38종을 포함한 전체 44종·47화면 + 사용설명서 PDF + 오프라인 ZIP 패키지</b>로 받습니다 — 1회 결제, 설치·구독 없음.</span></div>
           <div class="fc-col"><b><span>STARTER</span><em>12,900원</em></b>
             <ul><li>입문 도구 21종 · 24화면</li><li>앱 HTML KR/EN · 사용설명서 1쪽</li><li>처음 써 보는 분</li></ul>
             <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/0XIhTwR?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-starter" target="_blank" rel="noopener">STARTER 12,900원 →</a></div>
           <div class="fc-col pro"><b><span>v2.2<i class="ft-badge">추천</i></span><em>29,000원</em></b>
-            <ul><li>전체 44종 · 47화면 (선반 38종+대표 4종)</li><li>인테리어 실무 4종 · 신규 실무 4종 (전자서명·표 대조·퇴직금·팔레트) 포함</li><li>잠금판 HTML + 사용설명서 PDF + ZIP</li></ul>
+            <ul><li>전체 44종 · 47화면 (무료 체험 6종 + 잠긴 38종)</li><li>인테리어 실무 4종 · 신규 실무 4종 (전자서명·표 대조·퇴직금·팔레트) 포함</li><li>잠금판 HTML + 사용설명서 PDF + ZIP</li></ul>
             <a class="fc-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-v22" target="_blank" rel="noopener">v2.2 29,000원 →</a></div>
           <div class="fc-col"><b><span>ULTIMATE</span><em>39,000원</em></b>
             <ul><li>v2.2 전체 44종 · 47화면 포함</li><li>+ 심화 활용 플레이북 9쪽</li><li>+ 체크리스트 10종 · 프리셋 팩</li></ul>
@@ -2501,6 +2534,7 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
         </div>
         <div id="shelfTools" class="shelf-tools">
           <span class="cnt" id="shelfCnt">도구 선반</span>
+          <span class="lk-hint"><em>🔒</em> 정식판 전용 38종 — 눌러서 차이 보기</span>
           <button class="btn sm ghost" data-shall="open">전체 펼치기</button>
           <button class="btn sm ghost" data-shall="close">전체 접기</button>
         </div>
@@ -2520,7 +2554,7 @@ html[data-theme="walnut"] .istat .dt{color:var(--ink2)}
 
       <div class="pbar foot" id="buyBarFoot" aria-label="정식판 안내">
         <span class="pb-ico" aria-hidden="true">◆</span>
-        <p class="pb-t"><b>정식판(47화면 · 38종, 전체 44종)에는 사용설명서 PDF와 구매자 인증코드판이 함께 들어 있습니다.</b> <span>무료 풀버전은 계속 무료로 쓰셔도 됩니다. 문의는 스토어 메시지로 주세요.</span></p>
+        <p class="pb-t"><b>정식판(전체 44종·47화면)에는 잠긴 38종과 사용설명서 PDF가 함께 들어 있습니다.</b> <span>무료 체험 6종은 계속 무료로 쓰셔도 됩니다. 문의는 스토어 메시지로 주세요.</span></p>
         <a class="pb-btn" href="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&amp;utm_medium=cta&amp;utm_content=officekit-free-bottom" target="_blank" rel="noopener">정식판 + 사용설명서 받기</a>
       </div>
 
@@ -7375,6 +7409,12 @@ const TOOLS=[
   {id:"intquote",cat:"int",nm:"인테리어 견적서",en:"ESTIMATE",icon:"receipt",meta:"수량×단가 · 부가세 10% · 저장하기",keys:"인테리어 견적서 자재 시공 수량 단가 부가세 합계 저장 인쇄"}
 ];
 const TOOLMAP=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
+/* ── 무료 체험판(2026-12-26): 대표 6종만 개방, 나머지 38종은 잠금 ── */
+const FREE_OPEN=["pay","tax","docs","formula","hr","sheet"];
+const FREE_OPEN_SET=new Set(FREE_OPEN);
+const FREE_UTIL=new Set(["today","backup","about","home"]);
+const LOCK_CTA="https://litt.ly/agudwns779_/sale/cz7HiuE?utm_source=free_tool&utm_medium=lock&utm_content=locked-";
+function isLockedTool(id){return !!(TOOLMAP[id]&&!FREE_OPEN_SET.has(id));}
 /* ── 지인 공유 무료판: 허용 목록만 남긴다 ── */
 if(typeof OK_FREE!=="undefined"&&OK_FREE&&Array.isArray(OK_FREE_TOOLS)){
   const keep=new Set(OK_FREE_TOOLS);
@@ -7465,20 +7505,23 @@ const top3Done=()=>{const t=top3Today();return t.items.filter(i=>i.done&&i.text.
 
 function cellHtml(t,extra){
   const pinned=prefs.pins.includes(t.id);
+  const locked=isLockedTool(t.id);
   return `<div class="cell-wrap" style="position:relative;display:flex">
-    <button class="cell ${extra||""}" data-go="${t.id}" aria-label="${esc(t.nm)} 열기">
+    <button class="cell ${extra||""}${locked?" locked":""}" data-go="${t.id}" aria-label="${esc(t.nm)} ${locked?"정식판 전용 — 잠금 안내":"열기"}">
       <span class="top">
         <span class="glyph">${icon(t.icon)}</span>
-        <span class="badge">${esc(t.en)}</span>
+        ${locked?'<span class="lock-badge" aria-hidden="true">🔒 정식판</span>':`<span class="badge">${esc(t.en)}</span>`}
       </span>
       <span>
         <span class="nm">${esc(t.nm)}</span>
         <span class="meta">${esc(cellMeta(t.id)||t.meta)}</span>
       </span>
     </button>
-    <button class="pin-btn ${pinned?"on":""}" data-pin="${t.id}" title="${pinned?"고정 해제":"자주 쓰는 도구로 고정"}" aria-label="고정">${pinned?"★":"☆"}</button>
+    ${locked?"":`<button class="pin-btn ${pinned?"on":""}" data-pin="${t.id}" title="${pinned?"고정 해제":"자주 쓰는 도구로 고정"}" aria-label="고정">${pinned?"★":"☆"}</button>`}
   </div>`;
 }
+function lockCls(id){return isLockedTool(id)?" locked":""}
+function lockMark(id){return isLockedTool(id)?'<span class="lk" aria-hidden="true">🔒</span>':""}
 function heroCell(){
   const d=new Date(), t=todayKey();
   const evs=eventsOn(t).slice(0,3);
@@ -7517,10 +7560,10 @@ function worldTimeShort(){
 }
 function quoteShort(){try{return QUOTES[qIdx%QUOTES.length][2]}catch(e){return ""}}
 const SHOWCASE=[
-  {id:"docs",code:"SCRIBE",note:"견적 · 요청 · 회의록"},
-  {id:"formula",code:"CIPHER",note:"엑셀 수식 20종"},
+  {id:"docs",code:"SCRIBE",note:"10초 문서 빌더"},
+  {id:"formula",code:"CIPHER",note:"엑셀 수식 52종"},
   {id:"pay",code:"LEDGER",note:"실수령 · 퇴직금"},
-  {id:"focus",code:"MERLIN",note:"뽀모도로 · TOP 3"}
+  {id:"hr",code:"CHRONO",note:"법정 연차 자동 계산"}
 ];
 if(typeof OK_FREE!=="undefined"&&OK_FREE&&Array.isArray(OK_FREE_SHOWCASE)){
   const cur={mail:["DISPATCH","결재 · 일정 · 견적"],intquote:["ESTIMATE","자재·시공 견적서"],
@@ -7566,7 +7609,7 @@ function updateShelfTools(){
   const el=$("#shelfCnt");if(!el)return;
   const n=TOOLS.filter(t=>!t.hide).length;
   const c=(prefs.closed||[]).length;
-  el.textContent=`도구 ${n}종 · 선반 ${CATS.length}개${c?` · 접힘 ${c}`:""}`;
+  el.textContent=`도구 44종 · 무료 체험 ${FREE_OPEN.length}종 · 잠금 ${TOOLS.length-FREE_OPEN.length}종 · 선반 ${CATS.length}개${c?` · 접힘 ${c}`:""}`;
 }
 function toggleShelf(id){
   prefs.closed=prefs.closed||[];
@@ -7637,8 +7680,8 @@ function renderRail(){
     <a class="rnav" href="#" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M9.5 20v-6h5v6"/></svg>캐비닛 홈</a>`
     +`<div class="rgroup">대표 도구</div>`+SHOWCASE.map(sc=>{const t=TOOLMAP[sc.id];return t?`<a class="rnav" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}</a>`:""}).join("")
     +CATS.map(c=>`<div class="rgroup">${c.tag} · ${c.en}</div>`+
-      TOOLS.filter(t=>t.cat===c.id&&!t.hide).map(t=>`<a class="rnav" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}</a>`).join("")).join("")
-    +`<div class="rgroup">더 보기</div>`+TOOLS.filter(t=>t.hide&&!SHOWCASE.some(s=>s.id===t.id)).map(t=>`<a class="rnav" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}</a>`).join("")
+      TOOLS.filter(t=>t.cat===c.id&&!t.hide).map(t=>`<a class="rnav${lockCls(t.id)}" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}${lockMark(t.id)}</a>`).join("")).join("")
+    +`<div class="rgroup">더 보기</div>`+TOOLS.filter(t=>t.hide&&!SHOWCASE.some(s=>s.id===t.id)).map(t=>`<a class="rnav${lockCls(t.id)}" href="#" data-go="${t.id}">${icon(t.icon,true)}${t.nm}${lockMark(t.id)}</a>`).join("")
     +`<div class="rgroup">UTILITY</div>
       <a class="rnav" href="#" data-go="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>기록 저장 · 불러오기</a>
       <a class="rnav" href="#" data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 8h.01"/></svg>설정 · 면책</a>`;
@@ -7683,7 +7726,47 @@ function navBack(){
   else toast("첫 화면입니다 — 홈으로 갑니다"),go("home");
 }
 function navFwd(){ if(navIdx<navStack.length-1)navTo(navIdx+1,true); else toast("앞으로 갈 화면이 없습니다"); }
+/* ── 무료 체험판 잠금 안내 모달 (2026-12-26) ── */
+function openLock(id){
+  const t=TOOLMAP[id];
+  const nm=t?t.nm:id;
+  const c=t?CATS.find(x=>x.id===t.cat):null;
+  let ov=$("#lockOv");
+  if(!ov){
+    ov=document.createElement("div");
+    ov.className="ov lock-modal";ov.id="lockOv";
+    ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lockHead">
+      <div class="lm-top"><span class="lm-ico" aria-hidden="true">🔒</span><div><b>정식판 전용 도구</b><small id="lockSub">OFFICEKIT v2.2 · FREE TRIAL</small></div></div>
+      <h3 id="lockHead"></h3>
+      <p id="lockDesc"></p>
+      <ul>
+        <li>잠긴 38종 전부 — 인테리어 실무 4종 · 전자서명 · 표 대조 · 퇴직금 · 팔레트 적재 · 출하 QR 라벨 등</li>
+        <li>전체 44종·47화면 + 사용설명서 PDF + 오프라인 ZIP (1회 결제, 구독 없음)</li>
+        <li>무료 체험 6종은 계속 무료 — 급여 계산기 · 부가세·마진 · 문서 빌더 · 수식 치트키 · 인사카드·연차 · 자동계산 시트</li>
+      </ul>
+      <div class="lm-price"><b>29,000원</b><span>v2.2 정식판 · STARTER 12,900원 · ULTIMATE 39,000원</span></div>
+      <div class="lm-cta">
+        <a class="lm-btn" id="lockCta" href="#" target="_blank" rel="noopener">정식판 v2.2 29,000원으로 열기 →</a>
+        <button type="button" class="lm-btn alt" id="lockCompare">3단 티어 비교 보기</button>
+      </div>
+      <div class="lm-note">이 도구는 정식판에 포함되어 있습니다. 결제 후 인증코드 잠금판 HTML로 바로 받습니다.</div>
+      <div class="btns"><button type="button" class="btn ghost" id="lockClose">닫기</button></div>
+    </div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click",e=>{if(e.target===ov)closeLock()});
+    $("#lockClose").addEventListener("click",closeLock);
+    $("#lockCompare").addEventListener("click",()=>{closeLock();go("home");setTimeout(()=>{const el=$("#freeCompare");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"center"})},60)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))closeLock()});
+  }
+  $("#lockHead").textContent="「"+nm+"」은(는) 정식판에서 열립니다";
+  $("#lockDesc").textContent=(c?c.tag+" 카테고리 · ":"")+"무료 체험판은 대표 6종만 열려 있습니다. "+nm+"을 포함한 나머지 38종은 정식판 오피스킷 v2.2(29,000원)에서 바로 쓰실 수 있습니다.";
+  $("#lockCta").href=LOCK_CTA+encodeURIComponent(id);
+  ov.classList.add("on");
+  setTimeout(()=>{try{$("#lockClose",ov).focus()}catch(e){}},40);
+}
+function closeLock(){const ov=$("#lockOv");if(ov)ov.classList.remove("on");}
 function go(id,opt){
+  if(isLockedTool(id)){openLock(id);return}
   opt=opt||{};
   if(currentTool&&!opt.fromHistory){
     const curY=window.scrollY||document.documentElement.scrollTop||0;
@@ -7805,7 +7888,7 @@ function renderToday(){
     <div class="li"><span class="tag ${x.pri==="high"?"due":"etc"}">${x.pri==="high"?"높음":"보통"}</span>
       <div class="t"><b>${esc(x.title)}</b><small>기한 ${esc(x.due)} · ${esc(x.tag||"업무")}</small></div>
       <button class="x" data-go="board">›</button></div>`).join(""):`<div class="empty">마감 임박 업무가 없습니다.</div>`;
-  const quick=["formula","docs","mail","pay","clean","workday","units","textcount","report","metrics","phonebook","clock"];
+  const quick=["docs","pay","tax","formula","hr","sheet"];
   $("#tdShort").innerHTML=quick.map(id=>`<button class="chip" data-go="${id}">${esc(TOOLMAP[id].nm)}</button>`).join("");
 }
 function todaysPhase(){

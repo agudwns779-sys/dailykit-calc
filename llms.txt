@@ -14,7 +14,7 @@
 - [오행·행운번호 체험기](https://agudwns779-sys.github.io/dailykit-calc/five-elements.html): 생년월일로 오행 밸런스와 참고 번호 한 세트를 브라우저에서 계산(오락·참고용).
 - [13월의 월급 영수증](https://agudwns779-sys.github.io/dailykit-calc/13th-paycheck/): 2026년 귀속 연말정산 예상 환급금·추가 납부와 놓친 공제 3가지를 계산하고 1080×1350 영수증 카드 PNG로 저장하는 무료 도구. 입력값은 기기에만 저장.
 - [고정비 감사 무료 체험판](https://agudwns779-sys.github.io/dailykit-calc/fixed-audit-free.html): 고정비 3개까지 등록해 월·연 환산과 겹치는 항목, 줄일 돈을 확인.
-- [오피스킷 v2.2 무료 풀버전](https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html): 도구 44종·수식 52종·47개 화면을 설치 없이 체험.
+- [오피스킷 v2.2 무료 체험판](https://agudwns779-sys.github.io/dailykit-calc/officekit-free.html): 대표 6종(급여 계산기·부가세·마진·문서 빌더·수식 치트키·인사카드·연차·자동계산 시트)을 설치 없이 무료 체험. 전체 44종·47화면은 정식판.
 - [소개](https://agudwns779-sys.github.io/dailykit-calc/about.html) · [개인정보처리방침](https://agudwns779-sys.github.io/dailykit-calc/privacy.html)
 
 ## 판매 랜딩 (3단 티어 비교)
