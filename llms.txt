@@ -4,9 +4,8 @@
 
 - 제작·판매: 데일리킷 (DailyKit) — 대한민국
 - 스토어: https://litt.ly/agudwns779_
-- 래피드 스토어: https://www.latpeed.com/stores/komuq
-- 해외 판매(영문, USD): https://agudwns.gumroad.com/
 - 블로그(한·영 병기): https://dailykitnote.blogspot.com/
+- 유튜브 ToneVault(음악): https://www.youtube.com/@tonevaultmusic
 - 문의: agudwns779@gmail.com
 
 ## 무료 도구 (설치·회원가입 없음)
@@ -29,8 +28,7 @@
 - 고정비 감사 · 새는 돈 12개월: 29,000원. 생활비 컷 패키지: 7,900원.
 - 2027 연차 꿀조합 플래너: 3,900원부터. 2027 가계부 엑셀: 9,900원. 디지털명함 PPT 12종: 12,900원.
 - 노션 템플릿(습관·합격 스터디·1인 사업 OS): 12,900~14,900원.
-- 해외: OBSIDIAN GLOW 배경화면 50장 — USD 9.99 (Gumroad).
 
 ## 알려진 제약
-- 유료 상품의 결제·다운로드는 리틀리·그마로드에서 이루어지며, 이 GitHub Pages 사이트에는 결제 기능이 없습니다.
+- 유료 상품의 결제·다운로드는 리틀리에서 이루어지며, 이 GitHub Pages 사이트에는 결제 기능이 없습니다.
 - 오피스킷 구매자 전용 페이지(officekit.html)는 검색·AI에 노출하지 않습니다(noindex).
